@@ -1,0 +1,961 @@
+date,product_name,units_sold,selling_price,production_cost,promotion,units_produced,opening_stock,discarded_units,stockout_flag
+2026-07-24,Baguette,26,4.0,1.1,False,26,0,0,True
+2026-07-24,Banana Bread Slice,13,3.6,1.1,False,16,0,3,False
+2026-07-24,Blueberry Muffin,25,3.8,1.2,False,32,0,7,False
+2026-07-24,Butter Croissant,37,3.5,1.05,False,53,0,16,False
+2026-07-24,Cinnamon Roll,14,4.2,1.4,False,22,0,8,False
+2026-07-24,Focaccia Slice,18,4.5,1.65,False,19,0,1,False
+2026-07-24,Pain au Chocolat,23,4.1,1.35,False,24,0,1,False
+2026-07-24,Sourdough Loaf,26,7.2,2.55,False,26,0,0,True
+2026-07-25,Baguette,24,4.0,1.1,False,42,0,18,False
+2026-07-25,Banana Bread Slice,21,3.6,1.1,True,27,0,6,False
+2026-07-25,Blueberry Muffin,41,3.8,1.2,False,41,0,0,True
+2026-07-25,Butter Croissant,48,3.5,1.05,True,68,0,20,False
+2026-07-25,Cinnamon Roll,12,4.2,1.4,False,22,0,10,False
+2026-07-25,Focaccia Slice,23,4.5,1.65,False,23,0,0,False
+2026-07-25,Pain au Chocolat,20,4.1,1.35,False,33,0,13,False
+2026-07-25,Sourdough Loaf,29,7.2,2.55,False,41,0,12,False
+2026-07-26,Baguette,28,4.0,1.1,False,30,0,2,False
+2026-07-26,Banana Bread Slice,17,3.6,1.1,False,21,0,4,False
+2026-07-26,Blueberry Muffin,33,3.8,1.2,False,33,0,0,True
+2026-07-26,Butter Croissant,42,3.5,1.05,False,58,0,16,False
+2026-07-26,Cinnamon Roll,20,4.2,1.4,False,20,0,0,True
+2026-07-26,Focaccia Slice,17,4.5,1.65,False,20,0,3,False
+2026-07-26,Pain au Chocolat,21,4.1,1.35,False,27,0,6,False
+2026-07-26,Sourdough Loaf,27,7.2,2.55,False,31,0,4,False
+2026-07-27,Baguette,16,4.0,1.1,False,23,0,7,False
+2026-07-27,Banana Bread Slice,11,3.6,1.1,False,14,0,3,False
+2026-07-27,Blueberry Muffin,21,3.8,1.2,True,29,0,8,False
+2026-07-27,Butter Croissant,39,3.5,1.05,False,39,0,0,True
+2026-07-27,Cinnamon Roll,15,4.2,1.4,False,20,0,5,False
+2026-07-27,Focaccia Slice,13,4.5,1.65,False,13,0,0,True
+2026-07-27,Pain au Chocolat,18,4.1,1.35,False,21,0,3,False
+2026-07-27,Sourdough Loaf,16,7.2,2.55,False,21,0,5,False
+2026-07-28,Baguette,18,4.0,1.1,False,30,0,12,False
+2026-07-28,Banana Bread Slice,13,3.6,1.1,False,13,0,0,False
+2026-07-28,Blueberry Muffin,25,3.8,1.2,False,27,0,2,False
+2026-07-28,Butter Croissant,30,3.5,1.05,False,43,0,13,False
+2026-07-28,Cinnamon Roll,14,4.2,1.4,False,17,0,3,False
+2026-07-28,Focaccia Slice,11,4.5,1.65,False,18,0,7,False
+2026-07-28,Pain au Chocolat,15,4.1,1.35,False,23,0,8,False
+2026-07-28,Sourdough Loaf,22,7.2,2.55,False,23,0,1,False
+2026-07-29,Baguette,21,4.0,1.1,False,24,0,3,False
+2026-07-29,Banana Bread Slice,10,3.6,1.1,False,14,0,4,False
+2026-07-29,Blueberry Muffin,26,3.8,1.2,False,26,0,0,True
+2026-07-29,Butter Croissant,34,3.5,1.05,False,47,0,13,False
+2026-07-29,Cinnamon Roll,15,4.2,1.4,False,21,0,6,False
+2026-07-29,Focaccia Slice,15,4.5,1.65,False,19,0,4,False
+2026-07-29,Pain au Chocolat,26,4.1,1.35,True,32,0,6,False
+2026-07-29,Sourdough Loaf,23,7.2,2.55,True,27,0,4,False
+2026-07-30,Baguette,20,4.0,1.1,False,21,0,1,False
+2026-07-30,Banana Bread Slice,15,3.6,1.1,False,15,0,0,True
+2026-07-30,Blueberry Muffin,26,3.8,1.2,False,26,0,0,False
+2026-07-30,Butter Croissant,34,3.5,1.05,False,34,0,0,True
+2026-07-30,Cinnamon Roll,18,4.2,1.4,False,23,0,5,False
+2026-07-30,Focaccia Slice,16,4.5,1.65,False,16,0,0,True
+2026-07-30,Pain au Chocolat,23,4.1,1.35,False,31,0,8,False
+2026-07-30,Sourdough Loaf,15,7.2,2.55,False,23,0,8,False
+2026-07-31,Baguette,25,4.0,1.1,False,28,0,3,False
+2026-07-31,Banana Bread Slice,15,3.6,1.1,False,19,0,4,False
+2026-07-31,Blueberry Muffin,23,3.8,1.2,False,35,0,12,False
+2026-07-31,Butter Croissant,47,3.5,1.05,False,47,0,0,True
+2026-07-31,Cinnamon Roll,17,4.2,1.4,False,20,0,3,False
+2026-07-31,Focaccia Slice,11,4.5,1.65,False,20,0,9,False
+2026-07-31,Pain au Chocolat,22,4.1,1.35,False,29,0,7,False
+2026-07-31,Sourdough Loaf,29,7.2,2.55,False,29,0,0,True
+2026-08-01,Baguette,34,4.0,1.1,False,39,0,5,False
+2026-08-01,Banana Bread Slice,19,3.6,1.1,False,19,0,0,True
+2026-08-01,Blueberry Muffin,35,3.8,1.2,False,35,0,0,True
+2026-08-01,Butter Croissant,59,3.5,1.05,False,66,0,7,False
+2026-08-01,Cinnamon Roll,22,4.2,1.4,False,22,0,0,True
+2026-08-01,Focaccia Slice,21,4.5,1.65,False,21,0,0,True
+2026-08-01,Pain au Chocolat,27,4.1,1.35,False,36,0,9,False
+2026-08-01,Sourdough Loaf,15,7.2,2.55,False,31,0,16,False
+2026-08-02,Baguette,31,4.0,1.1,False,31,0,0,True
+2026-08-02,Banana Bread Slice,21,3.6,1.1,False,21,0,0,True
+2026-08-02,Blueberry Muffin,36,3.8,1.2,False,36,0,0,True
+2026-08-02,Butter Croissant,42,3.5,1.05,False,57,0,15,False
+2026-08-02,Cinnamon Roll,15,4.2,1.4,False,24,0,9,False
+2026-08-02,Focaccia Slice,19,4.5,1.65,False,19,0,0,True
+2026-08-02,Pain au Chocolat,29,4.1,1.35,False,34,0,5,False
+2026-08-02,Sourdough Loaf,24,7.2,2.55,False,31,0,7,False
+2026-08-03,Baguette,21,4.0,1.1,False,22,0,1,False
+2026-08-03,Banana Bread Slice,11,3.6,1.1,False,11,0,0,True
+2026-08-03,Blueberry Muffin,29,3.8,1.2,False,31,0,2,False
+2026-08-03,Butter Croissant,27,3.5,1.05,False,39,0,12,False
+2026-08-03,Cinnamon Roll,9,4.2,1.4,False,16,0,7,False
+2026-08-03,Focaccia Slice,15,4.5,1.65,False,16,0,1,False
+2026-08-03,Pain au Chocolat,23,4.1,1.35,False,24,0,1,False
+2026-08-03,Sourdough Loaf,19,7.2,2.55,False,20,0,1,False
+2026-08-04,Baguette,22,4.0,1.1,False,25,0,3,False
+2026-08-04,Banana Bread Slice,13,3.6,1.1,False,13,0,0,False
+2026-08-04,Blueberry Muffin,27,3.8,1.2,False,30,0,3,False
+2026-08-04,Butter Croissant,37,3.5,1.05,False,41,0,4,False
+2026-08-04,Cinnamon Roll,12,4.2,1.4,False,17,0,5,False
+2026-08-04,Focaccia Slice,14,4.5,1.65,False,15,0,1,False
+2026-08-04,Pain au Chocolat,22,4.1,1.35,False,22,0,0,True
+2026-08-04,Sourdough Loaf,20,7.2,2.55,False,20,0,0,True
+2026-08-05,Baguette,29,4.0,1.1,True,30,0,1,False
+2026-08-05,Banana Bread Slice,16,3.6,1.1,False,16,0,0,False
+2026-08-05,Blueberry Muffin,29,3.8,1.2,False,29,0,0,True
+2026-08-05,Butter Croissant,42,3.5,1.05,False,42,0,0,False
+2026-08-05,Cinnamon Roll,18,4.2,1.4,False,19,0,1,False
+2026-08-05,Focaccia Slice,15,4.5,1.65,False,15,0,0,True
+2026-08-05,Pain au Chocolat,19,4.1,1.35,False,24,0,5,False
+2026-08-05,Sourdough Loaf,18,7.2,2.55,False,21,0,3,False
+2026-08-06,Baguette,23,4.0,1.1,False,23,0,0,True
+2026-08-06,Banana Bread Slice,17,3.6,1.1,True,21,0,4,False
+2026-08-06,Blueberry Muffin,30,3.8,1.2,False,31,0,1,False
+2026-08-06,Butter Croissant,30,3.5,1.05,False,42,0,12,False
+2026-08-06,Cinnamon Roll,15,4.2,1.4,False,21,0,6,False
+2026-08-06,Focaccia Slice,17,4.5,1.65,False,17,0,0,True
+2026-08-06,Pain au Chocolat,21,4.1,1.35,False,21,0,0,False
+2026-08-06,Sourdough Loaf,23,7.2,2.55,False,23,0,0,True
+2026-08-07,Baguette,19,4.0,1.1,False,19,0,0,True
+2026-08-07,Banana Bread Slice,18,3.6,1.1,False,19,0,1,False
+2026-08-07,Blueberry Muffin,29,3.8,1.2,False,29,0,0,False
+2026-08-07,Butter Croissant,42,3.5,1.05,False,57,0,15,False
+2026-08-07,Cinnamon Roll,20,4.2,1.4,False,20,0,0,False
+2026-08-07,Focaccia Slice,20,4.5,1.65,False,20,0,0,True
+2026-08-07,Pain au Chocolat,21,4.1,1.35,False,29,0,8,False
+2026-08-07,Sourdough Loaf,26,7.2,2.55,False,31,0,5,False
+2026-08-08,Baguette,35,4.0,1.1,False,36,0,1,False
+2026-08-08,Banana Bread Slice,19,3.6,1.1,False,19,0,0,True
+2026-08-08,Blueberry Muffin,34,3.8,1.2,False,34,0,0,False
+2026-08-08,Butter Croissant,39,3.5,1.05,False,57,0,18,False
+2026-08-08,Cinnamon Roll,19,4.2,1.4,False,25,0,6,False
+2026-08-08,Focaccia Slice,22,4.5,1.65,False,28,0,6,False
+2026-08-08,Pain au Chocolat,28,4.1,1.35,False,34,0,6,False
+2026-08-08,Sourdough Loaf,27,7.2,2.55,False,34,0,7,False
+2026-08-09,Baguette,27,4.0,1.1,False,33,0,6,False
+2026-08-09,Banana Bread Slice,18,3.6,1.1,False,18,0,0,True
+2026-08-09,Blueberry Muffin,34,3.8,1.2,False,37,0,3,False
+2026-08-09,Butter Croissant,47,3.5,1.05,False,47,0,0,True
+2026-08-09,Cinnamon Roll,17,4.2,1.4,False,25,0,8,False
+2026-08-09,Focaccia Slice,19,4.5,1.65,False,19,0,0,True
+2026-08-09,Pain au Chocolat,29,4.1,1.35,False,30,0,1,False
+2026-08-09,Sourdough Loaf,24,7.2,2.55,False,33,0,9,False
+2026-08-10,Baguette,19,4.0,1.1,False,20,0,1,False
+2026-08-10,Banana Bread Slice,13,3.6,1.1,False,14,0,1,False
+2026-08-10,Blueberry Muffin,25,3.8,1.2,False,27,0,2,False
+2026-08-10,Butter Croissant,32,3.5,1.05,False,32,0,0,True
+2026-08-10,Cinnamon Roll,13,4.2,1.4,False,19,0,6,False
+2026-08-10,Focaccia Slice,11,4.5,1.65,False,11,0,0,True
+2026-08-10,Pain au Chocolat,20,4.1,1.35,False,20,0,0,True
+2026-08-10,Sourdough Loaf,14,7.2,2.55,False,19,0,5,False
+2026-08-11,Baguette,24,4.0,1.1,False,28,0,4,False
+2026-08-11,Banana Bread Slice,14,3.6,1.1,False,15,0,1,False
+2026-08-11,Blueberry Muffin,17,3.8,1.2,False,27,0,10,False
+2026-08-11,Butter Croissant,45,3.5,1.05,True,46,0,1,False
+2026-08-11,Cinnamon Roll,14,4.2,1.4,False,14,0,0,True
+2026-08-11,Focaccia Slice,16,4.5,1.65,False,16,0,0,False
+2026-08-11,Pain au Chocolat,22,4.1,1.35,False,23,0,1,False
+2026-08-11,Sourdough Loaf,19,7.2,2.55,False,22,0,3,False
+2026-08-12,Baguette,25,4.0,1.1,False,27,0,2,False
+2026-08-12,Banana Bread Slice,14,3.6,1.1,False,15,0,1,False
+2026-08-12,Blueberry Muffin,27,3.8,1.2,False,33,0,6,False
+2026-08-12,Butter Croissant,39,3.5,1.05,False,45,0,6,False
+2026-08-12,Cinnamon Roll,17,4.2,1.4,False,19,0,2,False
+2026-08-12,Focaccia Slice,12,4.5,1.65,False,17,0,5,False
+2026-08-12,Pain au Chocolat,20,4.1,1.35,False,20,0,0,True
+2026-08-12,Sourdough Loaf,23,7.2,2.55,False,25,0,2,False
+2026-08-13,Baguette,23,4.0,1.1,False,26,0,3,False
+2026-08-13,Banana Bread Slice,16,3.6,1.1,True,16,0,0,True
+2026-08-13,Blueberry Muffin,26,3.8,1.2,False,32,0,6,False
+2026-08-13,Butter Croissant,35,3.5,1.05,False,42,0,7,False
+2026-08-13,Cinnamon Roll,12,4.2,1.4,False,16,0,4,False
+2026-08-13,Focaccia Slice,17,4.5,1.65,True,17,0,0,True
+2026-08-13,Pain au Chocolat,27,4.1,1.35,False,30,0,3,False
+2026-08-13,Sourdough Loaf,23,7.2,2.55,False,29,0,6,False
+2026-08-14,Baguette,22,4.0,1.1,False,28,0,6,False
+2026-08-14,Banana Bread Slice,19,3.6,1.1,False,21,0,2,False
+2026-08-14,Blueberry Muffin,33,3.8,1.2,False,33,0,0,True
+2026-08-14,Butter Croissant,47,3.5,1.05,False,47,0,0,True
+2026-08-14,Cinnamon Roll,21,4.2,1.4,False,21,0,0,True
+2026-08-14,Focaccia Slice,20,4.5,1.65,False,20,0,0,True
+2026-08-14,Pain au Chocolat,26,4.1,1.35,False,32,0,6,False
+2026-08-14,Sourdough Loaf,22,7.2,2.55,False,24,0,2,False
+2026-08-15,Baguette,33,4.0,1.1,False,33,0,0,True
+2026-08-15,Banana Bread Slice,17,3.6,1.1,False,22,0,5,False
+2026-08-15,Blueberry Muffin,32,3.8,1.2,False,46,0,14,False
+2026-08-15,Butter Croissant,57,3.5,1.05,False,63,0,6,False
+2026-08-15,Cinnamon Roll,13,4.2,1.4,False,25,0,12,False
+2026-08-15,Focaccia Slice,21,4.5,1.65,False,22,0,1,False
+2026-08-15,Pain au Chocolat,28,4.1,1.35,False,39,0,11,False
+2026-08-15,Sourdough Loaf,27,7.2,2.55,False,30,0,3,False
+2026-08-16,Baguette,31,4.0,1.1,False,40,0,9,False
+2026-08-16,Banana Bread Slice,14,3.6,1.1,False,18,0,4,False
+2026-08-16,Blueberry Muffin,30,3.8,1.2,False,34,0,4,False
+2026-08-16,Butter Croissant,44,3.5,1.05,False,44,0,0,True
+2026-08-16,Cinnamon Roll,22,4.2,1.4,False,22,0,0,True
+2026-08-16,Focaccia Slice,17,4.5,1.65,False,21,0,4,False
+2026-08-16,Pain au Chocolat,19,4.1,1.35,False,30,0,11,False
+2026-08-16,Sourdough Loaf,27,7.2,2.55,False,27,0,0,False
+2026-08-17,Baguette,19,4.0,1.1,False,25,0,6,False
+2026-08-17,Banana Bread Slice,16,3.6,1.1,False,16,0,0,True
+2026-08-17,Blueberry Muffin,20,3.8,1.2,False,27,0,7,False
+2026-08-17,Butter Croissant,28,3.5,1.05,False,39,0,11,False
+2026-08-17,Cinnamon Roll,16,4.2,1.4,False,17,0,1,False
+2026-08-17,Focaccia Slice,13,4.5,1.65,False,17,0,4,False
+2026-08-17,Pain au Chocolat,23,4.1,1.35,True,23,0,0,True
+2026-08-17,Sourdough Loaf,18,7.2,2.55,False,19,0,1,False
+2026-08-18,Baguette,20,4.0,1.1,False,26,0,6,False
+2026-08-18,Banana Bread Slice,13,3.6,1.1,False,13,0,0,True
+2026-08-18,Blueberry Muffin,26,3.8,1.2,False,35,0,9,False
+2026-08-18,Butter Croissant,39,3.5,1.05,False,39,0,0,True
+2026-08-18,Cinnamon Roll,16,4.2,1.4,False,16,0,0,True
+2026-08-18,Focaccia Slice,11,4.5,1.65,False,15,0,4,False
+2026-08-18,Pain au Chocolat,25,4.1,1.35,False,25,0,0,True
+2026-08-18,Sourdough Loaf,15,7.2,2.55,False,22,0,7,False
+2026-08-19,Baguette,19,4.0,1.1,False,28,0,9,False
+2026-08-19,Banana Bread Slice,14,3.6,1.1,False,14,0,0,True
+2026-08-19,Blueberry Muffin,27,3.8,1.2,False,31,0,4,False
+2026-08-19,Butter Croissant,37,3.5,1.05,False,38,0,1,False
+2026-08-19,Cinnamon Roll,14,4.2,1.4,False,21,0,7,False
+2026-08-19,Focaccia Slice,16,4.5,1.65,False,19,0,3,False
+2026-08-19,Pain au Chocolat,20,4.1,1.35,False,29,0,9,False
+2026-08-19,Sourdough Loaf,20,7.2,2.55,False,20,0,0,True
+2026-08-20,Baguette,23,4.0,1.1,False,32,0,9,False
+2026-08-20,Banana Bread Slice,14,3.6,1.1,False,19,0,5,False
+2026-08-20,Blueberry Muffin,27,3.8,1.2,False,35,0,8,False
+2026-08-20,Butter Croissant,29,3.5,1.05,False,46,0,17,False
+2026-08-20,Cinnamon Roll,18,4.2,1.4,False,19,0,1,False
+2026-08-20,Focaccia Slice,16,4.5,1.65,False,22,0,6,False
+2026-08-20,Pain au Chocolat,24,4.1,1.35,False,24,0,0,False
+2026-08-20,Sourdough Loaf,21,7.2,2.55,False,25,0,4,False
+2026-08-21,Baguette,27,4.0,1.1,False,32,0,5,False
+2026-08-21,Banana Bread Slice,19,3.6,1.1,False,21,0,2,False
+2026-08-21,Blueberry Muffin,28,3.8,1.2,False,34,0,6,False
+2026-08-21,Butter Croissant,34,3.5,1.05,False,50,0,16,False
+2026-08-21,Cinnamon Roll,14,4.2,1.4,False,20,0,6,False
+2026-08-21,Focaccia Slice,14,4.5,1.65,False,25,0,11,False
+2026-08-21,Pain au Chocolat,24,4.1,1.35,False,24,0,0,True
+2026-08-21,Sourdough Loaf,23,7.2,2.55,False,24,0,1,False
+2026-08-22,Baguette,34,4.0,1.1,False,34,0,0,True
+2026-08-22,Banana Bread Slice,24,3.6,1.1,False,24,0,0,False
+2026-08-22,Blueberry Muffin,41,3.8,1.2,False,41,0,0,True
+2026-08-22,Butter Croissant,54,3.5,1.05,False,69,0,15,False
+2026-08-22,Cinnamon Roll,18,4.2,1.4,False,24,0,6,False
+2026-08-22,Focaccia Slice,29,4.5,1.65,True,29,0,0,False
+2026-08-22,Pain au Chocolat,29,4.1,1.35,False,29,0,0,True
+2026-08-22,Sourdough Loaf,24,7.2,2.55,False,30,0,6,False
+2026-08-23,Baguette,35,4.0,1.1,False,41,0,6,False
+2026-08-23,Banana Bread Slice,18,3.6,1.1,False,18,0,0,False
+2026-08-23,Blueberry Muffin,32,3.8,1.2,False,32,0,0,True
+2026-08-23,Butter Croissant,57,3.5,1.05,True,63,0,6,False
+2026-08-23,Cinnamon Roll,17,4.2,1.4,False,22,0,5,False
+2026-08-23,Focaccia Slice,19,4.5,1.65,False,21,0,2,False
+2026-08-23,Pain au Chocolat,29,4.1,1.35,False,31,0,2,False
+2026-08-23,Sourdough Loaf,22,7.2,2.55,False,31,0,9,False
+2026-08-24,Baguette,18,4.0,1.1,False,26,0,8,False
+2026-08-24,Banana Bread Slice,13,3.6,1.1,False,16,0,3,False
+2026-08-24,Blueberry Muffin,29,3.8,1.2,False,34,0,5,False
+2026-08-24,Butter Croissant,36,3.5,1.05,False,43,0,7,False
+2026-08-24,Cinnamon Roll,16,4.2,1.4,False,16,0,0,True
+2026-08-24,Focaccia Slice,13,4.5,1.65,False,16,0,3,False
+2026-08-24,Pain au Chocolat,24,4.1,1.35,False,24,0,0,False
+2026-08-24,Sourdough Loaf,15,7.2,2.55,False,15,0,0,True
+2026-08-25,Baguette,19,4.0,1.1,False,28,0,9,False
+2026-08-25,Banana Bread Slice,15,3.6,1.1,False,15,0,0,True
+2026-08-25,Blueberry Muffin,27,3.8,1.2,False,28,0,1,False
+2026-08-25,Butter Croissant,31,3.5,1.05,False,39,0,8,False
+2026-08-25,Cinnamon Roll,14,4.2,1.4,False,16,0,2,False
+2026-08-25,Focaccia Slice,14,4.5,1.65,False,16,0,2,False
+2026-08-25,Pain au Chocolat,21,4.1,1.35,False,27,0,6,False
+2026-08-25,Sourdough Loaf,23,7.2,2.55,False,23,0,0,False
+2026-08-26,Baguette,28,4.0,1.1,False,28,0,0,True
+2026-08-26,Banana Bread Slice,17,3.6,1.1,False,17,0,0,False
+2026-08-26,Blueberry Muffin,27,3.8,1.2,False,28,0,1,False
+2026-08-26,Butter Croissant,36,3.5,1.05,False,36,0,0,True
+2026-08-26,Cinnamon Roll,14,4.2,1.4,False,19,0,5,False
+2026-08-26,Focaccia Slice,14,4.5,1.65,False,19,0,5,False
+2026-08-26,Pain au Chocolat,25,4.1,1.35,False,27,0,2,False
+2026-08-26,Sourdough Loaf,19,7.2,2.55,False,26,0,7,False
+2026-08-27,Baguette,18,4.0,1.1,False,26,0,8,False
+2026-08-27,Banana Bread Slice,16,3.6,1.1,False,16,0,0,True
+2026-08-27,Blueberry Muffin,30,3.8,1.2,False,30,0,0,True
+2026-08-27,Butter Croissant,45,3.5,1.05,False,53,0,8,False
+2026-08-27,Cinnamon Roll,18,4.2,1.4,False,19,0,1,False
+2026-08-27,Focaccia Slice,14,4.5,1.65,False,14,0,0,True
+2026-08-27,Pain au Chocolat,22,4.1,1.35,False,28,0,6,False
+2026-08-27,Sourdough Loaf,21,7.2,2.55,False,21,0,0,True
+2026-08-28,Baguette,33,4.0,1.1,False,33,0,0,True
+2026-08-28,Banana Bread Slice,14,3.6,1.1,False,20,0,6,False
+2026-08-28,Blueberry Muffin,35,3.8,1.2,False,35,0,0,False
+2026-08-28,Butter Croissant,38,3.5,1.05,False,39,0,1,False
+2026-08-28,Cinnamon Roll,15,4.2,1.4,False,16,0,1,False
+2026-08-28,Focaccia Slice,18,4.5,1.65,False,18,0,0,True
+2026-08-28,Pain au Chocolat,29,4.1,1.35,True,41,0,12,False
+2026-08-28,Sourdough Loaf,24,7.2,2.55,True,32,0,8,False
+2026-08-29,Baguette,34,4.0,1.1,False,38,0,4,False
+2026-08-29,Banana Bread Slice,27,3.6,1.1,True,27,0,0,False
+2026-08-29,Blueberry Muffin,37,3.8,1.2,False,49,0,12,False
+2026-08-29,Butter Croissant,49,3.5,1.05,False,49,0,0,True
+2026-08-29,Cinnamon Roll,25,4.2,1.4,False,29,0,4,False
+2026-08-29,Focaccia Slice,20,4.5,1.65,False,26,0,6,False
+2026-08-29,Pain au Chocolat,23,4.1,1.35,False,35,0,12,False
+2026-08-29,Sourdough Loaf,26,7.2,2.55,False,29,0,3,False
+2026-08-30,Baguette,30,4.0,1.1,False,30,0,0,False
+2026-08-30,Banana Bread Slice,18,3.6,1.1,False,20,0,2,False
+2026-08-30,Blueberry Muffin,41,3.8,1.2,False,42,0,1,False
+2026-08-30,Butter Croissant,48,3.5,1.05,False,48,0,0,False
+2026-08-30,Cinnamon Roll,19,4.2,1.4,False,23,0,4,False
+2026-08-30,Focaccia Slice,20,4.5,1.65,False,21,0,1,False
+2026-08-30,Pain au Chocolat,31,4.1,1.35,False,31,0,0,False
+2026-08-30,Sourdough Loaf,28,7.2,2.55,True,39,0,11,False
+2026-08-31,Baguette,21,4.0,1.1,False,21,0,0,True
+2026-08-31,Banana Bread Slice,13,3.6,1.1,False,14,0,1,False
+2026-08-31,Blueberry Muffin,27,3.8,1.2,True,27,0,0,True
+2026-08-31,Butter Croissant,34,3.5,1.05,False,45,0,11,False
+2026-08-31,Cinnamon Roll,15,4.2,1.4,False,15,0,0,True
+2026-08-31,Focaccia Slice,14,4.5,1.65,False,17,0,3,False
+2026-08-31,Pain au Chocolat,25,4.1,1.35,False,26,0,1,False
+2026-08-31,Sourdough Loaf,18,7.2,2.55,True,18,0,0,True
+2026-09-01,Baguette,15,4.0,1.1,False,23,0,8,False
+2026-09-01,Banana Bread Slice,16,3.6,1.1,False,16,0,0,True
+2026-09-01,Blueberry Muffin,22,3.8,1.2,False,32,0,10,False
+2026-09-01,Butter Croissant,29,3.5,1.05,False,29,0,0,True
+2026-09-01,Cinnamon Roll,12,4.2,1.4,False,17,0,5,False
+2026-09-01,Focaccia Slice,14,4.5,1.65,False,15,0,1,False
+2026-09-01,Pain au Chocolat,26,4.1,1.35,False,28,0,2,False
+2026-09-01,Sourdough Loaf,20,7.2,2.55,False,20,0,0,True
+2026-09-02,Baguette,23,4.0,1.1,True,31,0,8,False
+2026-09-02,Banana Bread Slice,14,3.6,1.1,False,19,0,5,False
+2026-09-02,Blueberry Muffin,26,3.8,1.2,False,26,0,0,False
+2026-09-02,Butter Croissant,33,3.5,1.05,False,46,0,13,False
+2026-09-02,Cinnamon Roll,18,4.2,1.4,False,19,0,1,False
+2026-09-02,Focaccia Slice,15,4.5,1.65,False,15,0,0,False
+2026-09-02,Pain au Chocolat,23,4.1,1.35,False,26,0,3,False
+2026-09-02,Sourdough Loaf,22,7.2,2.55,False,22,0,0,True
+2026-09-03,Baguette,25,4.0,1.1,False,27,0,2,False
+2026-09-03,Banana Bread Slice,16,3.6,1.1,False,17,0,1,False
+2026-09-03,Blueberry Muffin,28,3.8,1.2,False,35,0,7,False
+2026-09-03,Butter Croissant,42,3.5,1.05,False,43,0,1,False
+2026-09-03,Cinnamon Roll,15,4.2,1.4,False,19,0,4,False
+2026-09-03,Focaccia Slice,15,4.5,1.65,False,19,0,4,False
+2026-09-03,Pain au Chocolat,28,4.1,1.35,False,28,0,0,True
+2026-09-03,Sourdough Loaf,21,7.2,2.55,False,24,0,3,False
+2026-09-04,Baguette,30,4.0,1.1,False,34,0,4,False
+2026-09-04,Banana Bread Slice,16,3.6,1.1,False,20,0,4,False
+2026-09-04,Blueberry Muffin,27,3.8,1.2,False,29,0,2,False
+2026-09-04,Butter Croissant,47,3.5,1.05,False,47,0,0,True
+2026-09-04,Cinnamon Roll,15,4.2,1.4,False,21,0,6,False
+2026-09-04,Focaccia Slice,22,4.5,1.65,False,22,0,0,False
+2026-09-04,Pain au Chocolat,26,4.1,1.35,False,31,0,5,False
+2026-09-04,Sourdough Loaf,23,7.2,2.55,False,23,0,0,True
+2026-09-05,Baguette,35,4.0,1.1,False,41,0,6,False
+2026-09-05,Banana Bread Slice,22,3.6,1.1,False,22,0,0,False
+2026-09-05,Blueberry Muffin,37,3.8,1.2,False,41,0,4,False
+2026-09-05,Butter Croissant,56,3.5,1.05,False,70,0,14,False
+2026-09-05,Cinnamon Roll,24,4.2,1.4,False,26,0,2,False
+2026-09-05,Focaccia Slice,21,4.5,1.65,False,23,0,2,False
+2026-09-05,Pain au Chocolat,39,4.1,1.35,False,41,0,2,False
+2026-09-05,Sourdough Loaf,31,7.2,2.55,False,32,0,1,False
+2026-09-06,Baguette,22,4.0,1.1,False,40,0,18,False
+2026-09-06,Banana Bread Slice,17,3.6,1.1,False,24,0,7,False
+2026-09-06,Blueberry Muffin,30,3.8,1.2,False,30,0,0,True
+2026-09-06,Butter Croissant,51,3.5,1.05,False,62,0,11,False
+2026-09-06,Cinnamon Roll,21,4.2,1.4,False,24,0,3,False
+2026-09-06,Focaccia Slice,17,4.5,1.65,False,17,0,0,True
+2026-09-06,Pain au Chocolat,29,4.1,1.35,False,33,0,4,False
+2026-09-06,Sourdough Loaf,20,7.2,2.55,False,30,0,10,False
+2026-09-07,Baguette,19,4.0,1.1,False,26,0,7,False
+2026-09-07,Banana Bread Slice,13,3.6,1.1,False,13,0,0,True
+2026-09-07,Blueberry Muffin,21,3.8,1.2,False,30,0,9,False
+2026-09-07,Butter Croissant,39,3.5,1.05,False,39,0,0,True
+2026-09-07,Cinnamon Roll,16,4.2,1.4,False,22,0,6,False
+2026-09-07,Focaccia Slice,15,4.5,1.65,False,15,0,0,True
+2026-09-07,Pain au Chocolat,21,4.1,1.35,False,26,0,5,False
+2026-09-07,Sourdough Loaf,18,7.2,2.55,False,24,0,6,False
+2026-09-08,Baguette,23,4.0,1.1,False,23,0,0,True
+2026-09-08,Banana Bread Slice,10,3.6,1.1,False,17,0,7,False
+2026-09-08,Blueberry Muffin,26,3.8,1.2,False,29,0,3,False
+2026-09-08,Butter Croissant,29,3.5,1.05,False,35,0,6,False
+2026-09-08,Cinnamon Roll,14,4.2,1.4,False,19,0,5,False
+2026-09-08,Focaccia Slice,15,4.5,1.65,False,17,0,2,False
+2026-09-08,Pain au Chocolat,19,4.1,1.35,False,30,0,11,False
+2026-09-08,Sourdough Loaf,20,7.2,2.55,False,20,0,0,True
+2026-09-09,Baguette,26,4.0,1.1,False,28,0,2,False
+2026-09-09,Banana Bread Slice,15,3.6,1.1,False,17,0,2,False
+2026-09-09,Blueberry Muffin,23,3.8,1.2,False,23,0,0,True
+2026-09-09,Butter Croissant,37,3.5,1.05,False,41,0,4,False
+2026-09-09,Cinnamon Roll,19,4.2,1.4,False,19,0,0,True
+2026-09-09,Focaccia Slice,20,4.5,1.65,True,20,0,0,False
+2026-09-09,Pain au Chocolat,17,4.1,1.35,False,23,0,6,False
+2026-09-09,Sourdough Loaf,19,7.2,2.55,False,19,0,0,True
+2026-09-10,Baguette,28,4.0,1.1,False,28,0,0,False
+2026-09-10,Banana Bread Slice,17,3.6,1.1,True,17,0,0,True
+2026-09-10,Blueberry Muffin,28,3.8,1.2,False,33,0,5,False
+2026-09-10,Butter Croissant,40,3.5,1.05,False,40,0,0,True
+2026-09-10,Cinnamon Roll,20,4.2,1.4,False,20,0,0,True
+2026-09-10,Focaccia Slice,13,4.5,1.65,False,13,0,0,True
+2026-09-10,Pain au Chocolat,17,4.1,1.35,False,29,0,12,False
+2026-09-10,Sourdough Loaf,21,7.2,2.55,False,24,0,3,False
+2026-09-11,Baguette,30,4.0,1.1,False,34,0,4,False
+2026-09-11,Banana Bread Slice,20,3.6,1.1,False,20,0,0,True
+2026-09-11,Blueberry Muffin,37,3.8,1.2,False,39,0,2,False
+2026-09-11,Butter Croissant,37,3.5,1.05,False,37,0,0,True
+2026-09-11,Cinnamon Roll,17,4.2,1.4,False,22,0,5,False
+2026-09-11,Focaccia Slice,19,4.5,1.65,False,19,0,0,True
+2026-09-11,Pain au Chocolat,26,4.1,1.35,False,30,0,4,False
+2026-09-11,Sourdough Loaf,26,7.2,2.55,False,26,0,0,True
+2026-09-12,Baguette,30,4.0,1.1,False,39,0,9,False
+2026-09-12,Banana Bread Slice,23,3.6,1.1,False,24,0,1,False
+2026-09-12,Blueberry Muffin,40,3.8,1.2,False,40,0,0,False
+2026-09-12,Butter Croissant,47,3.5,1.05,False,47,0,0,True
+2026-09-12,Cinnamon Roll,21,4.2,1.4,False,21,0,0,True
+2026-09-12,Focaccia Slice,23,4.5,1.65,True,26,0,3,False
+2026-09-12,Pain au Chocolat,27,4.1,1.35,False,35,0,8,False
+2026-09-12,Sourdough Loaf,31,7.2,2.55,False,31,0,0,False
+2026-09-13,Baguette,33,4.0,1.1,False,33,0,0,True
+2026-09-13,Banana Bread Slice,18,3.6,1.1,False,19,0,1,False
+2026-09-13,Blueberry Muffin,35,3.8,1.2,False,44,0,9,False
+2026-09-13,Butter Croissant,40,3.5,1.05,False,49,0,9,False
+2026-09-13,Cinnamon Roll,20,4.2,1.4,False,20,0,0,True
+2026-09-13,Focaccia Slice,17,4.5,1.65,False,22,0,5,False
+2026-09-13,Pain au Chocolat,21,4.1,1.35,False,35,0,14,False
+2026-09-13,Sourdough Loaf,29,7.2,2.55,False,38,0,9,False
+2026-09-14,Baguette,22,4.0,1.1,False,30,0,8,False
+2026-09-14,Banana Bread Slice,13,3.6,1.1,False,15,0,2,False
+2026-09-14,Blueberry Muffin,19,3.8,1.2,False,26,0,7,False
+2026-09-14,Butter Croissant,27,3.5,1.05,False,38,0,11,False
+2026-09-14,Cinnamon Roll,14,4.2,1.4,False,18,0,4,False
+2026-09-14,Focaccia Slice,12,4.5,1.65,False,17,0,5,False
+2026-09-14,Pain au Chocolat,14,4.1,1.35,False,21,0,7,False
+2026-09-14,Sourdough Loaf,18,7.2,2.55,False,23,0,5,False
+2026-09-15,Baguette,21,4.0,1.1,False,25,0,4,False
+2026-09-15,Banana Bread Slice,15,3.6,1.1,False,15,0,0,True
+2026-09-15,Blueberry Muffin,22,3.8,1.2,False,26,0,4,False
+2026-09-15,Butter Croissant,34,3.5,1.05,False,39,0,5,False
+2026-09-15,Cinnamon Roll,16,4.2,1.4,False,20,0,4,False
+2026-09-15,Focaccia Slice,12,4.5,1.65,False,18,0,6,False
+2026-09-15,Pain au Chocolat,19,4.1,1.35,False,28,0,9,False
+2026-09-15,Sourdough Loaf,19,7.2,2.55,False,21,0,2,False
+2026-09-16,Baguette,26,4.0,1.1,False,31,0,5,False
+2026-09-16,Banana Bread Slice,14,3.6,1.1,False,14,0,0,True
+2026-09-16,Blueberry Muffin,25,3.8,1.2,False,29,0,4,False
+2026-09-16,Butter Croissant,42,3.5,1.05,False,42,0,0,True
+2026-09-16,Cinnamon Roll,16,4.2,1.4,False,21,0,5,False
+2026-09-16,Focaccia Slice,13,4.5,1.65,False,13,0,0,True
+2026-09-16,Pain au Chocolat,26,4.1,1.35,False,26,0,0,True
+2026-09-16,Sourdough Loaf,22,7.2,2.55,False,22,0,0,True
+2026-09-17,Baguette,30,4.0,1.1,False,30,0,0,True
+2026-09-17,Banana Bread Slice,14,3.6,1.1,False,17,0,3,False
+2026-09-17,Blueberry Muffin,28,3.8,1.2,False,28,0,0,False
+2026-09-17,Butter Croissant,48,3.5,1.05,True,52,0,4,False
+2026-09-17,Cinnamon Roll,16,4.2,1.4,False,16,0,0,True
+2026-09-17,Focaccia Slice,16,4.5,1.65,False,18,0,2,False
+2026-09-17,Pain au Chocolat,29,4.1,1.35,False,30,0,1,False
+2026-09-17,Sourdough Loaf,21,7.2,2.55,False,27,0,6,False
+2026-09-18,Baguette,28,4.0,1.1,True,40,0,12,False
+2026-09-18,Banana Bread Slice,18,3.6,1.1,False,18,0,0,False
+2026-09-18,Blueberry Muffin,28,3.8,1.2,False,36,0,8,False
+2026-09-18,Butter Croissant,47,3.5,1.05,False,63,0,16,False
+2026-09-18,Cinnamon Roll,22,4.2,1.4,False,22,0,0,False
+2026-09-18,Focaccia Slice,14,4.5,1.65,False,18,0,4,False
+2026-09-18,Pain au Chocolat,27,4.1,1.35,False,27,0,0,False
+2026-09-18,Sourdough Loaf,21,7.2,2.55,False,21,0,0,True
+2026-09-19,Baguette,34,4.0,1.1,False,41,0,7,False
+2026-09-19,Banana Bread Slice,19,3.6,1.1,False,19,0,0,False
+2026-09-19,Blueberry Muffin,30,3.8,1.2,False,46,0,16,False
+2026-09-19,Butter Croissant,51,3.5,1.05,False,51,0,0,True
+2026-09-19,Cinnamon Roll,24,4.2,1.4,False,31,0,7,False
+2026-09-19,Focaccia Slice,30,4.5,1.65,True,30,0,0,True
+2026-09-19,Pain au Chocolat,32,4.1,1.35,False,32,0,0,True
+2026-09-19,Sourdough Loaf,29,7.2,2.55,False,37,0,8,False
+2026-09-20,Baguette,33,4.0,1.1,False,37,0,4,False
+2026-09-20,Banana Bread Slice,20,3.6,1.1,True,20,0,0,True
+2026-09-20,Blueberry Muffin,37,3.8,1.2,True,37,0,0,True
+2026-09-20,Butter Croissant,58,3.5,1.05,True,58,0,0,True
+2026-09-20,Cinnamon Roll,26,4.2,1.4,True,27,0,1,False
+2026-09-20,Focaccia Slice,18,4.5,1.65,False,21,0,3,False
+2026-09-20,Pain au Chocolat,27,4.1,1.35,False,34,0,7,False
+2026-09-20,Sourdough Loaf,27,7.2,2.55,False,33,0,6,False
+2026-09-21,Baguette,22,4.0,1.1,False,22,0,0,True
+2026-09-21,Banana Bread Slice,12,3.6,1.1,False,12,0,0,True
+2026-09-21,Blueberry Muffin,26,3.8,1.2,False,26,0,0,False
+2026-09-21,Butter Croissant,33,3.5,1.05,False,34,0,1,False
+2026-09-21,Cinnamon Roll,14,4.2,1.4,False,14,0,0,True
+2026-09-21,Focaccia Slice,14,4.5,1.65,False,15,0,1,False
+2026-09-21,Pain au Chocolat,17,4.1,1.35,False,26,0,9,False
+2026-09-21,Sourdough Loaf,20,7.2,2.55,False,20,0,0,True
+2026-09-22,Baguette,28,4.0,1.1,False,28,0,0,True
+2026-09-22,Banana Bread Slice,14,3.6,1.1,False,16,0,2,False
+2026-09-22,Blueberry Muffin,25,3.8,1.2,False,31,0,6,False
+2026-09-22,Butter Croissant,34,3.5,1.05,False,37,0,3,False
+2026-09-22,Cinnamon Roll,15,4.2,1.4,False,15,0,0,True
+2026-09-22,Focaccia Slice,15,4.5,1.65,False,17,0,2,False
+2026-09-22,Pain au Chocolat,20,4.1,1.35,False,25,0,5,False
+2026-09-22,Sourdough Loaf,19,7.2,2.55,True,19,0,0,True
+2026-09-23,Baguette,22,4.0,1.1,False,22,0,0,True
+2026-09-23,Banana Bread Slice,15,3.6,1.1,True,15,0,0,False
+2026-09-23,Blueberry Muffin,22,3.8,1.2,False,27,0,5,False
+2026-09-23,Butter Croissant,30,3.5,1.05,False,52,0,22,False
+2026-09-23,Cinnamon Roll,15,4.2,1.4,False,18,0,3,False
+2026-09-23,Focaccia Slice,14,4.5,1.65,False,18,0,4,False
+2026-09-23,Pain au Chocolat,16,4.1,1.35,False,29,0,13,False
+2026-09-23,Sourdough Loaf,16,7.2,2.55,False,25,0,9,False
+2026-09-24,Baguette,22,4.0,1.1,False,25,0,3,False
+2026-09-24,Banana Bread Slice,14,3.6,1.1,False,17,0,3,False
+2026-09-24,Blueberry Muffin,22,3.8,1.2,False,30,0,8,False
+2026-09-24,Butter Croissant,52,3.5,1.05,False,58,0,6,False
+2026-09-24,Cinnamon Roll,16,4.2,1.4,False,22,0,6,False
+2026-09-24,Focaccia Slice,16,4.5,1.65,False,17,0,1,False
+2026-09-24,Pain au Chocolat,22,4.1,1.35,False,27,0,5,False
+2026-09-24,Sourdough Loaf,22,7.2,2.55,False,27,0,5,False
+2026-09-25,Baguette,31,4.0,1.1,False,32,0,1,False
+2026-09-25,Banana Bread Slice,15,3.6,1.1,False,17,0,2,False
+2026-09-25,Blueberry Muffin,29,3.8,1.2,False,33,0,4,False
+2026-09-25,Butter Croissant,48,3.5,1.05,False,59,0,11,False
+2026-09-25,Cinnamon Roll,18,4.2,1.4,False,23,0,5,False
+2026-09-25,Focaccia Slice,22,4.5,1.65,False,22,0,0,False
+2026-09-25,Pain au Chocolat,27,4.1,1.35,False,27,0,0,True
+2026-09-25,Sourdough Loaf,21,7.2,2.55,False,32,0,11,False
+2026-09-26,Baguette,42,4.0,1.1,True,42,0,0,True
+2026-09-26,Banana Bread Slice,23,3.6,1.1,False,23,0,0,True
+2026-09-26,Blueberry Muffin,50,3.8,1.2,True,50,0,0,True
+2026-09-26,Butter Croissant,61,3.5,1.05,False,63,0,2,False
+2026-09-26,Cinnamon Roll,22,4.2,1.4,False,22,0,0,False
+2026-09-26,Focaccia Slice,21,4.5,1.65,False,25,0,4,False
+2026-09-26,Pain au Chocolat,25,4.1,1.35,False,34,0,9,False
+2026-09-26,Sourdough Loaf,25,7.2,2.55,False,29,0,4,False
+2026-09-27,Baguette,22,4.0,1.1,False,31,0,9,False
+2026-09-27,Banana Bread Slice,21,3.6,1.1,False,22,0,1,False
+2026-09-27,Blueberry Muffin,34,3.8,1.2,False,36,0,2,False
+2026-09-27,Butter Croissant,39,3.5,1.05,False,53,0,14,False
+2026-09-27,Cinnamon Roll,21,4.2,1.4,False,21,0,0,True
+2026-09-27,Focaccia Slice,21,4.5,1.65,False,24,0,3,False
+2026-09-27,Pain au Chocolat,28,4.1,1.35,False,33,0,5,False
+2026-09-27,Sourdough Loaf,30,7.2,2.55,False,30,0,0,False
+2026-09-28,Baguette,22,4.0,1.1,False,23,0,1,False
+2026-09-28,Banana Bread Slice,13,3.6,1.1,False,14,0,1,False
+2026-09-28,Blueberry Muffin,17,3.8,1.2,False,20,0,3,False
+2026-09-28,Butter Croissant,31,3.5,1.05,False,40,0,9,False
+2026-09-28,Cinnamon Roll,12,4.2,1.4,False,12,0,0,True
+2026-09-28,Focaccia Slice,14,4.5,1.65,False,16,0,2,False
+2026-09-28,Pain au Chocolat,22,4.1,1.35,False,22,0,0,True
+2026-09-28,Sourdough Loaf,24,7.2,2.55,True,26,0,2,False
+2026-09-29,Baguette,24,4.0,1.1,False,24,0,0,True
+2026-09-29,Banana Bread Slice,16,3.6,1.1,False,16,0,0,True
+2026-09-29,Blueberry Muffin,26,3.8,1.2,False,33,0,7,False
+2026-09-29,Butter Croissant,39,3.5,1.05,False,41,0,2,False
+2026-09-29,Cinnamon Roll,14,4.2,1.4,False,14,0,0,True
+2026-09-29,Focaccia Slice,14,4.5,1.65,False,15,0,1,False
+2026-09-29,Pain au Chocolat,23,4.1,1.35,False,28,0,5,False
+2026-09-29,Sourdough Loaf,24,7.2,2.55,False,25,0,1,False
+2026-09-30,Baguette,22,4.0,1.1,False,22,0,0,True
+2026-09-30,Banana Bread Slice,16,3.6,1.1,False,16,0,0,True
+2026-09-30,Blueberry Muffin,23,3.8,1.2,False,32,0,9,False
+2026-09-30,Butter Croissant,41,3.5,1.05,False,42,0,1,False
+2026-09-30,Cinnamon Roll,16,4.2,1.4,False,19,0,3,False
+2026-09-30,Focaccia Slice,15,4.5,1.65,False,15,0,0,False
+2026-09-30,Pain au Chocolat,25,4.1,1.35,False,29,0,4,False
+2026-09-30,Sourdough Loaf,22,7.2,2.55,False,26,0,4,False
+2026-10-01,Baguette,25,4.0,1.1,False,26,0,1,False
+2026-10-01,Banana Bread Slice,12,3.6,1.1,False,19,0,7,False
+2026-10-01,Blueberry Muffin,31,3.8,1.2,False,33,0,2,False
+2026-10-01,Butter Croissant,41,3.5,1.05,False,41,0,0,True
+2026-10-01,Cinnamon Roll,15,4.2,1.4,False,15,0,0,True
+2026-10-01,Focaccia Slice,18,4.5,1.65,False,19,0,1,False
+2026-10-01,Pain au Chocolat,21,4.1,1.35,False,22,0,1,False
+2026-10-01,Sourdough Loaf,21,7.2,2.55,False,22,0,1,False
+2026-10-02,Baguette,30,4.0,1.1,False,34,0,4,False
+2026-10-02,Banana Bread Slice,17,3.6,1.1,False,22,0,5,False
+2026-10-02,Blueberry Muffin,26,3.8,1.2,False,36,0,10,False
+2026-10-02,Butter Croissant,37,3.5,1.05,False,56,0,19,False
+2026-10-02,Cinnamon Roll,17,4.2,1.4,False,22,0,5,False
+2026-10-02,Focaccia Slice,18,4.5,1.65,False,18,0,0,True
+2026-10-02,Pain au Chocolat,26,4.1,1.35,False,34,0,8,False
+2026-10-02,Sourdough Loaf,21,7.2,2.55,False,34,0,13,False
+2026-10-03,Baguette,32,4.0,1.1,False,40,0,8,False
+2026-10-03,Banana Bread Slice,23,3.6,1.1,False,24,0,1,False
+2026-10-03,Blueberry Muffin,39,3.8,1.2,False,45,0,6,False
+2026-10-03,Butter Croissant,39,3.5,1.05,False,66,0,27,False
+2026-10-03,Cinnamon Roll,23,4.2,1.4,False,23,0,0,True
+2026-10-03,Focaccia Slice,18,4.5,1.65,False,27,0,9,False
+2026-10-03,Pain au Chocolat,27,4.1,1.35,False,36,0,9,False
+2026-10-03,Sourdough Loaf,26,7.2,2.55,False,36,0,10,False
+2026-10-04,Baguette,36,4.0,1.1,False,39,0,3,False
+2026-10-04,Banana Bread Slice,19,3.6,1.1,False,19,0,0,True
+2026-10-04,Blueberry Muffin,39,3.8,1.2,True,39,0,0,True
+2026-10-04,Butter Croissant,46,3.5,1.05,False,56,0,10,False
+2026-10-04,Cinnamon Roll,20,4.2,1.4,False,29,0,9,False
+2026-10-04,Focaccia Slice,20,4.5,1.65,False,24,0,4,False
+2026-10-04,Pain au Chocolat,34,4.1,1.35,False,34,0,0,False
+2026-10-04,Sourdough Loaf,32,7.2,2.55,False,32,0,0,True
+2026-10-05,Baguette,19,4.0,1.1,False,24,0,5,False
+2026-10-05,Banana Bread Slice,14,3.6,1.1,False,14,0,0,False
+2026-10-05,Blueberry Muffin,27,3.8,1.2,False,27,0,0,True
+2026-10-05,Butter Croissant,34,3.5,1.05,False,37,0,3,False
+2026-10-05,Cinnamon Roll,13,4.2,1.4,False,16,0,3,False
+2026-10-05,Focaccia Slice,14,4.5,1.65,False,14,0,0,False
+2026-10-05,Pain au Chocolat,18,4.1,1.35,False,25,0,7,False
+2026-10-05,Sourdough Loaf,13,7.2,2.55,False,13,0,0,True
+2026-10-06,Baguette,21,4.0,1.1,False,22,0,1,False
+2026-10-06,Banana Bread Slice,10,3.6,1.1,False,16,0,6,False
+2026-10-06,Blueberry Muffin,24,3.8,1.2,False,24,0,0,True
+2026-10-06,Butter Croissant,22,3.5,1.05,False,40,0,18,False
+2026-10-06,Cinnamon Roll,16,4.2,1.4,False,18,0,2,False
+2026-10-06,Focaccia Slice,13,4.5,1.65,False,13,0,0,False
+2026-10-06,Pain au Chocolat,28,4.1,1.35,True,28,0,0,True
+2026-10-06,Sourdough Loaf,26,7.2,2.55,False,27,0,1,False
+2026-10-07,Baguette,25,4.0,1.1,False,25,0,0,False
+2026-10-07,Banana Bread Slice,15,3.6,1.1,False,17,0,2,False
+2026-10-07,Blueberry Muffin,24,3.8,1.2,False,31,0,7,False
+2026-10-07,Butter Croissant,35,3.5,1.05,False,35,0,0,True
+2026-10-07,Cinnamon Roll,16,4.2,1.4,False,21,0,5,False
+2026-10-07,Focaccia Slice,14,4.5,1.65,False,17,0,3,False
+2026-10-07,Pain au Chocolat,13,4.1,1.35,False,26,0,13,False
+2026-10-07,Sourdough Loaf,24,7.2,2.55,False,24,0,0,True
+2026-10-08,Baguette,30,4.0,1.1,True,35,0,5,False
+2026-10-08,Banana Bread Slice,11,3.6,1.1,False,15,0,4,False
+2026-10-08,Blueberry Muffin,31,3.8,1.2,False,31,0,0,True
+2026-10-08,Butter Croissant,31,3.5,1.05,False,49,0,18,False
+2026-10-08,Cinnamon Roll,15,4.2,1.4,False,20,0,5,False
+2026-10-08,Focaccia Slice,14,4.5,1.65,False,18,0,4,False
+2026-10-08,Pain au Chocolat,26,4.1,1.35,False,26,0,0,True
+2026-10-08,Sourdough Loaf,24,7.2,2.55,False,25,0,1,False
+2026-10-09,Baguette,29,4.0,1.1,False,29,0,0,True
+2026-10-09,Banana Bread Slice,18,3.6,1.1,False,18,0,0,True
+2026-10-09,Blueberry Muffin,36,3.8,1.2,False,36,0,0,True
+2026-10-09,Butter Croissant,38,3.5,1.05,False,49,0,11,False
+2026-10-09,Cinnamon Roll,19,4.2,1.4,False,19,0,0,True
+2026-10-09,Focaccia Slice,17,4.5,1.65,False,17,0,0,True
+2026-10-09,Pain au Chocolat,27,4.1,1.35,False,30,0,3,False
+2026-10-09,Sourdough Loaf,28,7.2,2.55,True,38,0,10,False
+2026-10-10,Baguette,30,4.0,1.1,False,35,0,5,False
+2026-10-10,Banana Bread Slice,23,3.6,1.1,False,23,0,0,False
+2026-10-10,Blueberry Muffin,38,3.8,1.2,False,42,0,4,False
+2026-10-10,Butter Croissant,68,3.5,1.05,False,68,0,0,True
+2026-10-10,Cinnamon Roll,22,4.2,1.4,False,28,0,6,False
+2026-10-10,Focaccia Slice,20,4.5,1.65,False,23,0,3,False
+2026-10-10,Pain au Chocolat,27,4.1,1.35,False,37,0,10,False
+2026-10-10,Sourdough Loaf,32,7.2,2.55,False,34,0,2,False
+2026-10-11,Baguette,27,4.0,1.1,False,34,0,7,False
+2026-10-11,Banana Bread Slice,18,3.6,1.1,False,18,0,0,True
+2026-10-11,Blueberry Muffin,39,3.8,1.2,False,41,0,2,False
+2026-10-11,Butter Croissant,53,3.5,1.05,False,60,0,7,False
+2026-10-11,Cinnamon Roll,19,4.2,1.4,False,23,0,4,False
+2026-10-11,Focaccia Slice,23,4.5,1.65,False,23,0,0,False
+2026-10-11,Pain au Chocolat,31,4.1,1.35,False,31,0,0,False
+2026-10-11,Sourdough Loaf,27,7.2,2.55,False,28,0,1,False
+2026-10-12,Baguette,17,4.0,1.1,False,27,0,10,False
+2026-10-12,Banana Bread Slice,16,3.6,1.1,False,16,0,0,False
+2026-10-12,Blueberry Muffin,23,3.8,1.2,False,28,0,5,False
+2026-10-12,Butter Croissant,31,3.5,1.05,False,42,0,11,False
+2026-10-12,Cinnamon Roll,18,4.2,1.4,False,18,0,0,False
+2026-10-12,Focaccia Slice,17,4.5,1.65,True,19,0,2,False
+2026-10-12,Pain au Chocolat,20,4.1,1.35,False,27,0,7,False
+2026-10-12,Sourdough Loaf,14,7.2,2.55,False,14,0,0,True
+2026-10-13,Baguette,20,4.0,1.1,True,24,0,4,False
+2026-10-13,Banana Bread Slice,11,3.6,1.1,False,18,0,7,False
+2026-10-13,Blueberry Muffin,27,3.8,1.2,True,38,0,11,False
+2026-10-13,Butter Croissant,36,3.5,1.05,False,46,0,10,False
+2026-10-13,Cinnamon Roll,14,4.2,1.4,False,18,0,4,False
+2026-10-13,Focaccia Slice,15,4.5,1.65,False,18,0,3,False
+2026-10-13,Pain au Chocolat,18,4.1,1.35,False,29,0,11,False
+2026-10-13,Sourdough Loaf,23,7.2,2.55,False,23,0,0,True
+2026-10-14,Baguette,25,4.0,1.1,False,29,0,4,False
+2026-10-14,Banana Bread Slice,14,3.6,1.1,False,14,0,0,False
+2026-10-14,Blueberry Muffin,27,3.8,1.2,True,27,0,0,True
+2026-10-14,Butter Croissant,36,3.5,1.05,False,36,0,0,True
+2026-10-14,Cinnamon Roll,15,4.2,1.4,False,17,0,2,False
+2026-10-14,Focaccia Slice,15,4.5,1.65,False,15,0,0,True
+2026-10-14,Pain au Chocolat,22,4.1,1.35,False,23,0,1,False
+2026-10-14,Sourdough Loaf,23,7.2,2.55,False,25,0,2,False
+2026-10-15,Baguette,21,4.0,1.1,False,30,0,9,False
+2026-10-15,Banana Bread Slice,13,3.6,1.1,False,16,0,3,False
+2026-10-15,Blueberry Muffin,29,3.8,1.2,False,32,0,3,False
+2026-10-15,Butter Croissant,37,3.5,1.05,False,52,0,15,False
+2026-10-15,Cinnamon Roll,14,4.2,1.4,False,21,0,7,False
+2026-10-15,Focaccia Slice,19,4.5,1.65,False,21,0,2,False
+2026-10-15,Pain au Chocolat,24,4.1,1.35,False,24,0,0,True
+2026-10-15,Sourdough Loaf,22,7.2,2.55,False,22,0,0,False
+2026-10-16,Baguette,24,4.0,1.1,False,24,0,0,True
+2026-10-16,Banana Bread Slice,17,3.6,1.1,False,19,0,2,False
+2026-10-16,Blueberry Muffin,39,3.8,1.2,False,39,0,0,True
+2026-10-16,Butter Croissant,38,3.5,1.05,False,51,0,13,False
+2026-10-16,Cinnamon Roll,19,4.2,1.4,False,22,0,3,False
+2026-10-16,Focaccia Slice,13,4.5,1.65,False,21,0,8,False
+2026-10-16,Pain au Chocolat,19,4.1,1.35,False,33,0,14,False
+2026-10-16,Sourdough Loaf,24,7.2,2.55,False,26,0,2,False
+2026-10-17,Baguette,34,4.0,1.1,False,41,0,7,False
+2026-10-17,Banana Bread Slice,20,3.6,1.1,False,24,0,4,False
+2026-10-17,Blueberry Muffin,33,3.8,1.2,False,33,0,0,True
+2026-10-17,Butter Croissant,66,3.5,1.05,True,78,0,12,False
+2026-10-17,Cinnamon Roll,28,4.2,1.4,False,28,0,0,True
+2026-10-17,Focaccia Slice,22,4.5,1.65,False,26,0,4,False
+2026-10-17,Pain au Chocolat,30,4.1,1.35,False,36,0,6,False
+2026-10-17,Sourdough Loaf,27,7.2,2.55,False,35,0,8,False
+2026-10-18,Baguette,29,4.0,1.1,False,29,0,0,True
+2026-10-18,Banana Bread Slice,19,3.6,1.1,False,19,0,0,False
+2026-10-18,Blueberry Muffin,26,3.8,1.2,False,36,0,10,False
+2026-10-18,Butter Croissant,52,3.5,1.05,False,56,0,4,False
+2026-10-18,Cinnamon Roll,18,4.2,1.4,False,28,0,10,False
+2026-10-18,Focaccia Slice,22,4.5,1.65,True,22,0,0,True
+2026-10-18,Pain au Chocolat,32,4.1,1.35,False,32,0,0,False
+2026-10-18,Sourdough Loaf,27,7.2,2.55,False,27,0,0,True
+2026-10-19,Baguette,21,4.0,1.1,True,30,0,9,False
+2026-10-19,Banana Bread Slice,14,3.6,1.1,False,15,0,1,False
+2026-10-19,Blueberry Muffin,21,3.8,1.2,False,21,0,0,True
+2026-10-19,Butter Croissant,23,3.5,1.05,False,36,0,13,False
+2026-10-19,Cinnamon Roll,9,4.2,1.4,False,15,0,6,False
+2026-10-19,Focaccia Slice,15,4.5,1.65,False,17,0,2,False
+2026-10-19,Pain au Chocolat,20,4.1,1.35,False,20,0,0,True
+2026-10-19,Sourdough Loaf,16,7.2,2.55,False,17,0,1,False
+2026-10-20,Baguette,12,4.0,1.1,False,23,0,11,False
+2026-10-20,Banana Bread Slice,16,3.6,1.1,False,17,0,1,False
+2026-10-20,Blueberry Muffin,21,3.8,1.2,False,21,0,0,True
+2026-10-20,Butter Croissant,43,3.5,1.05,False,43,0,0,True
+2026-10-20,Cinnamon Roll,15,4.2,1.4,False,15,0,0,True
+2026-10-20,Focaccia Slice,14,4.5,1.65,True,21,0,7,False
+2026-10-20,Pain au Chocolat,25,4.1,1.35,False,27,0,2,False
+2026-10-20,Sourdough Loaf,21,7.2,2.55,False,23,0,2,False
+2026-10-21,Baguette,17,4.0,1.1,False,31,0,14,False
+2026-10-21,Banana Bread Slice,17,3.6,1.1,False,17,0,0,True
+2026-10-21,Blueberry Muffin,15,3.8,1.2,False,29,0,14,False
+2026-10-21,Butter Croissant,44,3.5,1.05,False,48,0,4,False
+2026-10-21,Cinnamon Roll,13,4.2,1.4,False,19,0,6,False
+2026-10-21,Focaccia Slice,16,4.5,1.65,False,18,0,2,False
+2026-10-21,Pain au Chocolat,21,4.1,1.35,False,28,0,7,False
+2026-10-21,Sourdough Loaf,23,7.2,2.55,False,28,0,5,False
+2026-10-22,Baguette,27,4.0,1.1,False,30,0,3,False
+2026-10-22,Banana Bread Slice,16,3.6,1.1,False,16,0,0,False
+2026-10-22,Blueberry Muffin,26,3.8,1.2,False,33,0,7,False
+2026-10-22,Butter Croissant,41,3.5,1.05,False,41,0,0,True
+2026-10-22,Cinnamon Roll,13,4.2,1.4,False,19,0,6,False
+2026-10-22,Focaccia Slice,13,4.5,1.65,False,20,0,7,False
+2026-10-22,Pain au Chocolat,17,4.1,1.35,False,32,0,15,False
+2026-10-22,Sourdough Loaf,20,7.2,2.55,False,23,0,3,False
+2026-10-23,Baguette,36,4.0,1.1,False,36,0,0,True
+2026-10-23,Banana Bread Slice,16,3.6,1.1,False,19,0,3,False
+2026-10-23,Blueberry Muffin,31,3.8,1.2,False,37,0,6,False
+2026-10-23,Butter Croissant,49,3.5,1.05,False,56,0,7,False
+2026-10-23,Cinnamon Roll,18,4.2,1.4,False,21,0,3,False
+2026-10-23,Focaccia Slice,17,4.5,1.65,False,17,0,0,True
+2026-10-23,Pain au Chocolat,32,4.1,1.35,False,32,0,0,False
+2026-10-23,Sourdough Loaf,27,7.2,2.55,False,27,0,0,True
+2026-10-24,Baguette,42,4.0,1.1,False,44,0,2,False
+2026-10-24,Banana Bread Slice,24,3.6,1.1,True,24,0,0,True
+2026-10-24,Blueberry Muffin,34,3.8,1.2,False,40,0,6,False
+2026-10-24,Butter Croissant,56,3.5,1.05,False,56,0,0,True
+2026-10-24,Cinnamon Roll,23,4.2,1.4,False,26,0,3,False
+2026-10-24,Focaccia Slice,23,4.5,1.65,False,23,0,0,False
+2026-10-24,Pain au Chocolat,31,4.1,1.35,False,46,0,15,False
+2026-10-24,Sourdough Loaf,33,7.2,2.55,False,33,0,0,True
+2026-10-25,Baguette,37,4.0,1.1,False,45,0,8,False
+2026-10-25,Banana Bread Slice,17,3.6,1.1,False,17,0,0,False
+2026-10-25,Blueberry Muffin,37,3.8,1.2,False,43,0,6,False
+2026-10-25,Butter Croissant,56,3.5,1.05,False,56,0,0,True
+2026-10-25,Cinnamon Roll,24,4.2,1.4,False,24,0,0,False
+2026-10-25,Focaccia Slice,19,4.5,1.65,False,22,0,3,False
+2026-10-25,Pain au Chocolat,30,4.1,1.35,False,30,0,0,True
+2026-10-25,Sourdough Loaf,33,7.2,2.55,False,33,0,0,True
+2026-10-26,Baguette,21,4.0,1.1,False,23,0,2,False
+2026-10-26,Banana Bread Slice,12,3.6,1.1,False,12,0,0,False
+2026-10-26,Blueberry Muffin,24,3.8,1.2,False,29,0,5,False
+2026-10-26,Butter Croissant,40,3.5,1.05,False,41,0,1,False
+2026-10-26,Cinnamon Roll,11,4.2,1.4,False,13,0,2,False
+2026-10-26,Focaccia Slice,15,4.5,1.65,False,15,0,0,True
+2026-10-26,Pain au Chocolat,22,4.1,1.35,False,25,0,3,False
+2026-10-26,Sourdough Loaf,18,7.2,2.55,False,20,0,2,False
+2026-10-27,Baguette,22,4.0,1.1,False,27,0,5,False
+2026-10-27,Banana Bread Slice,15,3.6,1.1,False,15,0,0,True
+2026-10-27,Blueberry Muffin,30,3.8,1.2,False,30,0,0,False
+2026-10-27,Butter Croissant,25,3.5,1.05,False,48,0,23,False
+2026-10-27,Cinnamon Roll,17,4.2,1.4,False,17,0,0,False
+2026-10-27,Focaccia Slice,15,4.5,1.65,False,16,0,1,False
+2026-10-27,Pain au Chocolat,22,4.1,1.35,False,24,0,2,False
+2026-10-27,Sourdough Loaf,22,7.2,2.55,False,23,0,1,False
+2026-10-28,Baguette,25,4.0,1.1,False,31,0,6,False
+2026-10-28,Banana Bread Slice,16,3.6,1.1,False,16,0,0,True
+2026-10-28,Blueberry Muffin,30,3.8,1.2,False,32,0,2,False
+2026-10-28,Butter Croissant,41,3.5,1.05,True,41,0,0,True
+2026-10-28,Cinnamon Roll,18,4.2,1.4,False,18,0,0,True
+2026-10-28,Focaccia Slice,13,4.5,1.65,False,13,0,0,True
+2026-10-28,Pain au Chocolat,25,4.1,1.35,False,25,0,0,True
+2026-10-28,Sourdough Loaf,15,7.2,2.55,False,26,0,11,False
+2026-10-29,Baguette,27,4.0,1.1,False,33,0,6,False
+2026-10-29,Banana Bread Slice,15,3.6,1.1,False,15,0,0,False
+2026-10-29,Blueberry Muffin,25,3.8,1.2,False,27,0,2,False
+2026-10-29,Butter Croissant,36,3.5,1.05,False,47,0,11,False
+2026-10-29,Cinnamon Roll,21,4.2,1.4,False,21,0,0,False
+2026-10-29,Focaccia Slice,16,4.5,1.65,True,16,0,0,True
+2026-10-29,Pain au Chocolat,29,4.1,1.35,False,29,0,0,False
+2026-10-29,Sourdough Loaf,22,7.2,2.55,False,25,0,3,False
+2026-10-30,Baguette,31,4.0,1.1,False,32,0,1,False
+2026-10-30,Banana Bread Slice,16,3.6,1.1,False,21,0,5,False
+2026-10-30,Blueberry Muffin,37,3.8,1.2,False,37,0,0,True
+2026-10-30,Butter Croissant,36,3.5,1.05,False,39,0,3,False
+2026-10-30,Cinnamon Roll,23,4.2,1.4,False,26,0,3,False
+2026-10-30,Focaccia Slice,22,4.5,1.65,False,22,0,0,True
+2026-10-30,Pain au Chocolat,28,4.1,1.35,False,28,0,0,True
+2026-10-30,Sourdough Loaf,20,7.2,2.55,False,27,0,7,False
+2026-10-31,Baguette,34,4.0,1.1,False,41,0,7,False
+2026-10-31,Banana Bread Slice,21,3.6,1.1,False,26,0,5,False
+2026-10-31,Blueberry Muffin,38,3.8,1.2,False,42,0,4,False
+2026-10-31,Butter Croissant,60,3.5,1.05,False,66,0,6,False
+2026-10-31,Cinnamon Roll,27,4.2,1.4,False,27,0,0,False
+2026-10-31,Focaccia Slice,20,4.5,1.65,False,27,0,7,False
+2026-10-31,Pain au Chocolat,33,4.1,1.35,False,33,0,0,True
+2026-10-31,Sourdough Loaf,30,7.2,2.55,False,30,0,0,True
+2026-11-01,Baguette,27,4.0,1.1,False,27,0,0,True
+2026-11-01,Banana Bread Slice,22,3.6,1.1,False,23,0,1,False
+2026-11-01,Blueberry Muffin,37,3.8,1.2,False,47,0,10,False
+2026-11-01,Butter Croissant,51,3.5,1.05,False,60,0,9,False
+2026-11-01,Cinnamon Roll,24,4.2,1.4,False,25,0,1,False
+2026-11-01,Focaccia Slice,19,4.5,1.65,False,20,0,1,False
+2026-11-01,Pain au Chocolat,23,4.1,1.35,True,23,0,0,True
+2026-11-01,Sourdough Loaf,19,7.2,2.55,False,24,0,5,False
+2026-11-02,Baguette,25,4.0,1.1,False,25,0,0,True
+2026-11-02,Banana Bread Slice,14,3.6,1.1,False,15,0,1,False
+2026-11-02,Blueberry Muffin,23,3.8,1.2,False,26,0,3,False
+2026-11-02,Butter Croissant,35,3.5,1.05,True,43,0,8,False
+2026-11-02,Cinnamon Roll,15,4.2,1.4,False,15,0,0,True
+2026-11-02,Focaccia Slice,13,4.5,1.65,False,14,0,1,False
+2026-11-02,Pain au Chocolat,19,4.1,1.35,False,22,0,3,False
+2026-11-02,Sourdough Loaf,19,7.2,2.55,False,21,0,2,False
+2026-11-03,Baguette,18,4.0,1.1,False,20,0,2,False
+2026-11-03,Banana Bread Slice,12,3.6,1.1,False,16,0,4,False
+2026-11-03,Blueberry Muffin,24,3.8,1.2,False,24,0,0,True
+2026-11-03,Butter Croissant,32,3.5,1.05,False,32,0,0,True
+2026-11-03,Cinnamon Roll,15,4.2,1.4,False,15,0,0,True
+2026-11-03,Focaccia Slice,14,4.5,1.65,False,14,0,0,True
+2026-11-03,Pain au Chocolat,22,4.1,1.35,False,23,0,1,False
+2026-11-03,Sourdough Loaf,17,7.2,2.55,False,20,0,3,False
+2026-11-04,Baguette,30,4.0,1.1,False,30,0,0,True
+2026-11-04,Banana Bread Slice,13,3.6,1.1,False,13,0,0,True
+2026-11-04,Blueberry Muffin,27,3.8,1.2,False,27,0,0,True
+2026-11-04,Butter Croissant,31,3.5,1.05,True,43,0,12,False
+2026-11-04,Cinnamon Roll,13,4.2,1.4,False,13,0,0,True
+2026-11-04,Focaccia Slice,18,4.5,1.65,False,19,0,1,False
+2026-11-04,Pain au Chocolat,26,4.1,1.35,False,28,0,2,False
+2026-11-04,Sourdough Loaf,23,7.2,2.55,False,23,0,0,True
+2026-11-05,Baguette,32,4.0,1.1,True,32,0,0,True
+2026-11-05,Banana Bread Slice,15,3.6,1.1,False,15,0,0,True
+2026-11-05,Blueberry Muffin,27,3.8,1.2,False,27,0,0,True
+2026-11-05,Butter Croissant,37,3.5,1.05,False,49,0,12,False
+2026-11-05,Cinnamon Roll,19,4.2,1.4,False,19,0,0,False
+2026-11-05,Focaccia Slice,18,4.5,1.65,False,19,0,1,False
+2026-11-05,Pain au Chocolat,27,4.1,1.35,True,27,0,0,True
+2026-11-05,Sourdough Loaf,20,7.2,2.55,False,24,0,4,False
+2026-11-06,Baguette,33,4.0,1.1,True,33,0,0,True
+2026-11-06,Banana Bread Slice,21,3.6,1.1,True,21,0,0,True
+2026-11-06,Blueberry Muffin,24,3.8,1.2,False,36,0,12,False
+2026-11-06,Butter Croissant,44,3.5,1.05,False,44,0,0,True
+2026-11-06,Cinnamon Roll,21,4.2,1.4,True,25,0,4,False
+2026-11-06,Focaccia Slice,17,4.5,1.65,False,22,0,5,False
+2026-11-06,Pain au Chocolat,36,4.1,1.35,False,36,0,0,False
+2026-11-06,Sourdough Loaf,24,7.2,2.55,False,31,0,7,False
+2026-11-07,Baguette,42,4.0,1.1,False,42,0,0,True
+2026-11-07,Banana Bread Slice,20,3.6,1.1,False,25,0,5,False
+2026-11-07,Blueberry Muffin,40,3.8,1.2,False,44,0,4,False
+2026-11-07,Butter Croissant,55,3.5,1.05,False,70,0,15,False
+2026-11-07,Cinnamon Roll,19,4.2,1.4,False,29,0,10,False
+2026-11-07,Focaccia Slice,23,4.5,1.65,False,23,0,0,True
+2026-11-07,Pain au Chocolat,28,4.1,1.35,False,40,0,12,False
+2026-11-07,Sourdough Loaf,29,7.2,2.55,False,29,0,0,True
+2026-11-08,Baguette,32,4.0,1.1,False,36,0,4,False
+2026-11-08,Banana Bread Slice,17,3.6,1.1,False,17,0,0,True
+2026-11-08,Blueberry Muffin,19,3.8,1.2,False,38,0,19,False
+2026-11-08,Butter Croissant,46,3.5,1.05,False,47,0,1,False
+2026-11-08,Cinnamon Roll,22,4.2,1.4,True,22,0,0,True
+2026-11-08,Focaccia Slice,19,4.5,1.65,False,19,0,0,True
+2026-11-08,Pain au Chocolat,32,4.1,1.35,False,33,0,1,False
+2026-11-08,Sourdough Loaf,27,7.2,2.55,False,36,0,9,False
+2026-11-09,Baguette,23,4.0,1.1,False,26,0,3,False
+2026-11-09,Banana Bread Slice,13,3.6,1.1,False,14,0,1,False
+2026-11-09,Blueberry Muffin,25,3.8,1.2,False,31,0,6,False
+2026-11-09,Butter Croissant,40,3.5,1.05,False,46,0,6,False
+2026-11-09,Cinnamon Roll,15,4.2,1.4,False,17,0,2,False
+2026-11-09,Focaccia Slice,16,4.5,1.65,False,17,0,1,False
+2026-11-09,Pain au Chocolat,23,4.1,1.35,False,23,0,0,True
+2026-11-09,Sourdough Loaf,19,7.2,2.55,False,19,0,0,False
+2026-11-10,Baguette,24,4.0,1.1,False,24,0,0,True
+2026-11-10,Banana Bread Slice,15,3.6,1.1,False,17,0,2,False
+2026-11-10,Blueberry Muffin,23,3.8,1.2,False,27,0,4,False
+2026-11-10,Butter Croissant,36,3.5,1.05,True,50,0,14,False
+2026-11-10,Cinnamon Roll,15,4.2,1.4,False,16,0,1,False
+2026-11-10,Focaccia Slice,15,4.5,1.65,False,15,0,0,False
+2026-11-10,Pain au Chocolat,25,4.1,1.35,False,27,0,2,False
+2026-11-10,Sourdough Loaf,18,7.2,2.55,False,24,0,6,False
+2026-11-11,Baguette,32,4.0,1.1,False,32,0,0,True
+2026-11-11,Banana Bread Slice,15,3.6,1.1,False,16,0,1,False
+2026-11-11,Blueberry Muffin,28,3.8,1.2,True,28,0,0,True
+2026-11-11,Butter Croissant,41,3.5,1.05,False,41,0,0,True
+2026-11-11,Cinnamon Roll,19,4.2,1.4,False,23,0,4,False
+2026-11-11,Focaccia Slice,14,4.5,1.65,False,14,0,0,True
+2026-11-11,Pain au Chocolat,21,4.1,1.35,False,24,0,3,False
+2026-11-11,Sourdough Loaf,25,7.2,2.55,False,27,0,2,False
+2026-11-12,Baguette,23,4.0,1.1,False,31,0,8,False
+2026-11-12,Banana Bread Slice,15,3.6,1.1,False,16,0,1,False
+2026-11-12,Blueberry Muffin,28,3.8,1.2,False,34,0,6,False
+2026-11-12,Butter Croissant,37,3.5,1.05,False,47,0,10,False
+2026-11-12,Cinnamon Roll,20,4.2,1.4,False,23,0,3,False
+2026-11-12,Focaccia Slice,16,4.5,1.65,False,18,0,2,False
+2026-11-12,Pain au Chocolat,24,4.1,1.35,False,31,0,7,False
+2026-11-12,Sourdough Loaf,25,7.2,2.55,False,29,0,4,False
+2026-11-13,Baguette,29,4.0,1.1,False,38,0,9,False
+2026-11-13,Banana Bread Slice,16,3.6,1.1,False,18,0,2,False
+2026-11-13,Blueberry Muffin,31,3.8,1.2,False,35,0,4,False
+2026-11-13,Butter Croissant,49,3.5,1.05,False,58,0,9,False
+2026-11-13,Cinnamon Roll,16,4.2,1.4,True,26,0,10,False
+2026-11-13,Focaccia Slice,14,4.5,1.65,False,20,0,6,False
+2026-11-13,Pain au Chocolat,27,4.1,1.35,True,30,0,3,False
+2026-11-13,Sourdough Loaf,22,7.2,2.55,False,29,0,7,False
+2026-11-14,Baguette,37,4.0,1.1,False,37,0,0,True
+2026-11-14,Banana Bread Slice,23,3.6,1.1,False,23,0,0,True
+2026-11-14,Blueberry Muffin,43,3.8,1.2,False,44,0,1,False
+2026-11-14,Butter Croissant,59,3.5,1.05,False,59,0,0,True
+2026-11-14,Cinnamon Roll,18,4.2,1.4,False,29,0,11,False
+2026-11-14,Focaccia Slice,21,4.5,1.65,False,21,0,0,True
+2026-11-14,Pain au Chocolat,28,4.1,1.35,False,31,0,3,False
+2026-11-14,Sourdough Loaf,33,7.2,2.55,False,33,0,0,True
+2026-11-15,Baguette,31,4.0,1.1,False,39,0,8,False
+2026-11-15,Banana Bread Slice,19,3.6,1.1,False,21,0,2,False
+2026-11-15,Blueberry Muffin,38,3.8,1.2,False,38,0,0,False
+2026-11-15,Butter Croissant,50,3.5,1.05,False,58,0,8,False
+2026-11-15,Cinnamon Roll,15,4.2,1.4,False,15,0,0,True
+2026-11-15,Focaccia Slice,21,4.5,1.65,False,24,0,3,False
+2026-11-15,Pain au Chocolat,30,4.1,1.35,False,30,0,0,True
+2026-11-15,Sourdough Loaf,28,7.2,2.55,False,31,0,3,False
+2026-11-16,Baguette,23,4.0,1.1,False,23,0,0,True
+2026-11-16,Banana Bread Slice,15,3.6,1.1,False,15,0,0,False
+2026-11-16,Blueberry Muffin,30,3.8,1.2,False,31,0,1,False
+2026-11-16,Butter Croissant,36,3.5,1.05,False,40,0,4,False
+2026-11-16,Cinnamon Roll,16,4.2,1.4,False,16,0,0,True
+2026-11-16,Focaccia Slice,15,4.5,1.65,False,17,0,2,False
+2026-11-16,Pain au Chocolat,23,4.1,1.35,False,23,0,0,True
+2026-11-16,Sourdough Loaf,22,7.2,2.55,False,22,0,0,True
+2026-11-17,Baguette,27,4.0,1.1,False,27,0,0,True
+2026-11-17,Banana Bread Slice,12,3.6,1.1,False,19,0,7,False
+2026-11-17,Blueberry Muffin,31,3.8,1.2,False,32,0,1,False
+2026-11-17,Butter Croissant,40,3.5,1.05,False,42,0,2,False
+2026-11-17,Cinnamon Roll,17,4.2,1.4,False,17,0,0,True
+2026-11-17,Focaccia Slice,9,4.5,1.65,False,16,0,7,False
+2026-11-17,Pain au Chocolat,20,4.1,1.35,False,22,0,2,False
+2026-11-17,Sourdough Loaf,21,7.2,2.55,False,25,0,4,False
+2026-11-18,Baguette,19,4.0,1.1,False,29,0,10,False
+2026-11-18,Banana Bread Slice,17,3.6,1.1,False,17,0,0,True
+2026-11-18,Blueberry Muffin,27,3.8,1.2,False,32,0,5,False
+2026-11-18,Butter Croissant,29,3.5,1.05,False,34,0,5,False
+2026-11-18,Cinnamon Roll,17,4.2,1.4,False,19,0,2,False
+2026-11-18,Focaccia Slice,16,4.5,1.65,False,17,0,1,False
+2026-11-18,Pain au Chocolat,17,4.1,1.35,True,26,0,9,False
+2026-11-18,Sourdough Loaf,25,7.2,2.55,False,25,0,0,False
+2026-11-19,Baguette,25,4.0,1.1,False,29,0,4,False
+2026-11-19,Banana Bread Slice,15,3.6,1.1,False,17,0,2,False
+2026-11-19,Blueberry Muffin,25,3.8,1.2,False,35,0,10,False
+2026-11-19,Butter Croissant,45,3.5,1.05,True,62,0,17,False
+2026-11-19,Cinnamon Roll,16,4.2,1.4,False,21,0,5,False
+2026-11-19,Focaccia Slice,14,4.5,1.65,False,19,0,5,False
+2026-11-19,Pain au Chocolat,26,4.1,1.35,False,28,0,2,False
+2026-11-19,Sourdough Loaf,21,7.2,2.55,False,26,0,5,False
+2026-11-20,Baguette,28,4.0,1.1,False,36,0,8,False
+2026-11-20,Banana Bread Slice,18,3.6,1.1,False,23,0,5,False
+2026-11-20,Blueberry Muffin,35,3.8,1.2,False,35,0,0,True
+2026-11-20,Butter Croissant,49,3.5,1.05,False,49,0,0,False
+2026-11-20,Cinnamon Roll,15,4.2,1.4,False,15,0,0,True
+2026-11-20,Focaccia Slice,18,4.5,1.65,False,21,0,3,False
+2026-11-20,Pain au Chocolat,31,4.1,1.35,False,31,0,0,True
+2026-11-20,Sourdough Loaf,11,7.2,2.55,False,23,0,12,False

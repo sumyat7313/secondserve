@@ -1,0 +1,5 @@
+date,product_name,units_sold,selling_price,production_cost,promotion,units_produced,opening_stock,discarded_units,stockout_flag
+2026-11-18,Butter Croissant,39,3.50,1.05,false,45,0,6,false
+2026-11-18,Sourdough Loaf,21,7.20,2.55,false,24,0,3,false
+2026-11-19,Butter Croissant,43,3.50,1.05,true,46,0,3,false
+2026-11-19,Sourdough Loaf,23,7.20,2.55,false,25,0,2,false

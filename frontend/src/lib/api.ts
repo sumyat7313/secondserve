@@ -1,0 +1,34 @@
+import type { BacktestResponse, ForecastResponse } from "@/types";
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+async function parseResponse<T>(response: Response): Promise<T> {
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const message = typeof payload.detail === "string" ? payload.detail : "The API request failed.";
+    throw new Error(message);
+  }
+  return payload as T;
+}
+
+export async function getForecast(days = 7): Promise<ForecastResponse> {
+  const response = await fetch(`${API_BASE}/api/forecast?days=${days}`, { cache: "no-store" });
+  return parseResponse<ForecastResponse>(response);
+}
+
+export async function getBacktest(days = 28): Promise<BacktestResponse> {
+  const response = await fetch(`${API_BASE}/api/forecast/backtest?test_days=${days}`, { cache: "no-store" });
+  return parseResponse<BacktestResponse>(response);
+}
+
+export async function uploadSalesCsv(file: File): Promise<{ imported_rows: number; total_local_rows: number; storage: string; warning?: string | null }> {
+  const body = new FormData();
+  body.append("file", file);
+  const response = await fetch(`${API_BASE}/api/sales/import`, { method: "POST", body });
+  return parseResponse(response);
+}
+
+export async function getHealth(): Promise<{ status: string; supabase_configured: boolean }> {
+  const response = await fetch(`${API_BASE}/api/health`, { cache: "no-store" });
+  return parseResponse(response);
+}

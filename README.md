@@ -1,0 +1,209 @@
+# SecondServe — bakery demand & surplus intelligence
+
+SecondServe is a full-stack starter project for independent bakeries. This foundation includes a Next.js dashboard, a FastAPI backend, a synthetic 120-day sales dataset, CSV validation/import, an interpretable seasonal demand baseline, chronological backtesting, and an optional Supabase persistence layer.
+
+> **Dataset notice:** `data/sales.csv` is simulated data generated for development and demonstration. It is not actual bakery operating data and must not be presented as measured real-world impact.
+
+## What works in this starter
+
+- **Dashboard:** seven-day demand forecast, product-level forecast table, model backtest metrics, API health indicator, and CSV upload UI.
+- **CSV pipeline:** accepts required columns `date`, `product_name`, and `units_sold`; validates dates, non-negative quantities, booleans, and duplicate product/date rows.
+- **Forecast baseline:** median sales for the same weekday over the prior eight weeks, with transparent fallbacks when history is sparse.
+- **Backtesting:** rolling-origin evaluation that only uses data dated before each test day. Rows marked as stockouts are excluded from model evaluation because recorded sales may understate unconstrained demand.
+- **Prediction ranges:** approximate ranges derived from recent chronological backtest residuals. These are not calibrated guarantees.
+- **Supabase:** schema for products, sales, forecasts, production recommendations, and surplus events. The backend can read/write sales using a server-side service-role key; local CSV remains the fallback.
+
+## 1. Project structure
+
+```text
+secondserve/
+├── README.md
+├── .env.example
+├── data/
+│   └── sales.csv                     # 120 days × 8 synthetic bakery products
+├── backend/
+│   ├── requirements.txt
+│   ├── app/
+│   │   ├── main.py                   # FastAPI endpoints
+│   │   └── services/
+│   │       ├── data_pipeline.py      # CSV parsing and validation
+│   │       ├── forecasting.py        # Seasonal baseline + backtest
+│   │       └── storage.py            # Local CSV + optional Supabase
+│   ├── scripts/
+│   │   ├── generate_synthetic_data.py
+│   │   └── seed_supabase.py
+│   └── tests/
+├── frontend/
+│   ├── package.json
+│   └── src/
+│       ├── app/                      # Next.js UI
+│       ├── lib/api.ts                 # API client
+│       └── types/
+└── supabase/
+    └── schema.sql
+```
+
+## 2. Prerequisites
+
+- Python 3.10 or newer (Python 3.11 recommended)
+- Node.js 20 or newer and npm
+- VS Code
+- A Supabase project only if you want cloud persistence; local development does not require one
+
+## 3. Run the backend locally
+
+Open a terminal at the repository root (`secondserve/`).
+
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r backend/requirements.txt
+cp .env.example .env
+python -m backend.scripts.generate_synthetic_data --days 120 --seed 42
+uvicorn backend.app.main:app --reload --port 8000
+```
+
+### Windows PowerShell
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r backend/requirements.txt
+Copy-Item .env.example .env
+python -m backend.scripts.generate_synthetic_data --days 120 --seed 42
+uvicorn backend.app.main:app --reload --port 8000
+```
+
+Useful backend URLs:
+
+- Health: http://localhost:8000/api/health
+- Forecast: http://localhost:8000/api/forecast?days=7
+- Backtest: http://localhost:8000/api/forecast/backtest?test_days=28
+- Products: http://localhost:8000/api/products
+- Interactive API docs: http://localhost:8000/docs
+
+The backend reads `data/sales.csv` by default. Set `DATA_FILE` in `.env` to use a different local CSV path.
+
+## 4. Run the frontend locally
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create `frontend/.env.local`:
+
+```dotenv
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+Then start Next.js:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000. Keep the backend running in the first terminal.
+
+## 5. CSV upload format
+
+Required columns:
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | `YYYY-MM-DD` | Sales date |
+| `product_name` | text | Product or SKU name |
+| `units_sold` | integer ≥ 0 | Observed units sold |
+
+Optional columns:
+
+| Column | Type | Description |
+|---|---|---|
+| `selling_price` | number ≥ 0 | Unit selling price |
+| `production_cost` | number ≥ 0 | Unit production cost |
+| `promotion` | boolean | Whether a promotion was active |
+| `units_produced` | integer ≥ 0 | Units produced that day |
+| `opening_stock` | integer ≥ 0 | Usable stock at opening |
+| `discarded_units` | integer ≥ 0 | Units recorded as discarded |
+| `stockout_flag` | boolean | True if the product stocked out; the baseline excludes these observations from training/evaluation |
+
+Accepted boolean values: `true`/`false`, `yes`/`no`, and `1`/`0`. Common aliases `sales_date`, `product`, `item`, and `quantity_sold` are accepted. There must be no more than one row for each date/product pair; aggregate transaction-level records before import.
+
+A sample dataset is included at `data/sales.csv`. The API upload is limited to 5 MB. Import rows are merged into the local CSV by `(date, product_name)`; newly uploaded rows replace matching local rows. When Supabase is configured, uploaded rows are also upserted remotely.
+
+## 6. Regenerate synthetic data
+
+```bash
+# From repository root; default is 120 days, seed 42, ending yesterday.
+python -m backend.scripts.generate_synthetic_data --days 120 --seed 42
+
+# Reproducible custom end date and output path.
+python -m backend.scripts.generate_synthetic_data --days 180 --seed 7 --end-date 2026-11-20 --output data/sales.csv
+```
+
+The generator creates eight products with weekday demand patterns, gradual trend, occasional promotions, production variation, surplus, and some stockout days. It does not create a separate latent-demand column, so the forecasting model only sees observable sales and the stockout flag.
+
+## 7. Supabase setup (optional)
+
+1. Create a Supabase project.
+2. Open **SQL Editor** in the Supabase dashboard.
+3. Run all statements in `supabase/schema.sql`.
+4. Copy the project URL and service-role key into the root `.env` file:
+
+```dotenv
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVER_SIDE_SERVICE_ROLE_KEY
+```
+
+5. Restart the backend.
+6. To upload the included synthetic history to Supabase once, run from the repository root:
+
+```bash
+python -m backend.scripts.seed_supabase
+```
+
+The backend prefers Supabase sales records when it can read them and they are non-empty; otherwise, it falls back to `data/sales.csv`. CSV uploads always update the local file and are also synced to Supabase when credentials are configured.
+
+**Security:** keep `SUPABASE_SERVICE_ROLE_KEY` in the backend environment only. Never put it in `frontend/.env.local`, a `NEXT_PUBLIC_*` variable, browser code, screenshots, or Git. The starter enables Row Level Security and intentionally creates no anon/authenticated access policies. The service-role key bypasses RLS, so do not expose the unauthenticated API as a public production service. Before a real multi-bakery pilot, implement authentication, tenant/business ownership columns, authorization checks, and tenant-scoped RLS policies.
+
+## 8. Run tests
+
+From repository root, with the virtual environment active:
+
+```bash
+pytest backend/tests -q
+```
+
+## 9. Forecasting methodology and limitations
+
+The first model is intentionally an explainable baseline, not the final ML model:
+
+1. For a target date, find up to eight weeks of earlier observations for the same product and weekday.
+2. Predict using their median, which is less sensitive to outlier days than a mean.
+3. If there are fewer than two matching weekdays, use the recent 28-day product median when at least three observations exist; otherwise use the product's historical median.
+4. Estimate prediction ranges from residuals generated by chronological rolling-origin backtesting. Product-level residuals are used when enough observations exist; otherwise a global residual range is used.
+5. Compare the seasonal weekday median with a simple same-weekday-last-week benchmark.
+
+Important caveats:
+
+- A median baseline cannot learn complex promotion, holiday, weather, or price effects. The next modelling milestone should compare LightGBM or scikit-learn HistGradientBoosting against this baseline using the exact same chronological folds.
+- If a product stocks out, observed sales are censored demand. This starter excludes stockout-flagged observations; a stronger later version should model lost sales or treat demand as censored.
+- The synthetic data intentionally contains operational noise. Results on it are a software demonstration, not evidence of real-world accuracy.
+- Prediction intervals are rough empirical ranges. Calibrate coverage on untouched chronological holdouts before showing them as probabilistic confidence intervals.
+- The API currently has no user authentication or per-business data isolation. Run it locally or behind trusted access only until those controls are implemented.
+- The surplus rescue and Newsvendor production optimisation screens are planned follow-on milestones; their production logic is not implemented in this foundation.
+
+## 10. Suggested next milestones
+
+1. Add a product and inventory setup workflow (including costs, shelf-life, and usable stock rules).
+2. Implement the Newsvendor optimisation engine using underage/overage costs and forecast quantiles.
+3. Add an intraday surplus projection using remaining trading hours and current sales velocity.
+4. Add actual outcome capture (sold, discounted, redistributed, discarded) and a baseline comparison.
+5. Compare the seasonal baseline to a gradient-boosting model using walk-forward evaluation and per-product metrics.
+6. Add authentication, business workspaces, audit logs, and safe data isolation before any external pilot.
