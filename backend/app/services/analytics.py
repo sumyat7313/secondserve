@@ -18,8 +18,8 @@ import pandas as pd
 
 from backend.app.services.data_pipeline import normalize_sales_frame
 from backend.app.services.forecasting import chronological_backtest, predict_one
+from backend.app.services.ml_forecasting import compare_forecast_models
 
-MODEL_NAME = "seasonal_weekday_median"
 BASELINE_NAME = "last_week_same_day"
 POLICY_NAME = "newsvendor_residual_quantile"
 RESIDUAL_LOOKBACK_DAYS = 56
@@ -105,8 +105,24 @@ def build_performance_analytics(
         raise ValueError("test_days must be between 7 and 90.")
 
     canonical = normalize_sales_frame(sales)
-    historical_residuals = _build_historical_residuals(canonical)
     backtest = chronological_backtest(canonical, test_days=int(test_days))
+    model_comparison = compare_forecast_models(canonical, test_days=int(test_days))
+    selected_model = model_comparison["selected_model"]
+    selected_prediction_field = (
+        "gradient_boosting_prediction"
+        if selected_model == "hist_gradient_boosting"
+        else "seasonal_prediction"
+    )
+    selected_prediction_map = {
+        (row["date"], row["product_name"]): float(row[selected_prediction_field])
+        for row in model_comparison["predictions"]
+    }
+    selected_residuals: dict[str, list[tuple[pd.Timestamp, float]]] = {}
+    for row in model_comparison["predictions"]:
+        residual = float(row["actual"]) - float(row[selected_prediction_field])
+        selected_residuals.setdefault(str(row["product_name"]), []).append(
+            (pd.Timestamp(row["date"]), residual)
+        )
     start_date = pd.Timestamp(backtest["date_from"])
     end_date = pd.Timestamp(backtest["date_to"])
     period_rows = canonical[(canonical["date"] >= start_date) & (canonical["date"] <= end_date)].copy()
@@ -119,6 +135,11 @@ def build_performance_analytics(
     imputed_opening_stock_rows = 0
 
     for detail in backtest["predictions"]:
+        # Only replay dates where both candidate forecasts were evaluated on
+        # the same sampled rolling-origin holdout.
+        if (detail["date"], str(detail["product_name"])) not in selected_prediction_map:
+            skipped_policy_rows += 1
+            continue
         if detail.get("last_week_prediction") is None:
             skipped_policy_rows += 1
             continue
@@ -154,7 +175,8 @@ def build_performance_analytics(
         else:
             opening_stock = max(0, int(opening_value))
 
-        point_forecast = float(detail["predicted"])
+        detail_key = (detail["date"], product_name)
+        point_forecast = selected_prediction_map.get(detail_key, float(detail["predicted"]))
         baseline_forecast = float(detail["last_week_prediction"])
         actual_demand = int(observed["units_sold"])
         salvage_value = 0.0
@@ -164,7 +186,7 @@ def build_performance_analytics(
 
         residual_floor = target_date - pd.Timedelta(RESIDUAL_LOOKBACK_DAYS, unit="D")
         residuals = [
-            value for residual_date, value in historical_residuals.get(product_name, [])
+            value for residual_date, value in selected_residuals.get(product_name, [])
             if residual_floor <= residual_date < target_date
         ]
         if len(residuals) >= MIN_RESIDUALS:
@@ -253,15 +275,27 @@ def build_performance_analytics(
             "date_from": backtest["date_from"],
             "date_to": backtest["date_to"],
             "products": int(period_rows["product_name"].nunique()),
-            "observations": int(backtest["metrics"]["seasonal_weekday_median"]["observations"]),
+            "observations": int(model_comparison["models"][selected_model]["observations"]),
         },
         "forecast_performance": {
-            "model": MODEL_NAME,
+            "model": selected_model,
             "baseline_model": BASELINE_NAME,
-            "model_metrics": backtest["metrics"]["seasonal_weekday_median"],
-            "baseline_metrics": backtest["metrics"]["last_week_same_day"],
-            "mae_improvement_vs_baseline": backtest["metrics"]["mae_improvement_vs_last_week"],
-            "per_product": backtest.get("per_product", []),
+            "model_metrics": model_comparison["models"][selected_model],
+            "baseline_metrics": model_comparison["models"]["last_week_same_day"],
+            "mae_improvement_vs_baseline": (
+                round(
+                    (model_comparison["models"]["last_week_same_day"]["mae"] - model_comparison["models"][selected_model]["mae"])
+                    / model_comparison["models"]["last_week_same_day"]["mae"],
+                    4,
+                )
+                if model_comparison["models"]["last_week_same_day"]["mae"] not in (None, 0)
+                and model_comparison["models"][selected_model]["mae"] is not None
+                else None
+            ),
+            "per_product": model_comparison["per_product"],
+            "model_comparison": model_comparison["models"],
+            "selection_reason": model_comparison["selection_reason"],
+            "mae_improvement_vs_seasonal": model_comparison["mae_improvement_vs_seasonal"],
         },
         "policy_simulation": {
             "label": "Historical replay simulation",
@@ -296,9 +330,11 @@ def build_performance_analytics(
             "evidence_label": "All locally logged dates; operator-entered, self-reported and not independently verified. Kept separate from the forecast test period.",
         },
         "methodology": [
-            "Forecast metrics are rolling-origin chronological backtests; each prediction only uses dates strictly earlier than its test date.",
+            "Forecast metrics are sampled rolling-origin chronological backtests across the selected holdout window; each prediction only uses dates strictly earlier than its test date.",
+            "The production-policy replay uses the same sampled holdout dates for both policies so the comparison is like-for-like.",
             "The policy comparison replays two one-day order-up-to policies against non-stockout historical sales: last-week same-day target versus SecondServe's forecast and Newsvendor critical-ratio target.",
-            "The policy simulation uses historical opening stock when available, trailing historical median selling price and production cost, zero salvage value, and past-only rolling residuals. Missing opening stock is assumed to be zero and counted.",
+            "The policy simulation uses the model selected by chronological validation, historical opening stock when available, trailing median selling price and production cost, zero salvage value, and only earlier selected-model validation residuals where available. Missing opening stock is assumed to be zero and counted.",
+            model_comparison["selection_reason"],
             "Simulated leftover and stockout units are modelled outcomes, not measured food waste or actual lost sales. Cost exposure is an indicative proxy, not audited profit or savings.",
             "Recorded discarded units come from the historical CSV. Surplus rescue outcomes come from operator-entered event logs and are self-reported.",
         ],

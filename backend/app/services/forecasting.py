@@ -155,8 +155,8 @@ def chronological_backtest(sales: pd.DataFrame, test_days: int = 28) -> dict[str
     }
 
 
-def forecast_next_days(sales: pd.DataFrame, horizon_days: int = 7) -> dict[str, Any]:
-    """Forecast each product for the next horizon_days and estimate error bands."""
+def forecast_next_days_seasonal(sales: pd.DataFrame, horizon_days: int = 7) -> dict[str, Any]:
+    """Forecast each product with the established seasonal baseline."""
     if not 1 <= horizon_days <= 14:
         raise ValueError("horizon_days must be between 1 and 14.")
     canonical = normalize_sales_frame(sales)
@@ -217,3 +217,14 @@ def forecast_next_days(sales: pd.DataFrame, horizon_days: int = 7) -> dict[str, 
         "backtest_summary": backtest["metrics"] if backtest else None,
         "interval_note": "Intervals are estimated from recent rolling backtest errors; they are approximate, not calibrated guarantees.",
     }
+
+
+def forecast_next_days(sales: pd.DataFrame, horizon_days: int = 7) -> dict[str, Any]:
+    """Forecast using the validated model winner, falling back to seasonal median.
+
+    The import is local to avoid a circular import: the ML module reuses the
+    seasonal prediction and backtest functions defined above.
+    """
+    from backend.app.services.ml_forecasting import forecast_next_days_with_selection
+
+    return forecast_next_days_with_selection(sales, horizon_days=horizon_days)

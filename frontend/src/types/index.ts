@@ -16,6 +16,13 @@ export interface ForecastResponse {
   forecasts: ForecastRecord[];
   interval_note: string;
   data_source: string;
+  model_selection?: {
+    selected_model: string;
+    selection_reason: string;
+    mae_improvement_vs_seasonal: number | null;
+    comparison_observations: number;
+  };
+  model_comparison?: Record<string, MetricSet>;
 }
 
 export interface MetricSet {
@@ -23,6 +30,31 @@ export interface MetricSet {
   wape: number | null;
   observations: number;
   bias: number | null;
+  rmse?: number | null;
+}
+
+export interface ForecastModelComparison {
+  selected_model: string;
+  selection_reason: string;
+  minimum_mae_improvement_required: number;
+  minimum_test_observations: number;
+  test_days: number;
+  sampled_test_dates: number;
+  date_from: string;
+  date_to: string;
+  observations: number;
+  models: Record<string, MetricSet>;
+  mae_improvement_vs_seasonal: number | null;
+  training_summary: {
+    supervised_rows_available: number;
+    median_training_rows_per_fold: number;
+    median_training_dates_per_fold: number;
+    minimum_training_rows: number;
+    minimum_training_dates: number;
+  };
+  per_product: PerformanceProductMetrics[];
+  methodology: string[];
+  disclaimer: string;
 }
 
 export interface BacktestResponse {
@@ -34,7 +66,11 @@ export interface BacktestResponse {
     seasonal_weekday_median: MetricSet;
     last_week_same_day: MetricSet;
     mae_improvement_vs_last_week: number | null;
+    gradient_boosting?: MetricSet;
+    selected_model?: string;
+    selected_model_metrics?: MetricSet;
   };
+  model_comparison?: ForecastModelComparison;
   data_source: string;
 }
 
@@ -189,6 +225,9 @@ export interface PerformanceAnalyticsResponse {
     baseline_metrics: MetricSet;
     mae_improvement_vs_baseline: number | null;
     per_product: PerformanceProductMetrics[];
+    model_comparison?: Record<string, MetricSet>;
+    selection_reason?: string;
+    mae_improvement_vs_seasonal?: number | null;
   };
   policy_simulation: {
     label: string;

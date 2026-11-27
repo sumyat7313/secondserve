@@ -132,7 +132,7 @@ export default function PerformancePage() {
         <nav className="side-nav" aria-label="Main navigation">
           <a className="nav-item" href="/"><Gauge size={17} />Overview</a>
           <a className="nav-item" href="/forecast"><TrendingUp size={17} />Demand forecast</a>
-          <a className="nav-item" href="/production"><Package size={17} />Production planner</a>
+          <a className="nav-item" href="/production"><ShoppingBasket size={17} />Production planner</a>
           <a className="nav-item" href="/surplus"><Recycle size={17} />Surplus rescue</a>
           <a className="nav-item active" href="/performance"><BarChart3 size={17} />Performance</a>
         </nav>
@@ -226,6 +226,12 @@ export default function PerformancePage() {
                   </ResponsiveContainer> : <div className="chart-empty">Not enough comparable historical observations.</div>}
                 </div>
                 <div className="chart-footnote"><span>SecondServe is compared with a last-week same-day benchmark.</span><span>{report.forecast_performance.model_metrics.observations} observations</span></div>
+                {report.forecast_performance.selection_reason && (
+                  <div className="performance-callout">
+                    <strong>Automatic model selection</strong>
+                    <span>{report.forecast_performance.selection_reason}</span>
+                  </div>
+                )}
               </article>
 
               <article className="panel">

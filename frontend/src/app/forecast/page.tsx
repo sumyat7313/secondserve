@@ -50,7 +50,15 @@ function formatNumber(value: number | null | undefined, digits = 1) {
 }
 
 function methodLabel(method: string) {
+  if (method === "hist_gradient_boosting") return "Gradient boosting";
+  if (method.startsWith("weekday_median")) return "Seasonal weekday median";
   return method.replaceAll("_", " ");
+}
+
+function modelLabel(model: string | undefined) {
+  if (model === "hist_gradient_boosting") return "Gradient-boosted trees";
+  if (model === "seasonal_weekday_median") return "Seasonal weekday median";
+  return model ? model.replaceAll("_", " ") : "Model selection pending";
 }
 
 export default function DemandForecastPage() {
@@ -119,9 +127,15 @@ export default function DemandForecastPage() {
 
   const totalDemand = visibleRecords.reduce((sum, item) => sum + item.predicted_demand, 0);
   const averageDailyDemand = horizon > 0 ? totalDemand / horizon : 0;
-  const mae = backtest?.metrics.seasonal_weekday_median.mae;
-  const wape = backtest?.metrics.seasonal_weekday_median.wape;
-  const observations = backtest?.metrics.seasonal_weekday_median.observations;
+  const selectedMetrics = backtest?.metrics.selected_model_metrics ?? backtest?.metrics.seasonal_weekday_median;
+  const mae = selectedMetrics?.mae;
+  const wape = selectedMetrics?.wape;
+  const observations = selectedMetrics?.observations;
+  const modelComparisonRows = backtest?.model_comparison
+    ? Object.entries(backtest.model_comparison.models)
+    : [];
+  const chosenModel = forecast?.model_selection?.selected_model ?? forecast?.model ?? backtest?.model_comparison?.selected_model;
+  const selectionReason = forecast?.model_selection?.selection_reason ?? backtest?.model_comparison?.selection_reason;
 
   return (
     <main className="app-shell">
@@ -234,7 +248,7 @@ export default function DemandForecastPage() {
           <section className="panel forecast-detail-panel">
             <div className="panel-header">
               <div><div className="section-kicker">PROJECTED UNIT SALES</div><h2>{selectedProduct === "all" ? "Demand across all products" : selectedProduct}</h2><p>Forecast output with an approximate historical-error range.</p></div>
-              <div className="model-chip"><span /> Seasonal weekday median</div>
+              <div className="model-chip"><span /> {modelLabel(forecast?.model)}</div>
             </div>
             <div className="forecast-chart-legend">
               <span><i className="forecast-legend-dot predicted" />Predicted demand</span>
@@ -259,6 +273,42 @@ export default function DemandForecastPage() {
             <div className="chart-footnote"><span><Clock3 size={13} /> Last observed sales date: {forecast?.last_observed_date ?? "—"}</span><span>Units / day</span></div>
             {forecast?.interval_note && <p className="forecast-disclaimer">{forecast.interval_note}</p>}
           </section>
+
+          {backtest?.model_comparison && (
+            <section className="panel model-comparison-panel">
+              <div className="panel-header">
+                <div>
+                  <div className="section-kicker">AUTOMATIC MODEL SELECTION</div>
+                  <h2>Which forecasting model should SecondServe use?</h2>
+                  <p>Both models are evaluated using expanding-window chronological backtesting.</p>
+                </div>
+                <div className="model-chip"><CheckCircle2 size={12} /> {modelLabel(chosenModel)}</div>
+              </div>
+              <div className="performance-callout">
+                <strong>Selected: {modelLabel(chosenModel)}</strong>
+                <span>{selectionReason ?? "The selected model is based on historical holdout performance."}</span>
+              </div>
+              <div className="table-scroll">
+                <table className="data-table">
+                  <thead><tr><th>MODEL</th><th>MAE</th><th>WAPE</th><th>OBSERVATIONS</th><th>STATUS</th></tr></thead>
+                  <tbody>
+                    {modelComparisonRows.map(([name, metrics]) => (
+                      <tr key={name}>
+                        <td><strong>{modelLabel(name)}</strong></td>
+                        <td>{metrics.mae == null ? "—" : `${metrics.mae.toFixed(2)} units`}</td>
+                        <td>{metrics.wape == null ? "—" : `${(metrics.wape * 100).toFixed(1)}%`}</td>
+                        <td>{metrics.observations}</td>
+                        <td>{name === chosenModel ? <span className="method-pill">Selected</span> : <span className="history-cell">Compared</span>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="forecast-disclaimer">
+                Gradient boosting is considered only when it has at least {backtest.model_comparison.training_summary.minimum_training_rows} supervised training rows, {backtest.model_comparison.minimum_test_observations} comparable holdout observations, and improves MAE by at least {(backtest.model_comparison.minimum_mae_improvement_required * 100).toFixed(0)}%. This run sampled {backtest.model_comparison.sampled_test_dates} rolling-origin dates across the {backtest.model_comparison.test_days}-day holdout. Otherwise the seasonal baseline remains active.
+              </p>
+            </section>
+          )}
 
           <section className="panel products-panel forecast-table-panel">
             <div className="panel-header products-header">
@@ -288,9 +338,10 @@ export default function DemandForecastPage() {
             <article className="panel forecast-note-panel">
               <div className="panel-header compact"><div><div className="section-kicker">MODEL INTERPRETATION</div><h2>How to read this forecast</h2><p>What the current model is doing.</p></div><div className="round-icon"><Gauge size={18} /></div></div>
               <div className="interpretation-list">
-                <div><strong>Seasonal weekday median</strong><span>Uses recent observations from the same weekday to make a robust estimate for each product.</span></div>
-                <div><strong>Historical-error range</strong><span>Lower and upper estimates are derived from chronological backtest errors. They are approximate, not guarantees.</span></div>
-                <div><strong>Stockout-aware history</strong><span>Records flagged as stockouts are excluded from model training because recorded sales may understate demand.</span></div>
+                <div><strong>{modelLabel(chosenModel)}</strong><span>{chosenModel === "hist_gradient_boosting" ? "A pooled gradient-boosted tree model learns from calendar patterns, recent sales lags, rolling demand and product identity." : "Uses recent observations from the same weekday as a robust fallback when the ML model does not meet the validation threshold."}</span></div>
+                <div><strong>Chronological model selection</strong><span>Each test date is predicted using a model trained only on earlier dates. The ML model must beat the seasonal baseline by at least 2% MAE to be selected.</span></div>
+                <div><strong>Stockout-aware history</strong><span>Records flagged as stockouts are excluded as training targets and censored sales are not used as historical demand features.</span></div>
+                <div><strong>Historical-error range</strong><span>Prediction ranges are estimated from rolling backtest residuals. They are approximate, not guarantees.</span></div>
               </div>
             </article>
             <article className="panel forecast-health-panel">

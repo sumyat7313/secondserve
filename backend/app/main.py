@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app.services.analytics import build_performance_analytics
 from backend.app.services.data_pipeline import DataValidationError, parse_sales_csv
 from backend.app.services.forecasting import chronological_backtest, forecast_next_days
+from backend.app.services.ml_forecasting import compare_forecast_models
 from backend.app.services.production import build_production_plan
 from backend.app.services.storage import (
     import_sales_rows,
@@ -151,6 +152,13 @@ def backtest(test_days: int = Query(default=28, ge=7, le=90)) -> dict:
     try:
         sales, source = load_sales_frame()
         result = chronological_backtest(sales, test_days=test_days)
+        comparison = compare_forecast_models(sales, test_days=test_days)
+        selected_metrics = comparison["models"][comparison["selected_model"]]
+        result["model_comparison"] = comparison
+        result["metrics"]["gradient_boosting"] = comparison["models"]["hist_gradient_boosting"]
+        result["metrics"]["last_week_same_day"] = comparison["models"]["last_week_same_day"]
+        result["metrics"]["selected_model"] = comparison["selected_model"]
+        result["metrics"]["selected_model_metrics"] = selected_metrics
         result["data_source"] = source
         return result
     except (FileNotFoundError, DataValidationError, ValueError) as exc:
