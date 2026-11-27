@@ -1,0 +1,23 @@
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Next.js
+node_modules/
+.next/
+out/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Operating system
+.DS_Store
+
+# Logs
+*.log
