@@ -158,3 +158,70 @@ export interface SurplusOutcomeEvent extends SurplusOutcomeRequest {
   event_id: string;
   recorded_at: string;
 }
+
+export interface PerformancePolicyMetrics {
+  name: string;
+  observations: number;
+  simulated_production_units: number;
+  simulated_leftover_units: number;
+  simulated_stockout_units: number;
+  simulated_cost_exposure: number;
+}
+
+export interface PerformanceProductMetrics extends MetricSet {
+  product_name: string;
+}
+
+export interface PerformanceAnalyticsResponse {
+  generated_at: string;
+  data_source: string;
+  evaluation_period: {
+    test_days: number;
+    date_from: string;
+    date_to: string;
+    products: number;
+    observations: number;
+  };
+  forecast_performance: {
+    model: string;
+    baseline_model: string;
+    model_metrics: MetricSet;
+    baseline_metrics: MetricSet;
+    mae_improvement_vs_baseline: number | null;
+    per_product: PerformanceProductMetrics[];
+  };
+  policy_simulation: {
+    label: string;
+    baseline: PerformancePolicyMetrics;
+    secondserve: PerformancePolicyMetrics;
+    comparison: {
+      leftover_units_reduction: number;
+      leftover_units_reduction_pct: number | null;
+      stockout_units_reduction: number;
+      stockout_units_reduction_pct: number | null;
+      cost_exposure_reduction: number;
+      cost_exposure_reduction_pct: number | null;
+    };
+    skipped_rows: number;
+    opening_stock_imputed_zero_rows: number;
+  };
+  observed_operations: {
+    recorded_discarded_units: number;
+    recorded_units_sold: number;
+    recorded_units_produced: number;
+    recorded_discard_rate: number | null;
+    rows_in_period: number;
+    rows_with_discard_data: number;
+    discard_data_completeness: number;
+    evidence_label: string;
+  };
+  surplus_outcomes: {
+    events_recorded: number;
+    recorded_recovered_units: number;
+    recorded_discarded_outcome_units: number;
+    actions: Record<string, { events: number; units: number }>;
+    evidence_label: string;
+  };
+  methodology: string[];
+  disclaimer: string;
+}

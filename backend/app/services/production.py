@@ -90,7 +90,7 @@ def build_production_plan(
     """
     canonical = normalize_sales_frame(sales)
     latest_sales_date = pd.Timestamp(canonical["date"].max())
-    earliest_plan_date = latest_sales_date + pd.Timedelta(days=1)
+    earliest_plan_date = latest_sales_date + pd.Timedelta(1, unit="D")
 
     if production_date is None:
         target_date = earliest_plan_date
@@ -98,7 +98,7 @@ def build_production_plan(
         target_date = pd.Timestamp(production_date).normalize()
         if target_date <= latest_sales_date:
             raise ValueError("Production date must be after the latest recorded sales date.")
-        if target_date > latest_sales_date + pd.Timedelta(days=14):
+        if target_date > latest_sales_date + pd.Timedelta(14, unit="D"):
             raise ValueError("Production date must be within the next 14 days.")
 
     day_offset = int((target_date - latest_sales_date).days)
@@ -130,7 +130,7 @@ def build_production_plan(
     for product_name in sorted(day_forecasts):
         forecast_row = day_forecasts[product_name]
         product_rows = canonical[canonical["product_name"] == product_name].sort_values("date")
-        recent_rows = product_rows[product_rows["date"] >= latest_sales_date - pd.Timedelta(days=27)]
+        recent_rows = product_rows[product_rows["date"] >= latest_sales_date - pd.Timedelta(27, unit="D")]
         selling_price = _median_or_none(recent_rows["selling_price"])
         production_cost = _median_or_none(recent_rows["production_cost"])
 

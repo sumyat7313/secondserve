@@ -49,7 +49,7 @@ def build_surplus_analysis(
 
     canonical = normalize_sales_frame(sales)
     latest_sales_date = pd.Timestamp(canonical["date"].max())
-    first_forecast_date = latest_sales_date + pd.Timedelta(days=1)
+    first_forecast_date = latest_sales_date + pd.Timedelta(1, unit="D")
 
     if analysis_date is None:
         target_date = first_forecast_date
@@ -57,7 +57,7 @@ def build_surplus_analysis(
         target_date = pd.Timestamp(analysis_date).normalize()
         if target_date <= latest_sales_date:
             raise ValueError("Analysis date must be after the latest recorded sales date.")
-        if target_date > latest_sales_date + pd.Timedelta(days=14):
+        if target_date > latest_sales_date + pd.Timedelta(14, unit="D"):
             raise ValueError("Analysis date must be within the next 14 days.")
 
     day_offset = int((target_date - latest_sales_date).days)
@@ -79,7 +79,7 @@ def build_surplus_analysis(
     for product_name in sorted(forecast_rows):
         forecast_row = forecast_rows[product_name]
         product_rows = canonical[canonical["product_name"] == product_name]
-        recent_rows = product_rows[product_rows["date"] >= latest_sales_date - pd.Timedelta(days=27)]
+        recent_rows = product_rows[product_rows["date"] >= latest_sales_date - pd.Timedelta(27, unit="D")]
         selling_price = _median_or_none(recent_rows["selling_price"])
         item_input = inputs.get(product_name)
 

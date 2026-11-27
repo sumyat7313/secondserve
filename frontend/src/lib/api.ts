@@ -1,4 +1,4 @@
-import type { BacktestResponse, ForecastResponse, ProductionInventoryInput, ProductionPlanResponse, SurplusAnalysisRequest, SurplusAnalysisResponse, SurplusOutcomeEvent, SurplusOutcomeRequest } from "@/types";
+import type { BacktestResponse, ForecastResponse, ProductionInventoryInput, ProductionPlanResponse, SurplusAnalysisRequest, SurplusAnalysisResponse, SurplusOutcomeEvent, SurplusOutcomeRequest, PerformanceAnalyticsResponse } from "@/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -69,4 +69,9 @@ export async function recordSurplusOutcome(request: SurplusOutcomeRequest): Prom
     cache: "no-store",
   });
   return parseResponse<{ event: SurplusOutcomeEvent; storage: string }>(response);
+}
+
+export async function getPerformanceAnalytics(testDays = 28): Promise<PerformanceAnalyticsResponse> {
+  const response = await fetch(`${API_BASE}/api/analytics/performance?test_days=${testDays}`, { cache: "no-store" });
+  return parseResponse<PerformanceAnalyticsResponse>(response);
 }

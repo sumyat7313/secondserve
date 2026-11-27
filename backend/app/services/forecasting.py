@@ -33,7 +33,7 @@ def predict_one(
     if history.empty:
         return 0.0, "no_history", 0
 
-    lookback_start = target_date - pd.Timedelta(days=history_weeks * 7)
+    lookback_start = target_date - pd.Timedelta(history_weeks * 7, unit="D")
     weekday_history = history[
         (history["date"] >= lookback_start)
         & (history["date"].dt.dayofweek == target_date.dayofweek)
@@ -47,7 +47,7 @@ def predict_one(
             int(len(weekday_history)),
         )
 
-    recent_history = history[history["date"] >= target_date - pd.Timedelta(days=28)]
+    recent_history = history[history["date"] >= target_date - pd.Timedelta(28, unit="D")]
     if len(recent_history) >= 3:
         return float(recent_history["units_sold"].median()), "recent_28d_median_fallback", int(len(recent_history))
 
@@ -99,7 +99,7 @@ def chronological_backtest(sales: pd.DataFrame, test_days: int = 28) -> dict[str
                 canonical, str(observed.product_name), test_date
             )
             history = _usable_history(canonical, str(observed.product_name), test_date)
-            previous_week = history[history["date"] == test_date - pd.Timedelta(days=7)]
+            previous_week = history[history["date"] == test_date - pd.Timedelta(7, unit="D")]
             if not previous_week.empty:
                 last_week_prediction = float(previous_week.iloc[-1]["units_sold"])
                 last_week_actual.append(float(observed.units_sold))
@@ -181,7 +181,7 @@ def forecast_next_days(sales: pd.DataFrame, horizon_days: int = 7) -> dict[str, 
 
     forecasts: list[dict[str, Any]] = []
     for offset in range(1, horizon_days + 1):
-        target_date = last_date + pd.Timedelta(days=offset)
+        target_date = last_date + pd.Timedelta(offset, unit="D")
         for product_name in products:
             predicted, method, count = predict_one(canonical, product_name, target_date)
             product_errors = pd.Series(dtype=float)

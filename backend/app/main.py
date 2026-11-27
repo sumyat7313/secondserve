@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.app.services.analytics import build_performance_analytics
 from backend.app.services.data_pipeline import DataValidationError, parse_sales_csv
 from backend.app.services.forecasting import chronological_backtest, forecast_next_days
 from backend.app.services.production import build_production_plan
@@ -229,6 +230,25 @@ def surplus_events(limit: int = Query(default=50, ge=1, le=500)) -> dict:
 def create_surplus_event(request: SurplusOutcomeRequest) -> dict:
     record = save_surplus_event(request.model_dump())
     return {"event": record, "storage": "local_csv"}
+
+
+@app.get("/api/analytics/performance")
+def performance_analytics(test_days: int = Query(default=28, ge=7, le=90)) -> dict:
+    """Return forecast backtesting, policy replay and recorded impact metrics."""
+    try:
+        sales, source = load_sales_frame()
+        events = load_surplus_events(limit=500)
+        return build_performance_analytics(
+            sales,
+            test_days=test_days,
+            surplus_events=events,
+            data_source=source,
+        )
+    except (FileNotFoundError, DataValidationError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        logger.exception("Performance analytics failed")
+        raise HTTPException(status_code=500, detail="Performance analytics failed. Check API logs.") from exc
 
 
 @app.post("/api/sales/import")

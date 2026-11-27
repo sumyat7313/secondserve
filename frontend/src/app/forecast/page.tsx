@@ -146,7 +146,7 @@ export default function DemandForecastPage() {
           <a className="nav-item active" href="/forecast"><TrendingUp size={17} />Demand forecast</a>
           <a className="nav-item" href="/production"><ShoppingBasket size={17} />Production planner</a>
           <a className="nav-item" href="/surplus"><Recycle size={17} />Surplus rescue</a>
-          <a className="nav-item" href="/#performance"><BarChart3 size={17} />Performance</a>
+          <a className="nav-item" href="/performance"><BarChart3 size={17} />Performance</a>
         </nav>
 
         <div className="sidebar-bottom">

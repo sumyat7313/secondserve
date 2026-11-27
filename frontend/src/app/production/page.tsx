@@ -115,7 +115,7 @@ export default function ProductionPlannerPage() {
           <a className="nav-item" href="/forecast"><TrendingUp size={17} />Demand forecast</a>
           <a className="nav-item active" href="/production"><ShoppingBasket size={17} />Production planner</a>
           <a className="nav-item" href="/surplus"><Recycle size={17} />Surplus rescue</a>
-          <a className="nav-item" href="/#performance"><BarChart3 size={17} />Performance</a>
+          <a className="nav-item" href="/performance"><BarChart3 size={17} />Performance</a>
         </nav>
         <div className="sidebar-bottom">
           <div className="impact-card"><div className="impact-icon"><Leaf size={17} /></div><strong>Make every batch count.</strong><p>Better forecasts. Smarter production. Less food waste.</p></div>
