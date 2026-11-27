@@ -1,4 +1,4 @@
-# SecondServe — bakery demand & surplus intelligence
+# SecondServe - bakery demand & surplus intelligence
 
 SecondServe is a full-stack starter project for independent bakeries. This foundation includes a Next.js dashboard, a FastAPI backend, a synthetic 120-day sales dataset, CSV validation/import, an interpretable seasonal demand baseline, chronological backtesting, and an optional Supabase persistence layer.
 
@@ -18,7 +18,6 @@ SecondServe is a full-stack starter project for independent bakeries. This found
 ```text
 secondserve/
 ├── README.md
-├── .env.example
 ├── data/
 │   └── sales.csv                     # 120 days × 8 synthetic bakery products
 ├── backend/

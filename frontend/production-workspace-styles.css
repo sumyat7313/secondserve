@@ -1,0 +1,44 @@
+/* Production planning workspace */
+.production-metrics { margin-bottom: 16px; }
+.production-warning, .production-notice { display: flex; align-items: flex-start; gap: 10px; border-radius: 9px; padding: 12px 14px; margin-bottom: 15px; font-size: 10px; line-height: 1.5; }
+.production-warning { color: #8a6b38; border: 1px solid #efe3c9; background: #fcf8ef; }
+.production-warning svg, .production-notice svg { flex: 0 0 auto; margin-top: 1px; }
+.production-warning div { display: flex; flex-direction: column; gap: 3px; }
+.production-warning strong { color: #72572c; font-size: 10px; }
+.production-warning span { color: #927b55; }
+.production-notice { color: #527b55; border: 1px solid #deebdc; background: #f4f9f2; align-items: center; }
+.production-table-panel { margin-bottom: 16px; }
+.production-table th { font-size: 8px; }
+.production-table td { vertical-align: middle; }
+.production-economics, .production-range { display: block; color: #929b90; font-size: 8px; margin-top: 5px; }
+.production-input-label { display: inline-flex; align-items: center; gap: 3px; height: 31px; padding: 0 7px; border: 1px solid #dfe7dc; border-radius: 7px; background: #fff; color: #72806f; font-size: 10px; }
+.production-input-label:focus-within { border-color: #8cac87; box-shadow: 0 0 0 3px #edf4ed; }
+.production-input-label input { width: 58px; border: 0; outline: 0; color: #3f4c40; font: 600 10px 'DM Sans', sans-serif; background: transparent; }
+.production-input-label input::-webkit-inner-spin-button, .production-input-label input::-webkit-outer-spin-button { opacity: 1; }
+.production-quantity { color: #477d5c; font: 700 15px 'Manrope', sans-serif; white-space: nowrap; }
+.production-quantity small { color: #8b9688; font: 500 9px 'DM Sans', sans-serif; }
+.production-status { display: inline-block; padding: 5px 7px; border-radius: 6px; font-size: 8px; font-weight: 600; white-space: nowrap; }
+.production-status.ready { color: #557b56; background: #edf5eb; }
+.production-status.verify_inventory { color: #916c35; background: #fbf3e4; }
+.production-status.needs_cost_data, .production-status.check_unit_economics, .production-status.check_salvage_value { color: #9a5e4f; background: #fbefec; }
+.production-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid #eff1ed; margin-top: 8px; }
+.production-footnote { display: flex; align-items: center; gap: 6px; color: #909b8d; font-size: 9px; }
+.primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 13px; border: 1px solid #3f7654; border-radius: 8px; background: #477d5c; color: #fff; font-size: 10px; font-weight: 600; cursor: pointer; }
+.primary-button:hover { background: #386b4d; }
+.primary-button:disabled { opacity: .65; cursor: wait; }
+.production-bottom-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+.production-chart-panel, .production-method-panel { min-width: 0; }
+.production-chart { height: 285px; margin: 18px -5px 0; }
+.production-formula { display: grid; gap: 7px; margin-top: 19px; padding: 13px; border: 1px solid #e6eee2; border-radius: 9px; background: #f7faf5; }
+.production-formula span { color: #8c9988; font-size: 9px; }
+.production-formula strong { color: #4f6d4f; font: 700 12px 'Manrope', sans-serif; }
+.production-method-list { display: grid; gap: 13px; margin-top: 17px; }
+.production-method-list div { display: flex; align-items: flex-start; gap: 8px; color: #8b9688; font-size: 9px; line-height: 1.55; }
+.production-method-list svg { color: #789575; flex: 0 0 auto; margin-top: 1px; }
+.production-method-list strong { color: #5c6a58; }
+.production-disclaimer { display: flex; align-items: flex-start; gap: 7px; margin-top: 15px; padding: 11px 12px; border-radius: 8px; background: #faf8f2; color: #9a885f; font-size: 9px; line-height: 1.5; }
+.production-disclaimer svg { flex: 0 0 auto; }
+.production-loading { display: flex; align-items: center; gap: 10px; color: #84917f; font-size: 11px; min-height: 110px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 1000px) { .production-bottom-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .production-actions { align-items: stretch; flex-direction: column; } .production-actions .primary-button { width: 100%; } .production-chart { height: 250px; } }

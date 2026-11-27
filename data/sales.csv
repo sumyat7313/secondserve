@@ -938,19 +938,19 @@ date,product_name,units_sold,selling_price,production_cost,promotion,units_produ
 2026-11-18,Baguette,19,4.0,1.1,False,29,0,10,False
 2026-11-18,Banana Bread Slice,17,3.6,1.1,False,17,0,0,True
 2026-11-18,Blueberry Muffin,27,3.8,1.2,False,32,0,5,False
-2026-11-18,Butter Croissant,29,3.5,1.05,False,34,0,5,False
+2026-11-18,Butter Croissant,39,3.5,1.05,False,45,0,6,False
 2026-11-18,Cinnamon Roll,17,4.2,1.4,False,19,0,2,False
 2026-11-18,Focaccia Slice,16,4.5,1.65,False,17,0,1,False
 2026-11-18,Pain au Chocolat,17,4.1,1.35,True,26,0,9,False
-2026-11-18,Sourdough Loaf,25,7.2,2.55,False,25,0,0,False
+2026-11-18,Sourdough Loaf,21,7.2,2.55,False,24,0,3,False
 2026-11-19,Baguette,25,4.0,1.1,False,29,0,4,False
 2026-11-19,Banana Bread Slice,15,3.6,1.1,False,17,0,2,False
 2026-11-19,Blueberry Muffin,25,3.8,1.2,False,35,0,10,False
-2026-11-19,Butter Croissant,45,3.5,1.05,True,62,0,17,False
+2026-11-19,Butter Croissant,43,3.5,1.05,True,46,0,3,False
 2026-11-19,Cinnamon Roll,16,4.2,1.4,False,21,0,5,False
 2026-11-19,Focaccia Slice,14,4.5,1.65,False,19,0,5,False
 2026-11-19,Pain au Chocolat,26,4.1,1.35,False,28,0,2,False
-2026-11-19,Sourdough Loaf,21,7.2,2.55,False,26,0,5,False
+2026-11-19,Sourdough Loaf,23,7.2,2.55,False,25,0,2,False
 2026-11-20,Baguette,28,4.0,1.1,False,36,0,8,False
 2026-11-20,Banana Bread Slice,18,3.6,1.1,False,23,0,5,False
 2026-11-20,Blueberry Muffin,35,3.8,1.2,False,35,0,0,True

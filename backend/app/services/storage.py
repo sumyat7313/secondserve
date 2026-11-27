@@ -1,8 +1,11 @@
 """Local CSV storage with optional Supabase persistence."""
 from __future__ import annotations
 
+import csv
 import logging
 import os
+import uuid
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -183,3 +186,62 @@ def import_sales_rows(new_rows: pd.DataFrame) -> dict[str, Any]:
         "supabase_rows_synced": int(synced_rows),
         "warning": sync_warning,
     }
+
+
+SURPLUS_EVENT_COLUMNS = [
+    "event_id",
+    "recorded_at",
+    "event_date",
+    "product_name",
+    "projected_surplus_units",
+    "action_taken",
+    "outcome_units",
+    "notes",
+]
+
+
+def surplus_events_file_path() -> Path:
+    """Return the local event log path, alongside the configured sales CSV."""
+    return data_file_path().parent / "surplus_events.csv"
+
+
+def load_surplus_events(limit: int = 100) -> list[dict[str, Any]]:
+    """Load the most recently recorded surplus outcomes from local CSV."""
+    path = surplus_events_file_path()
+    if not path.exists():
+        return []
+    with path.open("r", newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    rows.sort(key=lambda row: row.get("recorded_at", ""), reverse=True)
+    result: list[dict[str, Any]] = []
+    for row in rows[: max(1, min(int(limit), 500))]:
+        for field in ("projected_surplus_units", "outcome_units"):
+            try:
+                row[field] = int(row[field])
+            except (TypeError, ValueError):
+                row[field] = 0
+        result.append(row)
+    return result
+
+
+def save_surplus_event(event: dict[str, Any]) -> dict[str, Any]:
+    """Append an operator-recorded surplus outcome to the local event log."""
+    path = surplus_events_file_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    record = {
+        "event_id": str(uuid.uuid4()),
+        "recorded_at": datetime.now(timezone.utc).isoformat(),
+        "event_date": str(event["event_date"]),
+        "product_name": str(event["product_name"]).strip(),
+        "projected_surplus_units": int(event["projected_surplus_units"]),
+        "action_taken": str(event["action_taken"]),
+        "outcome_units": int(event["outcome_units"]),
+        "notes": str(event.get("notes") or "").strip(),
+    }
+    exists = path.exists()
+    with path.open("a", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=SURPLUS_EVENT_COLUMNS)
+        if not exists:
+            writer.writeheader()
+        writer.writerow(record)
+    return record

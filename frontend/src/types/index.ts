@@ -37,3 +37,124 @@ export interface BacktestResponse {
   };
   data_source: string;
 }
+
+export interface ProductionPlanProduct {
+  production_date: string;
+  product_name: string;
+  predicted_demand: number;
+  lower_bound: number;
+  upper_bound: number;
+  selling_price: number | null;
+  production_cost: number | null;
+  salvage_value: number;
+  unit_underage_cost: number | null;
+  unit_overage_cost: number | null;
+  critical_ratio: number | null;
+  target_stock: number | null;
+  usable_inventory: number;
+  inventory_source: string;
+  inventory_needs_confirmation: boolean;
+  recommended_units: number | null;
+  uncertainty_source: string;
+  training_observations: number;
+  status: "ready" | "verify_inventory" | "needs_cost_data" | "check_unit_economics" | "check_salvage_value";
+  explanation: string;
+}
+
+export interface ProductionPlanResponse {
+  model: string;
+  generated_at: string;
+  production_date: string;
+  last_observed_date: string;
+  data_source: string;
+  total_recommended_units: number;
+  plannable_products: number;
+  total_products: number;
+  inventory_confirmation_required: boolean;
+  products: ProductionPlanProduct[];
+  methodology: {
+    underage_cost: string;
+    overage_cost: string;
+    critical_ratio: string;
+    demand_quantile: string;
+  };
+  disclaimer: string;
+}
+
+export interface ProductionInventoryInput {
+  product_name: string;
+  usable_inventory: number;
+  salvage_value: number;
+}
+
+export interface SurplusInventoryInput {
+  product_name: string;
+  current_stock: number;
+  units_sold_today?: number | null;
+  markdown_discount_pct: number;
+}
+
+export interface SurplusAnalysisRequest {
+  analysis_date?: string | null;
+  hours_elapsed: number;
+  operating_hours: number;
+  inventory: SurplusInventoryInput[];
+}
+
+export interface SurplusAnalysisProduct {
+  analysis_date: string;
+  product_name: string;
+  predicted_daily_demand: number;
+  daily_lower_bound: number;
+  daily_upper_bound: number;
+  selling_price: number | null;
+  current_stock: number | null;
+  units_sold_today: number | null;
+  expected_remaining_sales: number | null;
+  pace_factor: number;
+  pace_factor_applied: boolean;
+  projected_surplus_units: number | null;
+  projected_stockout_units: number | null;
+  markdown_discount_pct: number | null;
+  suggested_markdown_price: number | null;
+  training_observations: number;
+  status: "needs_inventory" | "action_recommended" | "stockout_risk" | "balanced";
+  recommendation: string;
+  redistribution_review_required: boolean;
+}
+
+export interface SurplusAnalysisResponse {
+  model: string;
+  generated_at: string;
+  analysis_date: string;
+  last_observed_date: string;
+  hours_elapsed: number;
+  operating_hours: number;
+  hours_remaining: number;
+  data_source: string;
+  total_products: number;
+  analysed_products: number;
+  products_with_surplus: number;
+  products_at_stockout_risk: number;
+  products_needing_inventory: number;
+  total_projected_surplus_units: number;
+  products: SurplusAnalysisProduct[];
+  assumptions: string[];
+  disclaimer: string;
+}
+
+export type SurplusAction = "markdown" | "redistribution" | "staff_meal" | "discarded" | "none";
+
+export interface SurplusOutcomeRequest {
+  event_date: string;
+  product_name: string;
+  projected_surplus_units: number;
+  action_taken: SurplusAction;
+  outcome_units: number;
+  notes?: string;
+}
+
+export interface SurplusOutcomeEvent extends SurplusOutcomeRequest {
+  event_id: string;
+  recorded_at: string;
+}

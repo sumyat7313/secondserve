@@ -146,9 +146,9 @@ export default function Home() {
         <div className="nav-label">WORKSPACE</div>
         <nav className="side-nav" aria-label="Main navigation">
           <a className="nav-item active" href="#overview"><Gauge size={17} />Overview</a>
-          <a className="nav-item" href="#forecast"><TrendingUp size={17} />Demand forecast</a>
-          <a className="nav-item" href="#production"><ShoppingBasket size={17} />Production planner</a>
-          <a className="nav-item" href="#surplus"><Recycle size={17} />Surplus rescue<span className="nav-count">2</span></a>
+          <a className="nav-item" href="/forecast"><TrendingUp size={17} />Demand forecast</a>
+          <a className="nav-item" href="/production"><ShoppingBasket size={17} />Production planner</a>
+          <a className="nav-item" href="/surplus"><Recycle size={17} />Surplus rescue<span className="nav-count">2</span></a>
           <a className="nav-item" href="#performance"><BarChart3 size={17} />Performance</a>
         </nav>
 
@@ -275,9 +275,9 @@ export default function Home() {
               <div className="import-note"><CheckCircle2 size={14} /> Data is validated before it enters the forecasting pipeline.</div>
             </article>
             <article className="panel rescue-panel" id="surplus">
-              <div className="panel-header compact"><div><div className="section-kicker">COMING NEXT</div><h2>Surplus rescue centre</h2><p>Turn inventory signals into timely action</p></div><div className="round-icon rescue"><Recycle size={18} /></div></div>
-              <div className="rescue-preview"><div className="rescue-preview-icon"><Leaf size={20} /></div><div><strong>From forecast to food rescue</strong><span>Next milestone: live inventory, projected closing surplus, markdown suggestions and outcome tracking.</span></div></div>
-              <div className="rescue-checklist"><div><CheckCircle2 size={14} /> Demand prediction foundation</div><div><Clock3 size={14} /> Inventory-aware production planning</div><div><Clock3 size={14} /> Surplus and impact tracking</div></div>
+              <div className="panel-header compact"><div><div className="section-kicker">SURPLUS INTELLIGENCE</div><h2>Surplus rescue centre</h2><p>Turn inventory signals into timely action</p></div><a className="text-button" href="/surplus">Open workspace <ArrowUpRight size={13} /></a><div className="round-icon rescue"><Recycle size={18} /></div></div>
+              <div className="rescue-preview"><div className="rescue-preview-icon"><Leaf size={20} /></div><div><strong>From forecast to food rescue</strong><span>Analyse current stock, estimate closing surplus, review markdown options and record what happened.</span></div></div>
+              <div className="rescue-checklist"><div><CheckCircle2 size={14} /> Demand prediction foundation</div><div><CheckCircle2 size={14} /> Inventory-aware production planning</div><div><Clock3 size={14} /> Surplus and outcome tracking</div></div>
             </article>
           </section>
 

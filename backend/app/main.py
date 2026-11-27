@@ -3,7 +3,11 @@ from __future__ import annotations
 
 import logging
 import os
+from datetime import date
+from typing import Literal
 from pathlib import Path
+
+from pydantic import BaseModel, Field, model_validator
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
@@ -11,11 +15,15 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.services.data_pipeline import DataValidationError, parse_sales_csv
 from backend.app.services.forecasting import chronological_backtest, forecast_next_days
+from backend.app.services.production import build_production_plan
 from backend.app.services.storage import (
     import_sales_rows,
     load_sales_frame,
+    load_surplus_events,
+    save_surplus_event,
     supabase_is_configured,
 )
+from backend.app.services.surplus import build_surplus_analysis
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(PROJECT_ROOT / ".env")
@@ -40,6 +48,57 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+class InventoryOverride(BaseModel):
+    product_name: str = Field(min_length=1, max_length=120)
+    usable_inventory: int = Field(ge=0)
+    salvage_value: float = Field(default=0.0, ge=0)
+
+
+class ProductionPlanRequest(BaseModel):
+    production_date: date | None = None
+    inventory: list[InventoryOverride] = Field(default_factory=list)
+
+
+class SurplusInventoryInput(BaseModel):
+    product_name: str = Field(min_length=1, max_length=120)
+    current_stock: int = Field(ge=0)
+    units_sold_today: int | None = Field(default=None, ge=0)
+    markdown_discount_pct: float = Field(default=15.0, ge=0, le=80)
+
+
+class SurplusAnalysisRequest(BaseModel):
+    analysis_date: date | None = None
+    hours_elapsed: float = Field(default=6.0, ge=0)
+    operating_hours: float = Field(default=10.0, gt=0, le=24)
+    inventory: list[SurplusInventoryInput] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_hours_and_products(self):
+        if self.hours_elapsed > self.operating_hours:
+            raise ValueError("Hours elapsed cannot exceed operating hours.")
+        names = [item.product_name.strip().casefold() for item in self.inventory]
+        if len(names) != len(set(names)):
+            raise ValueError("Duplicate product names in inventory input.")
+        return self
+
+
+class SurplusOutcomeRequest(BaseModel):
+    event_date: date
+    product_name: str = Field(min_length=1, max_length=120)
+    projected_surplus_units: int = Field(ge=0)
+    action_taken: Literal["markdown", "redistribution", "staff_meal", "discarded", "none"]
+    outcome_units: int = Field(ge=0)
+    notes: str | None = Field(default=None, max_length=500)
+
+    @model_validator(mode="after")
+    def validate_outcome_quantity(self):
+        if self.outcome_units > self.projected_surplus_units:
+            raise ValueError("Outcome units cannot exceed the projected surplus quantity.")
+        if self.action_taken == "none" and self.outcome_units != 0:
+            raise ValueError("Outcome units must be zero when action taken is 'none'.")
+        return self
 
 
 @app.get("/api/health")
@@ -98,6 +157,78 @@ def backtest(test_days: int = Query(default=28, ge=7, le=90)) -> dict:
     except Exception as exc:
         logger.exception("Backtest failed")
         raise HTTPException(status_code=500, detail="Backtest failed. Check API logs.") from exc
+
+
+@app.post("/api/production/plan")
+def production_plan(request: ProductionPlanRequest) -> dict:
+    """Build an inventory-aware production plan for one forecast date."""
+    try:
+        sales, source = load_sales_frame()
+        overrides: dict[str, dict] = {}
+        for item in request.inventory:
+            if item.product_name in overrides:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Duplicate inventory entry for '{item.product_name}'.",
+                )
+            overrides[item.product_name] = {
+                "usable_inventory": item.usable_inventory,
+                "salvage_value": item.salvage_value,
+            }
+        result = build_production_plan(
+            sales,
+            production_date=request.production_date,
+            inventory_overrides=overrides,
+        )
+        result["data_source"] = source
+        return result
+    except HTTPException:
+        raise
+    except (FileNotFoundError, DataValidationError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        logger.exception("Production plan generation failed")
+        raise HTTPException(status_code=500, detail="Production plan generation failed. Check API logs.") from exc
+
+
+@app.post("/api/surplus/analyze")
+def surplus_analyze(request: SurplusAnalysisRequest) -> dict:
+    """Estimate projected closing surplus from forecasts and an operator stock count."""
+    try:
+        sales, source = load_sales_frame()
+        inventory_inputs = {
+            item.product_name: {
+                "current_stock": item.current_stock,
+                "units_sold_today": item.units_sold_today,
+                "markdown_discount_pct": item.markdown_discount_pct,
+            }
+            for item in request.inventory
+        }
+        result = build_surplus_analysis(
+            sales,
+            analysis_date=request.analysis_date,
+            hours_elapsed=request.hours_elapsed,
+            operating_hours=request.operating_hours,
+            inventory_inputs=inventory_inputs,
+        )
+        result["data_source"] = source
+        return result
+    except (FileNotFoundError, DataValidationError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        logger.exception("Surplus analysis failed")
+        raise HTTPException(status_code=500, detail="Surplus analysis failed. Check API logs.") from exc
+
+
+@app.get("/api/surplus/events")
+def surplus_events(limit: int = Query(default=50, ge=1, le=500)) -> dict:
+    return {"events": load_surplus_events(limit=limit), "storage": "local_csv"}
+
+
+@app.post("/api/surplus/events")
+def create_surplus_event(request: SurplusOutcomeRequest) -> dict:
+    record = save_surplus_event(request.model_dump())
+    return {"event": record, "storage": "local_csv"}
 
 
 @app.post("/api/sales/import")

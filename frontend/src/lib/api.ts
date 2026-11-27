@@ -1,4 +1,4 @@
-import type { BacktestResponse, ForecastResponse } from "@/types";
+import type { BacktestResponse, ForecastResponse, ProductionInventoryInput, ProductionPlanResponse, SurplusAnalysisRequest, SurplusAnalysisResponse, SurplusOutcomeEvent, SurplusOutcomeRequest } from "@/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -31,4 +31,42 @@ export async function uploadSalesCsv(file: File): Promise<{ imported_rows: numbe
 export async function getHealth(): Promise<{ status: string; supabase_configured: boolean }> {
   const response = await fetch(`${API_BASE}/api/health`, { cache: "no-store" });
   return parseResponse(response);
+}
+
+export async function getProductionPlan(
+  inventory: ProductionInventoryInput[] = [],
+): Promise<ProductionPlanResponse> {
+  const response = await fetch(`${API_BASE}/api/production/plan`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ inventory }),
+    cache: "no-store",
+  });
+  return parseResponse<ProductionPlanResponse>(response);
+}
+
+
+export async function analyzeSurplus(request: SurplusAnalysisRequest): Promise<SurplusAnalysisResponse> {
+  const response = await fetch(`${API_BASE}/api/surplus/analyze`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(request),
+    cache: "no-store",
+  });
+  return parseResponse<SurplusAnalysisResponse>(response);
+}
+
+export async function getSurplusEvents(limit = 50): Promise<{ events: SurplusOutcomeEvent[]; storage: string }> {
+  const response = await fetch(`${API_BASE}/api/surplus/events?limit=${limit}`, { cache: "no-store" });
+  return parseResponse<{ events: SurplusOutcomeEvent[]; storage: string }>(response);
+}
+
+export async function recordSurplusOutcome(request: SurplusOutcomeRequest): Promise<{ event: SurplusOutcomeEvent; storage: string }> {
+  const response = await fetch(`${API_BASE}/api/surplus/events`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(request),
+    cache: "no-store",
+  });
+  return parseResponse<{ event: SurplusOutcomeEvent; storage: string }>(response);
 }
