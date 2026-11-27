@@ -19,11 +19,13 @@ from backend.app.services.forecasting import chronological_backtest, forecast_ne
 from backend.app.services.ml_forecasting import compare_forecast_models
 from backend.app.services.production import build_production_plan
 from backend.app.services.storage import (
+    get_storage_status,
     import_sales_rows,
     load_sales_frame,
     load_surplus_events,
+    record_inventory_snapshots,
+    save_forecast_and_plan_persistence,
     save_surplus_event,
-    supabase_is_configured,
 )
 from backend.app.services.surplus import build_surplus_analysis
 
@@ -105,11 +107,20 @@ class SurplusOutcomeRequest(BaseModel):
 
 @app.get("/api/health")
 def health() -> dict:
+    storage = get_storage_status()
     return {
         "status": "ok",
         "service": "secondserve-api",
-        "supabase_configured": supabase_is_configured(),
+        "supabase_configured": storage["supabase_configured"],
+        "supabase_connected": storage["supabase_connected"],
+        "storage_mode": storage["mode"],
     }
+
+
+@app.get("/api/storage/status")
+def storage_status() -> dict:
+    """Show storage configuration and connectivity without exposing secrets."""
+    return get_storage_status()
 
 
 @app.get("/api/products")
@@ -139,6 +150,7 @@ def forecast(days: int = Query(default=7, ge=1, le=14)) -> dict:
         sales, source = load_sales_frame()
         result = forecast_next_days(sales, horizon_days=days)
         result["data_source"] = source
+        result["persistence"] = save_forecast_and_plan_persistence(result, kind="forecast")
         return result
     except (FileNotFoundError, DataValidationError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -190,6 +202,24 @@ def production_plan(request: ProductionPlanRequest) -> dict:
             inventory_overrides=overrides,
         )
         result["data_source"] = source
+        persistence = save_forecast_and_plan_persistence(result, kind="production")
+        snapshot_rows = [
+            {
+                "product_name": item.product_name,
+                "quantity_on_hand": item.usable_inventory,
+                "snapshot_date": result["production_date"],
+                "notes": "Operator-entered inventory for production planning.",
+            }
+            for item in request.inventory
+        ]
+        try:
+            persistence["inventory_snapshots_saved"] = record_inventory_snapshots(
+                snapshot_rows, source="production_plan"
+            )
+        except Exception as exc:
+            logger.exception("Could not persist production inventory snapshots")
+            persistence["inventory_snapshot_warning"] = str(exc)
+        result["persistence"] = persistence
         return result
     except HTTPException:
         raise
@@ -221,6 +251,22 @@ def surplus_analyze(request: SurplusAnalysisRequest) -> dict:
             inventory_inputs=inventory_inputs,
         )
         result["data_source"] = source
+        try:
+            snapshot_rows = [
+                {
+                    "product_name": item.product_name,
+                    "quantity_on_hand": item.current_stock,
+                    "snapshot_date": result["analysis_date"],
+                    "notes": "Operator-entered physical inventory for surplus analysis.",
+                }
+                for item in request.inventory
+            ]
+            result["inventory_snapshots_saved"] = record_inventory_snapshots(
+                snapshot_rows, source="surplus_analysis"
+            )
+        except Exception as exc:
+            logger.exception("Could not persist surplus inventory snapshots")
+            result["inventory_snapshot_warning"] = str(exc)
         return result
     except (FileNotFoundError, DataValidationError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -231,13 +277,21 @@ def surplus_analyze(request: SurplusAnalysisRequest) -> dict:
 
 @app.get("/api/surplus/events")
 def surplus_events(limit: int = Query(default=50, ge=1, le=500)) -> dict:
-    return {"events": load_surplus_events(limit=limit), "storage": "local_csv"}
+    events = load_surplus_events(limit=limit)
+    storage = get_storage_status()
+    mode = "supabase+local_csv_mirror" if storage["supabase_connected"] else "local_csv"
+    return {"events": events, "storage": mode}
 
 
 @app.post("/api/surplus/events")
 def create_surplus_event(request: SurplusOutcomeRequest) -> dict:
     record = save_surplus_event(request.model_dump())
-    return {"event": record, "storage": "local_csv"}
+    mode = record.pop("_storage", "local_csv")
+    warning = record.pop("_warning", None)
+    response = {"event": record, "storage": mode}
+    if warning:
+        response["warning"] = warning
+    return response
 
 
 @app.get("/api/analytics/performance")
