@@ -1,4 +1,4 @@
-import type { BacktestResponse, ForecastResponse, ProductionInventoryInput, ProductionPlanResponse, SurplusAnalysisRequest, SurplusAnalysisResponse, SurplusOutcomeEvent, SurplusOutcomeRequest, PerformanceAnalyticsResponse } from "@/types";
+import type { BacktestResponse, ForecastResponse, ProductionInventoryInput, ProductionPlanResponse, SurplusAnalysisRequest, SurplusAnalysisResponse, SurplusOutcomeEvent, SurplusOutcomeRequest, PerformanceAnalyticsResponse, ProductsResponse, StorageStatusResponse} from "@/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -21,11 +21,38 @@ export async function getBacktest(days = 28): Promise<BacktestResponse> {
   return parseResponse<BacktestResponse>(response);
 }
 
-export async function uploadSalesCsv(file: File): Promise<{ imported_rows: number; total_local_rows: number; storage: string; warning?: string | null }> {
+export async function uploadSalesCsv(file: File): Promise<{
+  imported_rows: number;
+  total_local_rows: number;
+  storage: string;
+  supabase_rows_synced: number;
+  warning?: string | null;
+}> {
   const body = new FormData();
   body.append("file", file);
-  const response = await fetch(`${API_BASE}/api/sales/import`, { method: "POST", body });
+
+  const response = await fetch(`${API_BASE}/api/sales/import`, {
+    method: "POST",
+    body,
+  });
+
   return parseResponse(response);
+}
+
+export async function getProducts(): Promise<ProductsResponse> {
+  const response = await fetch(`${API_BASE}/api/products`, {
+    cache: "no-store",
+  });
+
+  return parseResponse<ProductsResponse>(response);
+}
+
+export async function getStorageStatus(): Promise<StorageStatusResponse> {
+  const response = await fetch(`${API_BASE}/api/storage/status`, {
+    cache: "no-store",
+  });
+
+  return parseResponse<StorageStatusResponse>(response);
 }
 
 export async function getHealth(): Promise<{ status: string; supabase_configured: boolean }> {

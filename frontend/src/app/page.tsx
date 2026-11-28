@@ -158,7 +158,7 @@ export default function Home() {
             <strong>Make every batch count.</strong>
             <p>Better forecasts. Smarter production. Less food waste.</p>
           </div>
-          <a className="nav-item" href="#data"><Database size={17} />Data & imports</a>
+          <a className="nav-item" href="/data"><Database size={17} />Data & imports</a>
           <a className="nav-item" href="https://www.nea.gov.sg/our-services/waste-management/waste-statistics-and-overall-recycling" target="_blank" rel="noreferrer"><CircleHelp size={17} />About food waste</a>
           <div className="profile-row"><div className="profile-avatar">D</div><div><strong>Demo operator</strong><span>Bakery manager</span></div><ChevronDown size={14} /></div>
         </div>
@@ -254,7 +254,7 @@ export default function Home() {
           <section className="panel products-panel" id="production">
             <div className="panel-header products-header">
               <div><div className="section-kicker">PRODUCT BREAKDOWN</div><h2>Tomorrow&apos;s demand outlook</h2><p>Predicted sales by product · before inventory optimisation</p></div>
-              <button className="text-button" onClick={() => document.getElementById("data-upload")?.scrollIntoView({ behavior: "smooth" })}>Import sales <ArrowUpRight size={14} /></button>
+              <a className="text-button" href="/data">Import sales <ArrowUpRight size={14} /></a>
             </div>
             <div className="table-scroll"><table className="data-table"><thead><tr><th>PRODUCT</th><th>EXPECTED DEMAND</th><th>ESTIMATED RANGE</th><th>MODEL METHOD</th><th>HISTORY</th></tr></thead>
               <tbody>

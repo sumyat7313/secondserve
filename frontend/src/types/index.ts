@@ -264,3 +264,26 @@ export interface PerformanceAnalyticsResponse {
   methodology: string[];
   disclaimer: string;
 }
+export interface ProductSummary {
+  product_name: string;
+  average_selling_price: number | null;
+  average_production_cost: number | null;
+  sales_days: number;
+}
+
+export interface ProductsResponse {
+  source: string;
+  products: ProductSummary[];
+}
+
+export interface StorageStatusResponse {
+  local_csv_available: boolean;
+  supabase_configured: boolean;
+  supabase_connected: boolean;
+  sales_storage: string;
+  surplus_events_storage: string;
+  forecast_storage: string;
+  production_storage: string;
+  mode: string;
+  message: string;
+}
