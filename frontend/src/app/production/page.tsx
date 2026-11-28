@@ -168,7 +168,64 @@ export default function ProductionPlannerPage() {
             </section>
 
             <section className="production-bottom-grid">
-              <article className="panel production-chart-panel"><div className="panel-header"><div><div className="section-kicker">DEMAND VS PREPARATION</div><h2>Batch recommendation overview</h2><p>Compare predicted demand with additional units to prepare.</p></div><div className="round-icon"><BarChart3 size={17} /></div></div><div className="production-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={chartData} margin={{ top: 12, right: 8, left: -20, bottom: 44 }}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf1e9"/><XAxis dataKey="product" angle={-25} textAnchor="end" interval={0} tick={{ fill: "#899487", fontSize: 9 }}/><YAxis tick={{ fill: "#899487", fontSize: 9 }}/><Tooltip/><Legend wrapperStyle={{ fontSize: 10 }}/><Bar dataKey="demand" name="Predicted demand" fill="#aac2a7" radius={[4, 4, 0, 0]}/><Bar dataKey="prepare" name="Additional preparation" fill="#477d5c" radius={[4, 4, 0, 0]}/></BarChart></ResponsiveContainer></div></article>
+              <article className="panel production-chart-panel"><div className="production-chart">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={chartData}
+                  margin={{
+                    top: 8,
+                    right: 12,
+                    left: -15,
+                    bottom: 55,
+                  }}
+                >
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    stroke="#edf1e9"
+                  />
+
+                  <XAxis
+                    dataKey="product"
+                    angle={-25}
+                    textAnchor="end"
+                    interval={0}
+                    height={65}
+                    tick={{ fill: "#899487", fontSize: 9 }}
+                  />
+
+                  <YAxis
+                    tick={{ fill: "#899487", fontSize: 9 }}
+                  />
+
+                  <Tooltip />
+
+                  <Legend
+                    verticalAlign="top"
+                    align="center"
+                    height={32}
+                    wrapperStyle={{
+                      fontSize: 10,
+                      paddingBottom: 8,
+                    }}
+                  />
+
+                  <Bar
+                    dataKey="demand"
+                    name="Predicted demand"
+                    fill="#aac2a7"
+                    radius={[4, 4, 0, 0]}
+                  />
+
+                  <Bar
+                    dataKey="prepare"
+                    name="Additional preparation"
+                    fill="#477d5c"
+                    radius={[4, 4, 0, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div></article>
               <article className="panel production-method-panel"><div className="panel-header"><div><div className="section-kicker">HOW THE ENGINE DECIDES</div><h2>Optimisation logic</h2><p>Business economics determine the target demand quantile.</p></div><div className="round-icon"><Gauge size={17} /></div></div><div className="production-formula"><span>Critical ratio</span><strong>Underage cost ÷ (Underage + Overage)</strong></div><div className="production-method-list"><div><CheckCircle2 size={15}/><span><strong>Underage cost</strong> — lost contribution margin when customer demand cannot be served.</span></div><div><CheckCircle2 size={15}/><span><strong>Overage cost</strong> — production cost less the recovery value of unsold stock.</span></div><div><CheckCircle2 size={15}/><span><strong>Demand uncertainty</strong> — estimated from chronological backtest errors, with a documented fallback.</span></div><div><ArrowDown size={15}/><span><strong>Preparation</strong> — target stock minus usable inventory, never below zero.</span></div></div></article>
             </section>
             <div className="production-disclaimer"><AlertTriangle size={15}/>{plan.disclaimer}</div>

@@ -13,6 +13,7 @@ from typing import Any
 
 import pandas as pd
 
+from backend.app.services.dates import first_forecast_date
 from backend.app.services.data_pipeline import normalize_sales_frame
 from backend.app.services.forecasting import forecast_next_days
 
@@ -48,20 +49,37 @@ def build_surplus_analysis(
         raise ValueError("Hours elapsed must be between zero and operating hours.")
 
     canonical = normalize_sales_frame(sales)
-    latest_sales_date = pd.Timestamp(canonical["date"].max())
-    first_forecast_date = latest_sales_date + pd.Timedelta(1, unit="D")
+    latest_sales_date = pd.Timestamp(canonical["date"].max()).normalize()
+
+    earliest_forecast_date = pd.Timestamp(first_forecast_date()).normalize()
 
     if analysis_date is None:
-        target_date = first_forecast_date
+        target_date = earliest_forecast_date
     else:
         target_date = pd.Timestamp(analysis_date).normalize()
+
         if target_date <= latest_sales_date:
-            raise ValueError("Analysis date must be after the latest recorded sales date.")
-        if target_date > latest_sales_date + pd.Timedelta(14, unit="D"):
-            raise ValueError("Analysis date must be within the next 14 days.")
+            raise ValueError(
+                "Analysis date must be after the latest recorded sales date."
+            )
+
+        if target_date < earliest_forecast_date:
+            raise ValueError(
+                "Analysis date must not be before the next forecast date."
+            )
+
+        if target_date > latest_sales_date + pd.Timedelta(days=14):
+            raise ValueError(
+                "Analysis date must be within the next 14 days."
+            )
 
     day_offset = int((target_date - latest_sales_date).days)
-    forecast_payload = forecast_next_days(canonical, horizon_days=max(1, day_offset))
+
+    forecast_payload = forecast_next_days(
+        canonical,
+        horizon_days=max(1, day_offset),
+    )
+
     forecast_rows = {
         row["product_name"]: row
         for row in forecast_payload["forecasts"]

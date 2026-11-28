@@ -1,13 +1,14 @@
 """Interpretable seasonal baseline forecasting and chronological backtesting."""
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import Any
 
 import numpy as np
 import pandas as pd
 
 from backend.app.services.data_pipeline import normalize_sales_frame
+from backend.app.services.dates import first_forecast_date
 
 
 MODEL_NAME = "seasonal_weekday_median"
@@ -155,12 +156,24 @@ def chronological_backtest(sales: pd.DataFrame, test_days: int = 28) -> dict[str
     }
 
 
-def forecast_next_days_seasonal(sales: pd.DataFrame, horizon_days: int = 7) -> dict[str, Any]:
+def forecast_next_days_seasonal(
+    sales: pd.DataFrame,
+    horizon_days: int = 7,
+    *,
+    start_date: date | str | None = None,
+) -> dict[str, Any]:
     """Forecast each product with the established seasonal baseline."""
     if not 1 <= horizon_days <= 14:
         raise ValueError("horizon_days must be between 1 and 14.")
     canonical = normalize_sales_frame(sales)
-    last_date = pd.Timestamp(canonical["date"].max())
+    last_date = pd.Timestamp(canonical["date"].max()).normalize()
+    requested_start = (
+        pd.Timestamp(start_date).normalize()
+        if start_date is not None
+        else pd.Timestamp(first_forecast_date())
+    )
+    # Never forecast on or before a date already present in the sales data.
+    forecast_start = max(requested_start, last_date + pd.Timedelta(days=1))
     products = sorted(canonical["product_name"].unique().tolist())
 
     try:
@@ -181,7 +194,7 @@ def forecast_next_days_seasonal(sales: pd.DataFrame, horizon_days: int = 7) -> d
 
     forecasts: list[dict[str, Any]] = []
     for offset in range(1, horizon_days + 1):
-        target_date = last_date + pd.Timedelta(offset, unit="D")
+        target_date = forecast_start + pd.Timedelta(offset - 1, unit="D")
         for product_name in products:
             predicted, method, count = predict_one(canonical, product_name, target_date)
             product_errors = pd.Series(dtype=float)
@@ -212,6 +225,7 @@ def forecast_next_days_seasonal(sales: pd.DataFrame, horizon_days: int = 7) -> d
         "model": MODEL_NAME,
         "generated_at": pd.Timestamp.utcnow().isoformat(),
         "last_observed_date": last_date.date().isoformat(),
+        "forecast_start_date": forecast_start.date().isoformat(),
         "horizon_days": horizon_days,
         "forecasts": forecasts,
         "backtest_summary": backtest["metrics"] if backtest else None,
@@ -219,7 +233,12 @@ def forecast_next_days_seasonal(sales: pd.DataFrame, horizon_days: int = 7) -> d
     }
 
 
-def forecast_next_days(sales: pd.DataFrame, horizon_days: int = 7) -> dict[str, Any]:
+def forecast_next_days(
+    sales: pd.DataFrame,
+    horizon_days: int = 7,
+    *,
+    start_date: date | str | None = None,
+) -> dict[str, Any]:
     """Forecast using the validated model winner, falling back to seasonal median.
 
     The import is local to avoid a circular import: the ML module reuses the
@@ -227,4 +246,6 @@ def forecast_next_days(sales: pd.DataFrame, horizon_days: int = 7) -> dict[str, 
     """
     from backend.app.services.ml_forecasting import forecast_next_days_with_selection
 
-    return forecast_next_days_with_selection(sales, horizon_days=horizon_days)
+    return forecast_next_days_with_selection(
+        sales, horizon_days=horizon_days, start_date=start_date
+    )

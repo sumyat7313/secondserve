@@ -2,6 +2,7 @@ import pandas as pd
 
 from backend.app.services.production import build_production_plan
 from backend.scripts.generate_synthetic_data import generate_sales
+from backend.app.services.dates import first_forecast_date
 
 
 def _demo_sales():
@@ -14,7 +15,7 @@ def _demo_sales():
 
 def test_production_plan_returns_products_and_nonnegative_quantities():
     result = build_production_plan(_demo_sales())
-    assert result["production_date"] == "2026-11-21"
+    assert result["production_date"] == first_forecast_date().isoformat()
     assert result["total_products"] == 8
     assert result["plannable_products"] == 8
     assert result["total_recommended_units"] >= 0

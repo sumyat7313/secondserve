@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from backend.app.services.forecasting import forecast_next_days
 from backend.app.services.surplus import build_surplus_analysis
 from backend.scripts.generate_synthetic_data import generate_sales
+from backend.app.services.dates import first_forecast_date
 
 
 def demo_sales():
@@ -15,7 +16,7 @@ def demo_sales():
 
 def test_surplus_analysis_requires_physical_inventory_for_estimate():
     result = build_surplus_analysis(demo_sales())
-    assert result["analysis_date"] == "2026-11-21"
+    assert result["analysis_date"] == first_forecast_date().isoformat()
     assert result["total_products"] == 8
     assert result["analysed_products"] == 0
     assert result["products_needing_inventory"] == 8
@@ -116,9 +117,23 @@ def test_surplus_event_is_saved_and_returned(monkeypatch, tmp_path):
     import backend.app.services.storage as storage_module
 
     event_file = tmp_path / "surplus_events.csv"
+
+    # Keep this test isolated from remote Supabase records.
+    monkeypatch.setattr(storage_module, "get_supabase_client", lambda: None)
+
+    # Use a temporary local CSV file for this test.
     monkeypatch.setattr(storage_module, "surplus_events_file_path", lambda: event_file)
-    monkeypatch.setattr(main_module, "save_surplus_event", storage_module.save_surplus_event)
-    monkeypatch.setattr(main_module, "load_surplus_events", storage_module.load_surplus_events)
+
+    monkeypatch.setattr(
+        main_module,
+        "save_surplus_event",
+        storage_module.save_surplus_event,
+    )
+    monkeypatch.setattr(
+        main_module,
+        "load_surplus_events",
+        storage_module.load_surplus_events,
+    )
     client = TestClient(main_module.app)
 
     response = client.post(

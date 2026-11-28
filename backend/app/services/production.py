@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from backend.app.services.data_pipeline import normalize_sales_frame
+from backend.app.services.dates import app_today
 from backend.app.services.forecasting import chronological_backtest, forecast_next_days
 
 MODEL_NAME = "newsvendor_empirical_residual_quantile"
@@ -89,20 +90,31 @@ def build_production_plan(
     The optimiser chooses the corresponding quantile of forecast demand.
     """
     canonical = normalize_sales_frame(sales)
-    latest_sales_date = pd.Timestamp(canonical["date"].max())
-    earliest_plan_date = latest_sales_date + pd.Timedelta(1, unit="D")
+    latest_sales_date = pd.Timestamp(canonical["date"].max()).normalize()
+    today = pd.Timestamp(app_today()).normalize()
+    earliest_plan_date = max(
+        today + pd.Timedelta(days=1),
+        latest_sales_date + pd.Timedelta(days=1),
+    )
+    latest_allowed_date = today + pd.Timedelta(days=14)
 
     if production_date is None:
         target_date = earliest_plan_date
     else:
         target_date = pd.Timestamp(production_date).normalize()
         if target_date <= latest_sales_date:
-            raise ValueError("Production date must be after the latest recorded sales date.")
-        if target_date > latest_sales_date + pd.Timedelta(14, unit="D"):
-            raise ValueError("Production date must be within the next 14 days.")
+                    raise ValueError("Production date must be after the latest recorded sales date.")
+        if target_date <= today:
+            raise ValueError("Production date must be after today in the configured app timezone.")
+        if target_date > latest_allowed_date:
+            raise ValueError("Production date must be within the next 14 calendar days.")
 
-    day_offset = int((target_date - latest_sales_date).days)
-    forecast_payload = forecast_next_days(canonical, horizon_days=max(1, day_offset))
+    day_offset = int((target_date - earliest_plan_date).days) + 1
+    forecast_payload = forecast_next_days(
+        canonical,
+        horizon_days=day_offset,
+        start_date=earliest_plan_date.date(),
+    )
     day_forecasts = {
         row["product_name"]: row
         for row in forecast_payload["forecasts"]

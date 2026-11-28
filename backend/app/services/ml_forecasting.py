@@ -7,6 +7,7 @@ beats the seasonal model by a configurable minimum margin.
 from __future__ import annotations
 
 from copy import deepcopy
+from datetime import date
 from hashlib import sha256
 from typing import Any
 
@@ -15,6 +16,7 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 
 from backend.app.services.data_pipeline import normalize_sales_frame
+from backend.app.services.dates import first_forecast_date
 from backend.app.services.forecasting import chronological_backtest, predict_one
 
 ML_MODEL_NAME = "hist_gradient_boosting"
@@ -407,12 +409,19 @@ def _forecast_with_gradient_boosting(
     canonical: pd.DataFrame,
     horizon_days: int,
     comparison: dict[str, Any],
+    start_date: date | str | None = None,
 ) -> dict[str, Any]:
     training, feature_columns, products = _build_supervised_frame(canonical)
     model = _fit_model(training, feature_columns)
     product_index = {name: index for index, name in enumerate(products)}
     global_start = pd.Timestamp(canonical["date"].min()).normalize()
     latest_date = pd.Timestamp(canonical["date"].max()).normalize()
+    requested_start = (
+        pd.Timestamp(start_date).normalize()
+        if start_date is not None
+        else pd.Timestamp(first_forecast_date())
+    )
+    forecast_start = max(requested_start, latest_date + pd.Timedelta(days=1))
     extended = canonical.copy()
     residual_frame = pd.DataFrame(comparison["predictions"])
     global_residuals = (
@@ -427,7 +436,7 @@ def _forecast_with_gradient_boosting(
     forecasts: list[dict[str, Any]] = []
 
     for offset in range(1, horizon_days + 1):
-        target_date = latest_date + pd.Timedelta(offset, unit="D")
+        target_date = forecast_start + pd.Timedelta(offset - 1, unit="D")
         feature_rows: list[dict[str, float]] = []
         price_by_product: dict[str, float | None] = {}
         cost_by_product: dict[str, float | None] = {}
@@ -491,6 +500,7 @@ def _forecast_with_gradient_boosting(
         "model": ML_MODEL_NAME,
         "generated_at": pd.Timestamp.utcnow().isoformat(),
         "last_observed_date": latest_date.date().isoformat(),
+        "forecast_start_date": forecast_start.date().isoformat(),
         "horizon_days": int(horizon_days),
         "forecasts": forecasts,
         "backtest_summary": comparison["models"],
@@ -504,7 +514,12 @@ def _forecast_with_gradient_boosting(
     }
 
 
-def forecast_next_days_with_selection(sales: pd.DataFrame, horizon_days: int = 7) -> dict[str, Any]:
+def forecast_next_days_with_selection(
+    sales: pd.DataFrame,
+    horizon_days: int = 7,
+    *,
+    start_date: date | str | None = None,
+) -> dict[str, Any]:
     if not 1 <= int(horizon_days) <= 14:
         raise ValueError("horizon_days must be between 1 and 14.")
     canonical = normalize_sales_frame(sales)
@@ -514,7 +529,9 @@ def forecast_next_days_with_selection(sales: pd.DataFrame, horizon_days: int = 7
     if comparison["selected_model"] != ML_MODEL_NAME:
         from backend.app.services.forecasting import forecast_next_days_seasonal
 
-        result = forecast_next_days_seasonal(canonical, horizon_days=horizon_days)
+        result = forecast_next_days_seasonal(
+            canonical, horizon_days=horizon_days, start_date=start_date
+        )
         result["model_selection"] = {
             "selected_model": comparison["selected_model"],
             "selection_reason": comparison["selection_reason"],
@@ -525,12 +542,16 @@ def forecast_next_days_with_selection(sales: pd.DataFrame, horizon_days: int = 7
         return result
 
     try:
-        return _forecast_with_gradient_boosting(canonical, horizon_days, comparison)
+        return _forecast_with_gradient_boosting(
+            canonical, horizon_days, comparison, start_date=start_date
+        )
     except (ValueError, RuntimeError):
         # Fail safely to the established baseline if final training is not viable.
         from backend.app.services.forecasting import forecast_next_days_seasonal
 
-        result = forecast_next_days_seasonal(canonical, horizon_days=horizon_days)
+        result = forecast_next_days_seasonal(
+            canonical, horizon_days=horizon_days, start_date=start_date
+        )
         result["model_selection"] = {
             "selected_model": SEASONAL_MODEL_NAME,
             "selection_reason": "The ML model passed backtesting but could not be fitted for the final forecast; seasonal baseline used instead.",
