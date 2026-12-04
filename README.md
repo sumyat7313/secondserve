@@ -4,6 +4,16 @@ SecondServe is a full-stack starter project for independent bakeries. This found
 
 > **Dataset notice:** `data/sales.csv` is simulated data generated for development and demonstration. It is not actual bakery operating data and must not be presented as measured real-world impact.
 
+## What changed for submission readiness
+
+- Surplus outcome quantities are no longer capped at the projected surplus. The projection is an estimate. An action of `none` still requires zero units.
+- Refreshing surplus data, or changing the analysis date, clears stock and sales drafts so yesterday's count cannot be reused by accident.
+- The selected analysis date is labelled as a forecast day. The sales field is "sold so far on the selected date".
+- Surplus history is visible before a new analysis, and a saved outcome reports the storage mode.
+- API validation errors return the actual message instead of a generic failure.
+- Performance analytics include a rescue rate: rescued units (markdown, redistribution, staff meal) divided by rescued plus discarded units.
+- Surplus analysis uses the 14-day forecast window that starts on the next bakery day, so a gap after the last historical sale does not break the demo.
+
 ## What works in this starter
 
 - **Dashboard:** seven-day demand forecast, product-level forecast table, model backtest metrics, API health indicator, and CSV upload UI.

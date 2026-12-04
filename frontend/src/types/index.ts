@@ -174,6 +174,8 @@ export interface SurplusAnalysisResponse {
   products_at_stockout_risk: number;
   products_needing_inventory: number;
   total_projected_surplus_units: number;
+  inventory_snapshots_saved?: number;
+  inventory_snapshot_warning?: string;
   products: SurplusAnalysisProduct[];
   assumptions: string[];
   disclaimer: string;
@@ -258,6 +260,8 @@ export interface PerformanceAnalyticsResponse {
     events_recorded: number;
     recorded_recovered_units: number;
     recorded_discarded_outcome_units: number;
+    recorded_surplus_units: number;
+    rescue_rate: number | null;
     actions: Record<string, { events: number; units: number }>;
     evidence_label: string;
   };

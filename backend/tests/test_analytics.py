@@ -44,6 +44,8 @@ def test_surplus_events_are_summarised_as_operator_recorded_outcomes():
     assert result["surplus_outcomes"]["events_recorded"] == 4
     assert result["surplus_outcomes"]["recorded_recovered_units"] == 10
     assert result["surplus_outcomes"]["recorded_discarded_outcome_units"] == 4
+    assert result["surplus_outcomes"]["recorded_surplus_units"] == 14
+    assert result["surplus_outcomes"]["rescue_rate"] == round(10 / 14, 4)
     assert result["surplus_outcomes"]["actions"]["redistribution"]["events"] == 1
 
 

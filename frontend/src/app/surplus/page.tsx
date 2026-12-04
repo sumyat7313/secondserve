@@ -55,6 +55,7 @@ export default function SurplusRescuePage() {
   const [forecast, setForecast] = useState<ForecastResponse | null>(null);
   const [analysis, setAnalysis] = useState<SurplusAnalysisResponse | null>(null);
   const [events, setEvents] = useState<SurplusOutcomeEvent[]>([]);
+  const [eventStorage, setEventStorage] = useState("");
   const [inventoryDrafts, setInventoryDrafts] = useState<Record<string, InventoryDraft>>({});
   const [analysisDate, setAnalysisDate] = useState("");
   const [hoursElapsed, setHoursElapsed] = useState("6");
@@ -77,18 +78,13 @@ export default function SurplusRescuePage() {
       const [forecastData, eventData] = await Promise.all([getForecast(14), getSurplusEvents(50)]);
       setForecast(forecastData);
       setEvents(eventData.events);
+      setEventStorage(eventData.storage);
       const firstDate = forecastData.forecasts[0]?.date ?? "";
       setAnalysisDate(firstDate);
       const names = Array.from(new Set(forecastData.forecasts
         .filter((row) => row.date === firstDate)
         .map((row) => row.product_name)));
-      setInventoryDrafts((previous) => {
-        const next = { ...previous };
-        names.forEach((name) => {
-          if (!next[name]) next[name] = { stock: "", sold: "", discount: "" };
-        });
-        return next;
-      });
+      setInventoryDrafts(Object.fromEntries(names.map((name) => [name, { stock: "", sold: "", discount: "" }])));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load forecast and surplus history.");
     } finally {
@@ -118,13 +114,7 @@ export default function SurplusRescuePage() {
     const names = Array.from(new Set((forecast?.forecasts ?? [])
       .filter((row) => row.date === value)
       .map((row) => row.product_name)));
-    setInventoryDrafts((previous) => {
-      const next = { ...previous };
-      names.forEach((name) => {
-        if (!next[name]) next[name] = { stock: "", sold: "", discount: "" };
-      });
-      return next;
-    });
+    setInventoryDrafts(Object.fromEntries(names.map((name) => [name, { stock: "", sold: "", discount: "" }])));
   }
 
   async function runAnalysis() {
@@ -184,7 +174,10 @@ export default function SurplusRescuePage() {
         setSelectedProduct("");
         setOutcomeUnits("0");
       }
-      setNotice(`Analysed ${result.analysed_products} product stock count(s) for ${shortDate(result.analysis_date)}.`);
+      const saved = result.inventory_snapshots_saved;
+      const snap = typeof saved === "number" ? ` Inventory snapshots saved: ${saved}.` : "";
+      const warn = result.inventory_snapshot_warning ? ` Snapshot warning: ${result.inventory_snapshot_warning}` : "";
+      setNotice(`Analysed ${result.analysed_products} product stock count(s) for ${shortDate(result.analysis_date)}.${snap}${warn}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not analyse potential surplus.");
     } finally {
@@ -204,8 +197,8 @@ export default function SurplusRescuePage() {
   async function submitOutcome() {
     if (!analysis || !selectedResult || selectedResult.projected_surplus_units == null) return;
     const units = Number(outcomeUnits);
-    if (!Number.isInteger(units) || units < 0 || units > selectedResult.projected_surplus_units) {
-      setError("Outcome units must be a whole number between zero and the projected surplus quantity.");
+    if (!Number.isInteger(units) || units < 0) {
+      setError("Outcome units must be a whole number of zero or more. The projection is an estimate, so the actual quantity can be higher.");
       return;
     }
     if (outcomeAction === "none" && units !== 0) {
@@ -225,7 +218,10 @@ export default function SurplusRescuePage() {
         notes: outcomeNotes.trim() || undefined,
       });
       setEvents((previous) => [result.event, ...previous].slice(0, 50));
-      setNotice(`Recorded ${actionLabel(outcomeAction).toLowerCase()} outcome for ${selectedResult.product_name}.`);
+      if (result.storage) setEventStorage(result.storage);
+      const where = result.storage ? ` Saved via ${result.storage}.` : "";
+      const warn = result.warning ? ` ${result.warning}` : "";
+      setNotice(`Recorded ${actionLabel(outcomeAction).toLowerCase()} outcome for ${selectedResult.product_name}.${where}${warn}`);
       setOutcomeNotes("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save the surplus outcome.");
@@ -252,7 +248,7 @@ export default function SurplusRescuePage() {
         </nav>
         <div className="sidebar-bottom">
           <div className="impact-card"><div className="impact-icon"><Leaf size={17} /></div><strong>Make every batch count.</strong><p>Better forecasts. Smarter production. Less food waste.</p></div>
-          <a className="nav-item" href="/#data"><Database size={17} />Data &amp; imports</a>
+          <a className="nav-item" href="/data"><Database size={17} />Data &amp; imports</a>
           <a className="nav-item" href="https://www.nea.gov.sg/our-services/waste-management/waste-statistics-and-overall-recycling" target="_blank" rel="noreferrer"><CircleHelp size={17} />About food waste</a>
           <div className="profile-row"><div className="profile-avatar">D</div><div><strong>Demo operator</strong><span>Bakery manager</span></div><ChevronDown size={14} /></div>
         </div>
@@ -291,20 +287,20 @@ export default function SurplusRescuePage() {
                 <div className="surplus-percent-input"><input type="number" min="0" max="80" step="1" value={discountPercent} onChange={(event) => setDiscountPercent(event.target.value)} /><span>%</span></div>
               </label>
             </div>
-            <div className="surplus-guidance"><AlertTriangle size={15} /><span>Use a real on-hand count, not opening stock. The demo date comes from the forecast dataset and may not be today's date. This first version estimates remaining demand evenly across trading hours because hourly POS history is not yet available.</span></div>
+            <div className="surplus-guidance"><AlertTriangle size={15} /><span>Selected analysis date: <strong>{analysisDate ? shortDate(analysisDate) : "not loaded"}</strong>. This is a forecast day, not necessarily today. Enter the physical count still on hand, and units sold so far on that selected date. Sales are assumed to spread evenly across trading hours because hourly POS history is not available. Food safety is not decided by this app.</span></div>
           </section>
 
           <section className="panel surplus-input-panel">
-            <div className="panel-header"><div><div className="section-kicker">PHYSICAL INVENTORY</div><h2>Enter current stock by product</h2><p>Units sold today is optional; entering it helps adjust the remaining-demand estimate.</p></div><div className="round-icon"><Package size={17} /></div></div>
+            <div className="panel-header"><div><div className="section-kicker">PHYSICAL INVENTORY</div><h2>Enter current stock by product</h2><p>Units sold so far on the selected date is optional. It adjusts the remaining-demand estimate.</p></div><div className="round-icon"><Package size={17} /></div></div>
             <div className="table-scroll"><table className="data-table surplus-table">
-              <thead><tr><th>PRODUCT</th><th>FULL-DAY FORECAST</th><th>CURRENT STOCK</th><th>SOLD TODAY (OPTIONAL)</th><th>MARKDOWN</th></tr></thead>
+              <thead><tr><th>PRODUCT</th><th>FULL-DAY FORECAST</th><th>CURRENT STOCK</th><th>SOLD SO FAR ON SELECTED DATE</th><th>MARKDOWN</th></tr></thead>
               <tbody>{dateForecasts.map((row) => {
                 const draft = inventoryDrafts[row.product_name] ?? { stock: "", sold: "", discount: discountPercent };
                 return <tr key={row.product_name}>
                   <td><div className="product-cell"><span className="product-dot"><Wheat size={14} /></span><strong>{row.product_name}</strong></div></td>
                   <td><strong>{fmt(row.predicted_demand, 1)} units</strong><span className="production-range">Range {fmt(row.lower_bound)}–{fmt(row.upper_bound)}</span></td>
                   <td><label className="production-input-label"><span className="sr-only">Current stock for {row.product_name}</span><input aria-label={`Current stock for ${row.product_name}`} type="number" min="0" step="1" placeholder="Count" value={draft.stock} onChange={(event) => updateDraft(row.product_name, "stock", event.target.value)} /></label><span className="production-range">Physical count now</span></td>
-                  <td><label className="production-input-label"><span className="sr-only">Units sold today for {row.product_name}</span><input aria-label={`Units sold today for ${row.product_name}`} type="number" min="0" step="1" placeholder="Optional" value={draft.sold} onChange={(event) => updateDraft(row.product_name, "sold", event.target.value)} /></label><span className="production-range">Since opening</span></td>
+                  <td><label className="production-input-label"><span className="sr-only">Units sold so far on the selected date for {row.product_name}</span><input aria-label={`Units sold so far on the selected date for ${row.product_name}`} type="number" min="0" step="1" placeholder="Optional" value={draft.sold} onChange={(event) => updateDraft(row.product_name, "sold", event.target.value)} /></label><span className="production-range">On {analysisDate ? shortDate(analysisDate) : "selected date"}</span></td>
                   <td><label className="production-input-label"><span className="sr-only">Markdown discount for {row.product_name}</span><input aria-label={`Markdown discount for ${row.product_name}`} type="number" min="0" max="80" step="1" value={draft.discount || discountPercent} onChange={(event) => updateDraft(row.product_name, "discount", event.target.value)} /><span>%</span></label><span className="production-range">Suggested price only</span></td>
                 </tr>;
               })}</tbody>
@@ -338,15 +334,15 @@ export default function SurplusRescuePage() {
             </section>
 
             <section className="surplus-lower-grid">
-              <article className="panel surplus-chart-panel"><div className="panel-header"><div><div className="section-kicker">POTENTIAL LEFTOVERS</div><h2>Projected surplus by product</h2><p>Only products with a positive surplus estimate are shown.</p></div><div className="round-icon rescue"><BarChart3 size={17} /></div></div><div className="surplus-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 38 }}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf1e9"/><XAxis dataKey="product" angle={-22} textAnchor="end" interval={0} tick={{ fill: "#899487", fontSize: 9 }}/><YAxis allowDecimals={false} tick={{ fill: "#899487", fontSize: 9 }}/><Tooltip/><Bar dataKey="surplus" name="Projected surplus units" fill="#b98a4b" radius={[4, 4, 0, 0]}/></BarChart></ResponsiveContainer></div></article>
+              <article className="panel surplus-chart-panel"><div className="panel-header"><div><div className="section-kicker">POTENTIAL LEFTOVERS</div><h2>Projected surplus by product</h2><p>Only products with a positive surplus estimate are shown.</p></div><div className="round-icon rescue"><BarChart3 size={17} /></div></div><div className="surplus-chart">{chartData.length ? <ResponsiveContainer width="100%" height="100%"><BarChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 38 }}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf1e9"/><XAxis dataKey="product" angle={-22} textAnchor="end" interval={0} tick={{ fill: "#899487", fontSize: 9 }}/><YAxis allowDecimals={false} tick={{ fill: "#899487", fontSize: 9 }}/><Tooltip/><Bar dataKey="surplus" name="Projected surplus units" fill="#b98a4b" radius={[4, 4, 0, 0]}/></BarChart></ResponsiveContainer> : <div className="chart-empty">No positive projected surplus for this date. Products may be balanced or at stockout risk.</div>}</div></article>
 
               <article className="panel surplus-outcome-panel"><div className="panel-header"><div><div className="section-kicker">CLOSE THE LOOP</div><h2>Record what happened</h2><p>Actual outcomes create a history for later impact reporting.</p></div><div className="round-icon"><CheckCircle2 size={17} /></div></div>
                 <div className="surplus-outcome-form">
                   <label className="field-label">Product
                     <select value={selectedProduct} onChange={(event) => { setSelectedProduct(event.target.value); const picked = analysis.products.find((row) => row.product_name === event.target.value); setOutcomeUnits(String(picked?.projected_surplus_units ?? 0)); }}>
-                      {analysis.products.filter((row) => (row.projected_surplus_units ?? 0) > 0).length === 0
-                        ? <option value="">No projected surplus to record</option>
-                        : analysis.products.filter((row) => (row.projected_surplus_units ?? 0) > 0).map((row) => <option key={row.product_name} value={row.product_name}>{row.product_name}</option>)}
+                      {analysis.products.filter((row) => row.projected_surplus_units != null).length === 0
+                        ? <option value="">Enter a stock count before recording</option>
+                        : analysis.products.filter((row) => row.projected_surplus_units != null).map((row) => <option key={row.product_name} value={row.product_name}>{row.product_name}</option>)}
                     </select>
                   </label>
                   <label className="field-label">Action taken
@@ -355,27 +351,27 @@ export default function SurplusRescuePage() {
                     </select>
                   </label>
                   <label className="field-label">Units handled
-                    <input type="number" min="0" max={selectedResult?.projected_surplus_units ?? 0} step="1" disabled={outcomeAction === "none"} value={outcomeUnits} onChange={(event) => setOutcomeUnits(event.target.value)} />
+                    <input type="number" min="0" step="1" disabled={outcomeAction === "none"} value={outcomeUnits} onChange={(event) => setOutcomeUnits(event.target.value)} />
                   </label>
                   <label className="field-label">Notes (optional)
                     <textarea rows={2} maxLength={500} placeholder="e.g. markdown offered from 5 PM" value={outcomeNotes} onChange={(event) => setOutcomeNotes(event.target.value)} />
                   </label>
                   <div className="surplus-human-check"><HandHeart size={15}/><span>Redistribution requires a separate human check of food safety, handling, shelf life and recipient suitability.</span></div>
-                  <button className="primary-button" onClick={() => void submitOutcome()} disabled={recordBusy || !selectedResult || selectedResult.projected_surplus_units == null || (analysis.products_with_surplus === 0)}>{recordBusy ? <LoaderCircle size={15} className="spin" /> : <CheckCircle2 size={15}/>} Save outcome</button>
+                  <button className="primary-button" onClick={() => void submitOutcome()} disabled={recordBusy || !selectedResult || selectedResult.projected_surplus_units == null}>{recordBusy ? <LoaderCircle size={15} className="spin" /> : <CheckCircle2 size={15}/>} Save outcome</button>
                 </div>
               </article>
-            </section>
-
-            <section className="panel surplus-events-panel"><div className="panel-header"><div><div className="section-kicker">OUTCOME HISTORY</div><h2>Recorded surplus actions</h2><p>Saved locally in data/surplus_events.csv in this prototype.</p></div><div className="round-icon"><Database size={17}/></div></div>
-              <div className="table-scroll"><table className="data-table surplus-table"><thead><tr><th>RECORDED</th><th>PRODUCT</th><th>ACTION</th><th>PROJECTED SURPLUS</th><th>UNITS HANDLED</th><th>NOTES</th></tr></thead><tbody>
-                {events.length ? events.map((event) => <tr key={event.event_id}><td>{shortDate(event.event_date)}</td><td><strong>{event.product_name}</strong></td><td>{actionLabel(event.action_taken)}</td><td>{fmt(event.projected_surplus_units)}</td><td>{fmt(event.outcome_units)}</td><td className="surplus-note-cell">{event.notes || "—"}</td></tr>) : <tr><td colSpan={6} className="empty-row">No surplus outcomes recorded yet.</td></tr>}
-              </tbody></table></div>
             </section>
 
             <section className="panel surplus-method-panel"><div className="panel-header"><div><div className="section-kicker">HOW THIS ESTIMATE WORKS</div><h2>Transparent assumptions</h2><p>This is a practical first version, not a live hourly demand model.</p></div><div className="round-icon"><Gauge size={17}/></div></div><div className="surplus-assumption-list">{analysis.assumptions.map((item, index) => <div key={index}><CheckCircle2 size={14}/><span>{item}</span></div>)}</div><div className="production-disclaimer"><AlertTriangle size={15}/>{analysis.disclaimer}</div></section>
           </>}
 
-          {!analysis && !error && <div className="panel production-loading"><LoaderCircle size={20} className="spin"/>Loading demand forecasts and recorded outcomes…</div>}
+          <section className="panel surplus-events-panel"><div className="panel-header"><div><div className="section-kicker">OUTCOME HISTORY</div><h2>Recorded surplus actions</h2><p>{eventStorage ? `Latest storage mode: ${eventStorage}.` : "History loads with the page, before a new analysis."} Synthetic demo data is not a real bakery record.</p></div><div className="round-icon"><Database size={17}/></div></div>
+            <div className="table-scroll"><table className="data-table surplus-table"><thead><tr><th>RECORDED</th><th>PRODUCT</th><th>ACTION</th><th>PROJECTED SURPLUS</th><th>UNITS HANDLED</th><th>NOTES</th></tr></thead><tbody>
+              {events.length ? events.map((event) => <tr key={event.event_id}><td>{shortDate(event.event_date)}</td><td><strong>{event.product_name}</strong></td><td>{actionLabel(event.action_taken)}</td><td>{fmt(event.projected_surplus_units)}</td><td>{fmt(event.outcome_units)}</td><td className="surplus-note-cell">{event.notes || "—"}</td></tr>) : <tr><td colSpan={6} className="empty-row">{busy && !forecast ? "Loading recorded outcomes…" : "No surplus outcomes recorded yet."}</td></tr>}
+            </tbody></table></div>
+          </section>
+
+          {busy && !forecast && !error && <div className="panel production-loading"><LoaderCircle size={20} className="spin"/>Loading demand forecasts and recorded outcomes…</div>}
           <footer className="page-footer"><span>SECONDServe <b>·</b> Turn surplus signals into responsible action.</span><span>All markdown and redistribution decisions require operator approval.</span></footer>
         </div>
       </section>

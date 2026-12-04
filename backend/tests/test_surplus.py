@@ -156,9 +156,14 @@ def test_surplus_event_is_saved_and_returned(monkeypatch, tmp_path):
     assert history.json()["events"][0]["product_name"] == "Butter Croissant"
 
 
-def test_surplus_event_rejects_outcome_larger_than_projected_surplus():
+def test_surplus_event_accepts_outcome_larger_than_projected_surplus(monkeypatch, tmp_path):
     import backend.app.main as main_module
+    import backend.app.services.storage as storage_module
 
+    event_file = tmp_path / "surplus_events.csv"
+    monkeypatch.setattr(storage_module, "get_supabase_client", lambda: None)
+    monkeypatch.setattr(storage_module, "surplus_events_file_path", lambda: event_file)
+    monkeypatch.setattr(main_module, "save_surplus_event", storage_module.save_surplus_event)
     client = TestClient(main_module.app)
     response = client.post(
         "/api/surplus/events",
@@ -168,6 +173,24 @@ def test_surplus_event_rejects_outcome_larger_than_projected_surplus():
             "projected_surplus_units": 3,
             "action_taken": "redistribution",
             "outcome_units": 4,
+        },
+    )
+    assert response.status_code == 200
+    assert response.json()["event"]["outcome_units"] == 4
+
+
+def test_surplus_event_rejects_units_when_action_is_none():
+    import backend.app.main as main_module
+
+    client = TestClient(main_module.app)
+    response = client.post(
+        "/api/surplus/events",
+        json={
+            "event_date": "2026-11-21",
+            "product_name": "Butter Croissant",
+            "projected_surplus_units": 3,
+            "action_taken": "none",
+            "outcome_units": 1,
         },
     )
     assert response.status_code == 422

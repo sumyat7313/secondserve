@@ -2,11 +2,27 @@ import type { BacktestResponse, ForecastResponse, ProductionInventoryInput, Prod
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+function errorMessage(payload: unknown): string {
+  if (!payload || typeof payload !== "object") return "The API request failed.";
+  const detail = (payload as { detail?: unknown }).detail;
+  if (typeof detail === "string" && detail.trim()) return detail;
+  if (Array.isArray(detail)) {
+    const parts = detail.map((item) => {
+      if (typeof item === "string") return item;
+      if (item && typeof item === "object" && "msg" in item) {
+        return String((item as { msg: unknown }).msg).replace(/^Value error,\s*/i, "");
+      }
+      return "";
+    }).filter(Boolean);
+    if (parts.length) return parts.join(" ");
+  }
+  return "The API request failed.";
+}
+
 async function parseResponse<T>(response: Response): Promise<T> {
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const message = typeof payload.detail === "string" ? payload.detail : "The API request failed.";
-    throw new Error(message);
+    throw new Error(errorMessage(payload));
   }
   return payload as T;
 }
@@ -88,14 +104,14 @@ export async function getSurplusEvents(limit = 50): Promise<{ events: SurplusOut
   return parseResponse<{ events: SurplusOutcomeEvent[]; storage: string }>(response);
 }
 
-export async function recordSurplusOutcome(request: SurplusOutcomeRequest): Promise<{ event: SurplusOutcomeEvent; storage: string }> {
+export async function recordSurplusOutcome(request: SurplusOutcomeRequest): Promise<{ event: SurplusOutcomeEvent; storage: string; warning?: string | null }> {
   const response = await fetch(`${API_BASE}/api/surplus/events`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(request),
     cache: "no-store",
   });
-  return parseResponse<{ event: SurplusOutcomeEvent; storage: string }>(response);
+  return parseResponse<{ event: SurplusOutcomeEvent; storage: string; warning?: string | null }>(response);
 }
 
 export async function getPerformanceAnalytics(testDays = 28): Promise<PerformanceAnalyticsResponse> {

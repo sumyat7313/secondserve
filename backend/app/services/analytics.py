@@ -260,6 +260,10 @@ def build_performance_analytics(
         for row in event_rows
         if row.get("action_taken") == "discarded"
     )
+    recorded_surplus_units = recovered_units + disposed_outcome_units
+    rescue_rate = (
+        round(recovered_units / recorded_surplus_units, 4) if recorded_surplus_units else None
+    )
     action_breakdown: dict[str, dict[str, int]] = {}
     for row in event_rows:
         action = str(row.get("action_taken", "unknown"))
@@ -326,8 +330,10 @@ def build_performance_analytics(
             "events_recorded": len(event_rows),
             "recorded_recovered_units": int(recovered_units),
             "recorded_discarded_outcome_units": int(disposed_outcome_units),
+            "recorded_surplus_units": int(recorded_surplus_units),
+            "rescue_rate": rescue_rate,
             "actions": action_breakdown,
-            "evidence_label": "All locally logged dates; operator-entered, self-reported and not independently verified. Kept separate from the forecast test period.",
+            "evidence_label": "Operator-entered outcomes. Rescued units are markdown, redistribution and staff meals. Rescue rate is rescued units divided by rescued plus discarded units. Projections are not treated as measured waste.",
         },
         "methodology": [
             "Forecast metrics are sampled rolling-origin chronological backtests across the selected holdout window; each prediction only uses dates strictly earlier than its test date.",

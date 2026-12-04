@@ -190,6 +190,7 @@ export default function Home() {
           </div>
 
           {error && <div className="alert error-alert"><Activity size={17} /><div><strong>Could not load live data</strong><span>{error} Start the FastAPI server and check the API URL.</span></div></div>}
+          <div className="production-notice"><CheckCircle2 size={16} />Demo workspace. Sales history is synthetic and is not a real bakery's data. Forecasts, production plans and surplus figures are decision support, not measured waste reduction.</div>
           {uploadMessage && <div className="alert success-alert"><CheckCircle2 size={17} /><span>{uploadMessage}</span></div>}
 
           <section className="metric-grid" aria-label="Key metrics">

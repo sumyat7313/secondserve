@@ -138,7 +138,7 @@ export default function PerformancePage() {
         </nav>
         <div className="sidebar-bottom">
           <div className="impact-card"><div className="impact-icon"><Leaf size={17} /></div><strong>Make every batch count.</strong><p>Better forecasts. Smarter production. Less food waste.</p></div>
-          <a className="nav-item" href="/#data"><Database size={17} />Data &amp; imports</a>
+          <a className="nav-item" href="/data"><Database size={17} />Data &amp; imports</a>
           <a className="nav-item" href="https://www.nea.gov.sg/our-services/waste-management/waste-statistics-and-overall-recycling" target="_blank" rel="noreferrer"><CircleHelp size={17} />About food waste</a>
           <div className="profile-row"><div className="profile-avatar">D</div><div><strong>Demo operator</strong><span>Bakery manager</span></div><ChevronDown size={14} /></div>
         </div>
@@ -302,8 +302,10 @@ export default function PerformancePage() {
               <article className="panel">
                 <div className="panel-header"><div><div className="section-kicker">SURPLUS RESCUE LOG</div><h2>Operator-recorded outcomes</h2><p>Saved surplus actions across all recorded dates</p></div><div className="round-icon"><Recycle size={17} /></div></div>
                 <div className="recorded-impact-grid two-col">
-                  <div><span>Recorded recovered units</span><strong>{number(report.surplus_outcomes.recorded_recovered_units)}</strong></div>
-                  <div><span>Recorded discarded units</span><strong>{number(report.surplus_outcomes.recorded_discarded_outcome_units)}</strong></div>
+                  <div><span>Rescued units</span><strong>{number(report.surplus_outcomes.recorded_recovered_units)}</strong></div>
+                  <div><span>Discarded outcome units</span><strong>{number(report.surplus_outcomes.recorded_discarded_outcome_units)}</strong></div>
+                  <div><span>Recorded surplus units</span><strong>{number(report.surplus_outcomes.recorded_surplus_units)}</strong></div>
+                  <div><span>Rescue rate</span><strong>{report.surplus_outcomes.rescue_rate == null ? "—" : `${(report.surplus_outcomes.rescue_rate * 100).toFixed(1)}%`}</strong></div>
                 </div>
                 {actionRows.length > 0 ? <div className="action-breakdown">
                   {actionRows.map(([action, values]) => <div key={action}><span>{action.replaceAll("_", " ")}</span><strong>{values.events} events · {values.units} units</strong></div>)}

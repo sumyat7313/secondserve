@@ -98,8 +98,8 @@ class SurplusOutcomeRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_outcome_quantity(self):
-        if self.outcome_units > self.projected_surplus_units:
-            raise ValueError("Outcome units cannot exceed the projected surplus quantity.")
+        # The projection is an estimate, not a physical cap. Actual outcomes
+        # may be larger. "None" still means no units were handled.
         if self.action_taken == "none" and self.outcome_units != 0:
             raise ValueError("Outcome units must be zero when action taken is 'none'.")
         return self

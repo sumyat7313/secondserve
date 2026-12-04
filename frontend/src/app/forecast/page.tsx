@@ -169,7 +169,7 @@ export default function DemandForecastPage() {
             <strong>Make every batch count.</strong>
             <p>Better forecasts. Smarter production. Less food waste.</p>
           </div>
-          <a className="nav-item" href="/#data-upload"><Database size={17} />Data &amp; imports</a>
+          <a className="nav-item" href="/data"><Database size={17} />Data &amp; imports</a>
           <a className="nav-item" href="https://www.nea.gov.sg/our-services/waste-management/waste-statistics-and-overall-recycling" target="_blank" rel="noreferrer"><CircleHelp size={17} />About food waste</a>
           <div className="profile-row"><div className="profile-avatar">D</div><div><strong>Demo operator</strong><span>Bakery manager</span></div><ChevronDown size={14} /></div>
         </div>

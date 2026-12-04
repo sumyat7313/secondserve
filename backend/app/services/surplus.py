@@ -50,11 +50,14 @@ def build_surplus_analysis(
 
     canonical = normalize_sales_frame(sales)
     latest_sales_date = pd.Timestamp(canonical["date"].max()).normalize()
-
     earliest_forecast_date = pd.Timestamp(first_forecast_date()).normalize()
+    # Forecasts begin on the next bakery day, or the day after the last sale
+    # if that is later. Do not treat the gap since the last sale as extra
+    # horizon days; the forecast engine already starts at this date.
+    forecast_start = max(earliest_forecast_date, latest_sales_date + pd.Timedelta(days=1))
 
     if analysis_date is None:
-        target_date = earliest_forecast_date
+        target_date = forecast_start
     else:
         target_date = pd.Timestamp(analysis_date).normalize()
 
@@ -63,21 +66,21 @@ def build_surplus_analysis(
                 "Analysis date must be after the latest recorded sales date."
             )
 
-        if target_date < earliest_forecast_date:
+        if target_date < forecast_start:
             raise ValueError(
                 "Analysis date must not be before the next forecast date."
             )
 
-        if target_date > latest_sales_date + pd.Timedelta(days=14):
+        if target_date > forecast_start + pd.Timedelta(days=13):
             raise ValueError(
-                "Analysis date must be within the next 14 days."
+                "Analysis date must be within the 14-day forecast window."
             )
 
-    day_offset = int((target_date - latest_sales_date).days)
+    day_offset = int((target_date - forecast_start).days) + 1
 
     forecast_payload = forecast_next_days(
         canonical,
-        horizon_days=max(1, day_offset),
+        horizon_days=day_offset,
     )
 
     forecast_rows = {
