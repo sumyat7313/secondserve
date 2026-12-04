@@ -2,6 +2,8 @@
 
 SecondServe is a full-stack starter project for independent bakeries. This foundation includes a Next.js dashboard, a FastAPI backend, a synthetic 120-day sales dataset, CSV validation/import, an interpretable seasonal demand baseline, chronological backtesting, and an optional Supabase persistence layer.
 
+You can try the deployed app without installing anything: [secondserve-eta.vercel.app](https://secondserve-eta.vercel.app).
+
 > **Dataset notice:** `data/sales.csv` is simulated data generated for development and demonstration. It is not actual bakery operating data and must not be presented as measured real-world impact.
 
 ## What changed for submission readiness
