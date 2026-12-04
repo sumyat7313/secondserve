@@ -179,9 +179,7 @@ export default function DataPage() {
     <main className="app-shell">
       <aside className="sidebar">
         <div className="brand-lockup">
-          <div className="brand-mark">
-            <Wheat size={21} strokeWidth={1.8} />
-          </div>
+          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
           <div>
             <div className="brand-name">
               secondserve<span>.</span>

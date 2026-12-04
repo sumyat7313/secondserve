@@ -237,7 +237,7 @@ export default function SurplusRescuePage() {
     <main className="app-shell">
       <aside className="sidebar">
         <a className="brand-lockup" href="/" aria-label="SecondServe overview">
-          <div className="brand-mark"><Wheat size={21} strokeWidth={1.8} /></div>
+          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
           <div><div className="brand-name">secondserve<span>.</span></div><div className="brand-caption">BAKERY INTELLIGENCE</div></div>
         </a>
         <div className="workspace-switcher"><div className="workspace-avatar">DL</div><div className="workspace-copy"><strong>Daily Loaf Bakery</strong><span>Demo workspace</span></div><ChevronDown size={15} className="muted-icon" /></div>
@@ -337,7 +337,7 @@ export default function SurplusRescuePage() {
             </section>
 
             <section className="surplus-lower-grid">
-              <article className="panel surplus-chart-panel"><div className="panel-header"><div><div className="section-kicker">POTENTIAL LEFTOVERS</div><h2>Projected surplus by product</h2><p>Only products with a positive surplus estimate are shown.</p></div><div className="round-icon rescue"><BarChart3 size={17} /></div></div><div className="surplus-chart">{chartData.length ? <ResponsiveContainer width="100%" height="100%"><BarChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 38 }}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf1e9"/><XAxis dataKey="product" angle={-22} textAnchor="end" interval={0} tick={{ fill: "#899487", fontSize: 9 }}/><YAxis allowDecimals={false} tick={{ fill: "#899487", fontSize: 9 }}/><Tooltip/><Bar dataKey="surplus" name="Projected surplus units" fill="#b98a4b" radius={[4, 4, 0, 0]}/></BarChart></ResponsiveContainer> : <div className="chart-empty">No positive projected surplus for this date. Products may be balanced or at stockout risk.</div>}</div></article>
+              <article className="panel surplus-chart-panel"><div className="panel-header"><div><div className="section-kicker">POTENTIAL LEFTOVERS</div><h2>Projected surplus by product</h2><p>Only products with a positive surplus estimate are shown.</p></div><div className="round-icon rescue"><BarChart3 size={17} /></div></div><div className="surplus-chart">{chartData.length ? <ResponsiveContainer width="100%" height="100%"><BarChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 38 }}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0e2d2"/><XAxis dataKey="product" angle={-22} textAnchor="end" interval={0} tick={{ fill: "#899487", fontSize: 9 }}/><YAxis allowDecimals={false} tick={{ fill: "#899487", fontSize: 9 }}/><Tooltip/><Bar dataKey="surplus" name="Projected surplus units" fill="#b98a4b" radius={[4, 4, 0, 0]}/></BarChart></ResponsiveContainer> : <div className="chart-empty">No positive projected surplus for this date. Products may be balanced or at stockout risk.</div>}</div></article>
 
               <article className="panel surplus-outcome-panel"><div className="panel-header"><div><div className="section-kicker">CLOSE THE LOOP</div><h2>Record what happened</h2><p>Actual outcomes create a history for later impact reporting.</p></div><div className="round-icon"><CheckCircle2 size={17} /></div></div>
                 <div className="surplus-outcome-form">

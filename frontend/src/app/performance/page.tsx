@@ -19,7 +19,6 @@ import {
   RefreshCw,
   Recycle,
   TrendingUp,
-  Wheat,
 } from "lucide-react";
 import {
   Bar,
@@ -124,7 +123,7 @@ export default function PerformancePage() {
     <main className="app-shell">
       <aside className="sidebar">
         <a className="brand-lockup" href="/" aria-label="SecondServe overview">
-          <div className="brand-mark"><Wheat size={21} strokeWidth={1.8} /></div>
+          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
           <div><div className="brand-name">secondserve<span>.</span></div><div className="brand-caption">BAKERY INTELLIGENCE</div></div>
         </a>
         <div className="workspace-switcher"><div className="workspace-avatar">DL</div><div className="workspace-copy"><strong>Daily Loaf Bakery</strong><span>Demo workspace</span></div><ChevronDown size={15} className="muted-icon" /></div>
@@ -217,11 +216,11 @@ export default function PerformancePage() {
                 <div className="chart-wrap performance-chart-wrap">
                   {forecastChart.some((row) => row.mae > 0) ? <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={forecastChart} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf0e9" />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0e2d2" />
                       <XAxis dataKey="model" tick={{ fill: "#899386", fontSize: 10 }} axisLine={false} tickLine={false} />
                       <YAxis tick={{ fill: "#9aa398", fontSize: 10 }} axisLine={false} tickLine={false} width={38} />
                       <Tooltip formatter={(value) => [`${Number(value ?? 0).toFixed(2)} units`, "MAE"] as [string, string]} />
-                      <Bar dataKey="mae" name="Mean absolute error" fill="#4c8060" radius={[6, 6, 0, 0]} maxBarSize={72} />
+                      <Bar dataKey="mae" name="Mean absolute error" fill="#c6532a" radius={[6, 6, 0, 0]} maxBarSize={72} />
                     </BarChart>
                   </ResponsiveContainer> : <div className="chart-empty">Not enough comparable historical observations.</div>}
                 </div>
@@ -241,13 +240,13 @@ export default function PerformancePage() {
                 <div className="chart-wrap performance-chart-wrap">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={policyChart} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf0e9" />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0e2d2" />
                       <XAxis dataKey="policy" tick={{ fill: "#899386", fontSize: 9 }} axisLine={false} tickLine={false} />
                       <YAxis tick={{ fill: "#9aa398", fontSize: 10 }} axisLine={false} tickLine={false} width={38} />
                       <Tooltip />
                       <Legend wrapperStyle={{ fontSize: 10, color: "#899386" }} />
-                      <Bar dataKey="leftovers" name="Leftover units" fill="#d2a15b" radius={[5, 5, 0, 0]} />
-                      <Bar dataKey="stockouts" name="Stockout units" fill="#7494ad" radius={[5, 5, 0, 0]} />
+                      <Bar dataKey="leftovers" name="Leftover units" fill="#e08a3c" radius={[5, 5, 0, 0]} />
+                      <Bar dataKey="stockouts" name="Stockout units" fill="#6b4a3a" radius={[5, 5, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

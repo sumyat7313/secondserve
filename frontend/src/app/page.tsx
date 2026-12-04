@@ -130,7 +130,7 @@ export default function Home() {
     <main className="app-shell">
       <aside className="sidebar">
         <div className="brand-lockup">
-          <div className="brand-mark"><Wheat size={21} strokeWidth={1.8} /></div>
+          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
           <div>
             <div className="brand-name">secondserve<span>.</span></div>
             <div className="brand-caption">BAKERY INTELLIGENCE</div>
@@ -227,11 +227,11 @@ export default function Home() {
                 {chartData.length ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
-                      <CartesianGrid stroke="#edf0eb" strokeDasharray="4 5" vertical={false} />
+                      <CartesianGrid stroke="#f0e2d2" strokeDasharray="4 5" vertical={false} />
                       <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#858d83", fontSize: 11 }} dy={10} />
                       <YAxis axisLine={false} tickLine={false} tick={{ fill: "#858d83", fontSize: 11 }} />
                       <Tooltip cursor={{ fill: "#f4f7f1" }} contentStyle={{ borderRadius: 12, border: "1px solid #e6ebe2", boxShadow: "0 8px 24px #20351a12" }} />
-                      <Bar dataKey="demand" name="Predicted units" fill="#3f7958" radius={[6, 6, 0, 0]} maxBarSize={42} />
+                      <Bar dataKey="demand" name="Predicted units" fill="#c6532a" radius={[6, 6, 0, 0]} maxBarSize={42} />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : <div className="chart-empty">Forecast data will appear when the API is connected.</div>}

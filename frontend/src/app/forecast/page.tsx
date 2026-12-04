@@ -141,7 +141,7 @@ export default function DemandForecastPage() {
     <main className="app-shell">
       <aside className="sidebar">
         <a className="brand-lockup" href="/" aria-label="SecondServe overview">
-          <div className="brand-mark"><Wheat size={21} strokeWidth={1.8} /></div>
+          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
           <div>
             <div className="brand-name">secondserve<span>.</span></div>
             <div className="brand-caption">BAKERY INTELLIGENCE</div>
@@ -258,14 +258,14 @@ export default function DemandForecastPage() {
               {busy && !forecast ? <div className="chart-empty">Loading forecast data…</div> : chartData.length ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData} margin={{ top: 12, right: 16, left: -12, bottom: 4 }}>
-                    <CartesianGrid stroke="#edf0eb" strokeDasharray="4 5" vertical={false} />
+                    <CartesianGrid stroke="#f0e2d2" strokeDasharray="4 5" vertical={false} />
                     <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#858d83", fontSize: 11 }} dy={9} />
                     <YAxis axisLine={false} tickLine={false} tick={{ fill: "#858d83", fontSize: 11 }} />
                     <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e6ebe2", boxShadow: "0 8px 24px #20351a12", fontSize: 11 }} />
                     <Legend wrapperStyle={{ fontSize: 10, paddingTop: 12 }} />
-                    <Line type="monotone" dataKey="upper" name="Upper estimate" stroke="#b8c9b5" strokeWidth={1.5} strokeDasharray="5 4" dot={false} />
-                    <Line type="monotone" dataKey="lower" name="Lower estimate" stroke="#b8c9b5" strokeWidth={1.5} strokeDasharray="5 4" dot={false} />
-                    <Line type="monotone" dataKey="predicted" name="Predicted units" stroke="#3f7958" strokeWidth={3} dot={{ r: 4, fill: "#3f7958", strokeWidth: 0 }} activeDot={{ r: 6 }} />
+                    <Line type="monotone" dataKey="upper" name="Upper estimate" stroke="#e7b08a" strokeWidth={1.5} strokeDasharray="5 4" dot={false} />
+                    <Line type="monotone" dataKey="lower" name="Lower estimate" stroke="#e7b08a" strokeWidth={1.5} strokeDasharray="5 4" dot={false} />
+                    <Line type="monotone" dataKey="predicted" name="Predicted units" stroke="#c6532a" strokeWidth={3} dot={{ r: 4, fill: "#c6532a", strokeWidth: 0 }} activeDot={{ r: 6 }} />
                   </LineChart>
                 </ResponsiveContainer>
               ) : <div className="chart-empty">No forecast records are available. Import sales history and refresh.</div>}

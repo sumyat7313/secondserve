@@ -118,7 +118,7 @@ export default function ProductionPlannerPage() {
     <main className="app-shell">
       <aside className="sidebar">
         <a className="brand-lockup" href="/" aria-label="SecondServe overview">
-          <div className="brand-mark"><Wheat size={21} strokeWidth={1.8} /></div>
+          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
           <div><div className="brand-name">secondserve<span>.</span></div><div className="brand-caption">BAKERY INTELLIGENCE</div></div>
         </a>
         <div className="workspace-switcher"><div className="workspace-avatar">DL</div><div className="workspace-copy"><strong>Daily Loaf Bakery</strong><span>Demo workspace</span></div><ChevronDown size={15} className="muted-icon" /></div>
@@ -195,7 +195,7 @@ export default function ProductionPlannerPage() {
                   <CartesianGrid
                     strokeDasharray="3 3"
                     vertical={false}
-                    stroke="#edf1e9"
+                    stroke="#f0e2d2"
                   />
 
                   <XAxis
@@ -233,7 +233,7 @@ export default function ProductionPlannerPage() {
                   <Bar
                     dataKey="prepare"
                     name="Additional preparation"
-                    fill="#477d5c"
+                    fill="#c6532a"
                     radius={[4, 4, 0, 0]}
                   />
                 </BarChart>
