@@ -9,6 +9,7 @@ __pycache__/
 node_modules/
 .next/
 out/
+*.tsbuildinfo
 
 # Environment secrets
 .env
@@ -18,8 +19,12 @@ out/
 
 # Operating system
 .DS_Store
+.Rhistory
 
 # Logs
 *.log
+
+# Local demo captures
+screenshots/
 
 data/surplus_events.csv
