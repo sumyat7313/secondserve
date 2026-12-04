@@ -175,9 +175,12 @@ export default function SurplusRescuePage() {
         setOutcomeUnits("0");
       }
       const saved = result.inventory_snapshots_saved;
-      const snap = typeof saved === "number" ? ` Inventory snapshots saved: ${saved}.` : "";
-      const warn = result.inventory_snapshot_warning ? ` Snapshot warning: ${result.inventory_snapshot_warning}` : "";
-      setNotice(`Analysed ${result.analysed_products} product stock count(s) for ${shortDate(result.analysis_date)}.${snap}${warn}`);
+      const snap = result.inventory_snapshot_warning
+        ? ` Snapshot warning: ${result.inventory_snapshot_warning}`
+        : typeof saved === "number" && saved > 0
+          ? ` Inventory snapshots saved: ${saved}.`
+          : " Inventory snapshots were not stored because no database is connected. The projection is still valid.";
+      setNotice(`Analysed ${result.analysed_products} product stock count(s) for ${shortDate(result.analysis_date)}.${snap}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not analyse potential surplus.");
     } finally {

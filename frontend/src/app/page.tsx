@@ -257,9 +257,9 @@ export default function Home() {
               <div><div className="section-kicker">PRODUCT BREAKDOWN</div><h2>Tomorrow&apos;s demand outlook</h2><p>Predicted sales by product · before inventory optimisation</p></div>
               <a className="text-button" href="/data">Import sales <ArrowUpRight size={14} /></a>
             </div>
-            <div className="table-scroll"><table className="data-table"><thead><tr><th>PRODUCT</th><th>EXPECTED DEMAND</th><th>ESTIMATED RANGE</th><th>MODEL METHOD</th><th>HISTORY</th></tr></thead>
+            <div className="table-scroll"><table className="data-table"><thead><tr><th>PRODUCT</th><th>EXPECTED DEMAND</th><th>ESTIMATED RANGE</th><th>MODEL METHOD</th><th>SAMPLES</th></tr></thead>
               <tbody>
-                {nextDayRows.length ? nextDayRows.map((item: ForecastRecord) => <tr key={item.product_name}><td><div className="product-cell"><span className="product-dot"><Wheat size={14} /></span><strong>{item.product_name}</strong></div></td><td><strong>{Math.round(item.predicted_demand)} units</strong></td><td><span className="range-text">{Math.round(item.lower_bound)} – {Math.round(item.upper_bound)}</span></td><td><span className="method-pill">{item.method.replaceAll("_", " ")}</span></td><td className="history-cell">{item.training_observations} days</td></tr>) : <tr><td colSpan={5} className="empty-row">Connect the API to load product forecasts.</td></tr>}
+                {nextDayRows.length ? nextDayRows.map((item: ForecastRecord) => <tr key={item.product_name}><td><div className="product-cell"><span className="product-dot"><Wheat size={14} /></span><strong>{item.product_name}</strong></div></td><td><strong>{Math.round(item.predicted_demand)} units</strong></td><td><span className="range-text">{Math.round(item.lower_bound)} – {Math.round(item.upper_bound)}</span></td><td><span className="method-pill">{item.method.replaceAll("_", " ")}</span></td><td className="history-cell">{item.training_observations} weekday samples</td></tr>) : <tr><td colSpan={5} className="empty-row">Connect the API to load product forecasts.</td></tr>}
               </tbody></table></div>
           </section>
 

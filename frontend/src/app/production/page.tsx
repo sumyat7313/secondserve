@@ -42,6 +42,7 @@ export default function ProductionPlannerPage() {
   const [plan, setPlan] = useState<ProductionPlanResponse | null>(null);
   const [inventoryInputs, setInventoryInputs] = useState<Record<string, string>>({});
   const [salvageInputs, setSalvageInputs] = useState<Record<string, string>>({});
+  const [confirmedProducts, setConfirmedProducts] = useState<Record<string, true>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -91,13 +92,25 @@ export default function ProductionPlannerPage() {
   const verifyCount = plan?.products.filter((row) => row.status === "verify_inventory").length ?? 0;
   const unplannableCount = plan ? plan.total_products - plan.plannable_products : 0;
 
+  function markConfirmed(productName: string) {
+    setConfirmedProducts((previous) => (
+      previous[productName] ? previous : { ...previous, [productName]: true }
+    ));
+  }
+
   function recalculate() {
     if (!plan) return;
-    const overrides: ProductionInventoryInput[] = plan.products.map((row) => ({
-      product_name: row.product_name,
-      usable_inventory: Math.max(0, Math.floor(Number(inventoryInputs[row.product_name] ?? row.usable_inventory) || 0)),
-      salvage_value: Math.max(0, Number(salvageInputs[row.product_name] ?? row.salvage_value) || 0),
-    }));
+    const overrides: ProductionInventoryInput[] = plan.products
+      .filter((row) => confirmedProducts[row.product_name])
+      .map((row) => ({
+        product_name: row.product_name,
+        usable_inventory: Math.max(0, Math.floor(Number(inventoryInputs[row.product_name] ?? row.usable_inventory) || 0)),
+        salvage_value: Math.max(0, Number(salvageInputs[row.product_name] ?? row.salvage_value) || 0),
+      }));
+    if (overrides.length === 0) {
+      setError("Edit at least one product's stock or salvage value. Unedited products stay as estimates and are not marked ready.");
+      return;
+    }
     void loadPlan(overrides);
   }
 
@@ -157,14 +170,14 @@ export default function ProductionPlannerPage() {
                 <tbody>{plan.products.map((row) => <tr key={row.product_name}>
                   <td><div className="product-cell"><span className="product-dot"><Wheat size={14} /></span><strong>{row.product_name}</strong></div><span className="production-economics">Sell {money(row.selling_price)} · Cost {money(row.production_cost)}</span></td>
                   <td><strong>{number(row.predicted_demand, 1)} units</strong><span className="production-range">Range {number(row.lower_bound)}–{number(row.upper_bound)}</span></td>
-                  <td><label className="production-input-label"><span className="sr-only">Usable inventory for {row.product_name}</span><input type="number" min="0" step="1" value={inventoryInputs[row.product_name] ?? String(row.usable_inventory)} onChange={(event) => setInventoryInputs((previous) => ({ ...previous, [row.product_name]: event.target.value }))} /></label><span className="production-range">{row.inventory_source === "operator_entered" ? "Operator entered" : "Starting estimate · verify"}</span></td>
-                  <td><label className="production-input-label"><span className="sr-only">Salvage value for {row.product_name}</span><span>$</span><input type="number" min="0" step="0.05" value={salvageInputs[row.product_name] ?? String(row.salvage_value)} onChange={(event) => setSalvageInputs((previous) => ({ ...previous, [row.product_name]: event.target.value }))} /></label><span className="production-range">Per unsold unit</span></td>
+                  <td><label className="production-input-label"><span className="sr-only">Usable inventory for {row.product_name}</span><input type="number" min="0" step="1" value={inventoryInputs[row.product_name] ?? String(row.usable_inventory)} onChange={(event) => { markConfirmed(row.product_name); setInventoryInputs((previous) => ({ ...previous, [row.product_name]: event.target.value })); }} /></label><span className="production-range">{row.inventory_source === "operator_entered" ? "Operator entered" : "Starting estimate · verify"}</span></td>
+                  <td><label className="production-input-label"><span className="sr-only">Salvage value for {row.product_name}</span><span>$</span><input type="number" min="0" step="0.05" value={salvageInputs[row.product_name] ?? String(row.salvage_value)} onChange={(event) => { markConfirmed(row.product_name); setSalvageInputs((previous) => ({ ...previous, [row.product_name]: event.target.value })); }} /></label><span className="production-range">Per unsold unit</span></td>
                   <td><strong>{number(row.target_stock)} units</strong><span className="production-range">{row.critical_ratio == null ? "—" : `Target quantile ${Math.round(row.critical_ratio * 100)}%`}</span></td>
                   <td><span className="production-quantity">{number(row.recommended_units)} <small>units</small></span></td>
                   <td><span className={`production-status ${row.status}`}>{statusLabel(row)}</span></td>
                 </tr>)}</tbody>
               </table></div>
-              <div className="production-actions"><div className="production-footnote"><Clock3 size={14} /> Forecast based on sales through {shortDate(plan.last_observed_date)} · Updated {lastUpdated || "—"}</div><button className="primary-button" onClick={recalculate} disabled={busy}>{busy ? <LoaderCircle size={15} className="spin" /> : <RefreshCw size={15} />} Apply inventory &amp; recalculate</button></div>
+              <div className="production-actions"><div className="production-footnote"><Clock3 size={14} /> Forecast based on sales through {shortDate(plan.last_observed_date)} · Updated {lastUpdated || "—"}{plan.persistence?.storage === "not_persisted" ? " · This plan was not saved to a database." : ""}{plan.persistence?.warning ? ` · ${plan.persistence.warning}` : ""}</div><button className="primary-button" onClick={recalculate} disabled={busy}>{busy ? <LoaderCircle size={15} className="spin" /> : <RefreshCw size={15} />} Apply inventory &amp; recalculate</button></div>
             </section>
 
             <section className="production-bottom-grid">

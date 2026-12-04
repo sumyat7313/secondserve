@@ -115,6 +115,13 @@ export interface ProductionPlanResponse {
     demand_quantile: string;
   };
   disclaimer: string;
+  persistence?: {
+    storage: string;
+    saved_rows: number;
+    warning?: string | null;
+    inventory_snapshots_saved?: number;
+    inventory_snapshot_warning?: string;
+  };
 }
 
 export interface ProductionInventoryInput {

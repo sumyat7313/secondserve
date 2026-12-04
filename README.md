@@ -206,13 +206,13 @@ Important caveats:
 - The synthetic data intentionally contains operational noise. Results on it are a software demonstration, not evidence of real-world accuracy.
 - Prediction intervals are rough empirical ranges. Calibrate coverage on untouched chronological holdouts before showing them as probabilistic confidence intervals.
 - The API currently has no user authentication or per-business data isolation. Run it locally or behind trusted access only until those controls are implemented.
-- The surplus rescue and Newsvendor production optimisation screens are planned follow-on milestones; their production logic is not implemented in this foundation.
+- Production recommendations use a Newsvendor model. A product is marked ready only after its stock or salvage value is edited. Unedited rows stay estimates.
+- Surplus projections assume sales are spread evenly across operating hours. Actual outcome quantities may exceed the projection. Food safety is not decided by the app.
+- Forecasts, production plans and inventory snapshots are stored only when Supabase is configured. Without it, sales imports and surplus events still save to local CSV files.
 
 ## 10. Suggested next milestones
 
-1. Add a product and inventory setup workflow (including costs, shelf-life, and usable stock rules).
-2. Implement the Newsvendor optimisation engine using underage/overage costs and forecast quantiles.
-3. Add an intraday surplus projection using remaining trading hours and current sales velocity.
-4. Add actual outcome capture (sold, discounted, redistributed, discarded) and a baseline comparison.
-5. Compare the seasonal baseline to a gradient-boosting model using walk-forward evaluation and per-product metrics.
-6. Add authentication, business workspaces, audit logs, and safe data isolation before any external pilot.
+1. Deploy the frontend and API with production environment variables, keeping the Supabase secret on the server.
+2. Verify every Supabase write path: sales, forecasts, production plans, inventory snapshots and surplus events.
+3. Record the demo video, capture screenshots and complete the Devpost submission.
+4. Add authentication, business workspaces, audit logs, and safe data isolation before any external pilot.
