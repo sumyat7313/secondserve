@@ -231,7 +231,7 @@ export default function Home() {
                       <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#858d83", fontSize: 11 }} dy={10} />
                       <YAxis axisLine={false} tickLine={false} tick={{ fill: "#858d83", fontSize: 11 }} />
                       <Tooltip cursor={{ fill: "#f4f7f1" }} contentStyle={{ borderRadius: 12, border: "1px solid #e6ebe2", boxShadow: "0 8px 24px #20351a12" }} />
-                      <Bar dataKey="demand" name="Predicted units" fill="#c6532a" radius={[6, 6, 0, 0]} maxBarSize={42} />
+                      <Bar dataKey="demand" name="Predicted units" fill="#9a7b66" radius={[6, 6, 0, 0]} maxBarSize={42} />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : <div className="chart-empty">Forecast data will appear when the API is connected.</div>}

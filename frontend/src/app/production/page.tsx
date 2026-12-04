@@ -233,7 +233,7 @@ export default function ProductionPlannerPage() {
                   <Bar
                     dataKey="prepare"
                     name="Additional preparation"
-                    fill="#c6532a"
+                    fill="#9a7b66"
                     radius={[4, 4, 0, 0]}
                   />
                 </BarChart>

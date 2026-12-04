@@ -265,7 +265,7 @@ export default function DemandForecastPage() {
                     <Legend wrapperStyle={{ fontSize: 10, paddingTop: 12 }} />
                     <Line type="monotone" dataKey="upper" name="Upper estimate" stroke="#e7b08a" strokeWidth={1.5} strokeDasharray="5 4" dot={false} />
                     <Line type="monotone" dataKey="lower" name="Lower estimate" stroke="#e7b08a" strokeWidth={1.5} strokeDasharray="5 4" dot={false} />
-                    <Line type="monotone" dataKey="predicted" name="Predicted units" stroke="#c6532a" strokeWidth={3} dot={{ r: 4, fill: "#c6532a", strokeWidth: 0 }} activeDot={{ r: 6 }} />
+                    <Line type="monotone" dataKey="predicted" name="Predicted units" stroke="#9a7b66" strokeWidth={3} dot={{ r: 4, fill: "#9a7b66", strokeWidth: 0 }} activeDot={{ r: 6 }} />
                   </LineChart>
                 </ResponsiveContainer>
               ) : <div className="chart-empty">No forecast records are available. Import sales history and refresh.</div>}

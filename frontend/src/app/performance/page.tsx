@@ -220,7 +220,7 @@ export default function PerformancePage() {
                       <XAxis dataKey="model" tick={{ fill: "#899386", fontSize: 10 }} axisLine={false} tickLine={false} />
                       <YAxis tick={{ fill: "#9aa398", fontSize: 10 }} axisLine={false} tickLine={false} width={38} />
                       <Tooltip formatter={(value) => [`${Number(value ?? 0).toFixed(2)} units`, "MAE"] as [string, string]} />
-                      <Bar dataKey="mae" name="Mean absolute error" fill="#c6532a" radius={[6, 6, 0, 0]} maxBarSize={72} />
+                      <Bar dataKey="mae" name="Mean absolute error" fill="#9a7b66" radius={[6, 6, 0, 0]} maxBarSize={72} />
                     </BarChart>
                   </ResponsiveContainer> : <div className="chart-empty">Not enough comparable historical observations.</div>}
                 </div>
@@ -245,7 +245,7 @@ export default function PerformancePage() {
                       <YAxis tick={{ fill: "#9aa398", fontSize: 10 }} axisLine={false} tickLine={false} width={38} />
                       <Tooltip />
                       <Legend wrapperStyle={{ fontSize: 10, color: "#899386" }} />
-                      <Bar dataKey="leftovers" name="Leftover units" fill="#e08a3c" radius={[5, 5, 0, 0]} />
+                      <Bar dataKey="leftovers" name="Leftover units" fill="#c4a48a" radius={[5, 5, 0, 0]} />
                       <Bar dataKey="stockouts" name="Stockout units" fill="#6b4a3a" radius={[5, 5, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
