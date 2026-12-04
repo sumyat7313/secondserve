@@ -216,3 +216,14 @@ Important caveats:
 2. Verify every Supabase write path: sales, forecasts, production plans, inventory snapshots and surplus events.
 3. Record the demo video, capture screenshots and complete the Devpost submission.
 4. Add authentication, business workspaces, audit logs, and safe data isolation before any external pilot.
+
+## 11. Deploy
+
+The demo is two services. The API holds the forecasting code and the sales file. The website only talks to that API.
+
+1. Deploy the API from this repository with the included `Dockerfile` and `render.yaml`. Render should mount a disk at `/var/data` so imports and surplus events survive a restart. Leave `SUPABASE_URL` and `SUPABASE_SECRET_KEY` empty unless you want the database. Never put that secret in the website project.
+2. After the API has a public URL, deploy `frontend/` to Vercel with `NEXT_PUBLIC_API_URL` set to that URL, including `https://` and without a trailing slash.
+3. Open the website, confirm the overview says the API is connected, then run one forecast, one production plan, and one surplus outcome.
+
+`FRONTEND_ORIGIN_REGEX` defaults to Vercel site addresses so the browser is allowed to call the API. Add any other site to `FRONTEND_ORIGINS`.
+

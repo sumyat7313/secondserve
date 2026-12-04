@@ -45,9 +45,11 @@ allowed_origins = [
     for origin in os.getenv("FRONTEND_ORIGINS", "http://localhost:3000").split(",")
     if origin.strip()
 ]
+origin_regex = os.getenv("FRONTEND_ORIGIN_REGEX", "").strip() or None
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
+    allow_origin_regex=origin_regex,
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
