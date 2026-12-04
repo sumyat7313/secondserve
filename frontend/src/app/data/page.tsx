@@ -3,27 +3,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
-import Link from "next/link";
 import {
   Activity,
-  BarChart3,
-  Bell,
-  CalendarDays,
   CheckCircle2,
-  ChevronDown,
-  CircleHelp,
   Database,
   Download,
   FileSpreadsheet,
   FileUp,
-  Gauge,
-  Leaf,
   LoaderCircle,
   Package,
   RefreshCw,
-  Recycle,
-  ShoppingBasket,
-  TrendingUp,
   Upload,
   Wheat,
   XCircle,
@@ -34,6 +23,7 @@ import {
   getStorageStatus,
   uploadSalesCsv,
 } from "@/lib/api";
+import { AppShell } from "@/components/AppShell";
 import type {
   ProductSummary,
   ProductsResponse,
@@ -176,127 +166,7 @@ export default function DataPage() {
   const supabaseConnected = storage?.supabase_connected ?? false;
 
   return (
-    <main className="app-shell">
-      <aside className="sidebar">
-        <div className="brand-lockup">
-          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
-          <div>
-            <div className="brand-name">
-              secondserve<span>.</span>
-            </div>
-            <div className="brand-caption">BAKERY INTELLIGENCE</div>
-          </div>
-        </div>
-
-        <div className="workspace-switcher">
-          <div className="workspace-avatar">DL</div>
-          <div className="workspace-copy">
-            <strong>Daily Loaf Bakery</strong>
-            <span>Demo workspace</span>
-          </div>
-          <ChevronDown size={15} className="muted-icon" />
-        </div>
-
-        <div className="nav-label">WORKSPACE</div>
-
-        <nav className="side-nav" aria-label="Main navigation">
-          <Link className="nav-item" href="/">
-            <Gauge size={17} />
-            Overview
-          </Link>
-          <Link className="nav-item" href="/forecast">
-            <TrendingUp size={17} />
-            Demand forecast
-          </Link>
-          <Link className="nav-item" href="/production">
-            <ShoppingBasket size={17} />
-            Production planner
-          </Link>
-          <Link className="nav-item" href="/surplus">
-            <Recycle size={17} />
-            Surplus rescue
-          </Link>
-          <Link className="nav-item" href="/performance">
-            <BarChart3 size={17} />
-            Performance
-          </Link>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="impact-card">
-            <div className="impact-icon">
-              <Leaf size={17} />
-            </div>
-            <strong>Make every batch count.</strong>
-            <p>Better forecasts. Smarter production. Less food waste.</p>
-          </div>
-
-          <Link className="nav-item active" href="/data">
-            <Database size={17} />
-            Data &amp; imports
-          </Link>
-
-          <a
-            className="nav-item"
-            href="https://www.nea.gov.sg/our-services/waste-management/waste-statistics-and-overall-recycling"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <CircleHelp size={17} />
-            About food waste
-          </a>
-
-          <div className="profile-row">
-            <div className="profile-avatar">D</div>
-            <div>
-              <strong>Demo operator</strong>
-              <span>Bakery manager</span>
-            </div>
-            <ChevronDown size={14} />
-          </div>
-        </div>
-      </aside>
-
-      <section className="main-area">
-        <header className="topbar">
-          <div className="breadcrumb">
-            Workspace <span>/</span> <strong>Data &amp; imports</strong>
-          </div>
-
-          <div className="topbar-actions">
-            <div
-              className={`connection-pill ${
-                storage
-                  ? supabaseConnected
-                    ? "online"
-                    : "offline"
-                  : "pending"
-              }`}
-            >
-              <span className="status-dot" />
-              {storage
-                ? supabaseConnected
-                  ? "Supabase connected"
-                  : "Local storage mode"
-                : "Checking storage"}
-            </div>
-
-            <button
-              className="icon-button"
-              aria-label="Notifications"
-              type="button"
-            >
-              <Bell size={18} />
-              <i />
-            </button>
-
-            <div className="date-chip">
-              <CalendarDays size={15} />
-              Data workspace
-            </div>
-          </div>
-        </header>
-
+    <AppShell active="data" crumb="Data & imports" workspaceLabel="Data workspace" status={{ state: storage ? (supabaseConnected ? "online" : "offline") : "pending", label: storage ? (supabaseConnected ? "Supabase connected" : "Local storage mode") : "Checking storage" }}>
         <div className="content-wrap data-page">
           <div className="page-heading">
             <div>
@@ -758,7 +628,6 @@ export default function DataPage() {
             <span>Validate imported data before operational use.</span>
           </footer>
         </div>
-      </section>
-    </main>
+    </AppShell>
   );
 }

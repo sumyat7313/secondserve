@@ -6,14 +6,8 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   BarChart3,
-  Bell,
-  CalendarDays,
   CheckCircle2,
-  ChevronDown,
-  CircleHelp,
-  Database,
   Gauge,
-  Leaf,
   LoaderCircle,
   Package,
   RefreshCw,
@@ -32,6 +26,7 @@ import {
 } from "recharts";
 
 import { getPerformanceAnalytics } from "@/lib/api";
+import { AppShell, NextStep } from "@/components/AppShell";
 import type { PerformanceAnalyticsResponse } from "@/types";
 
 function shortDate(value: string) {
@@ -120,39 +115,7 @@ export default function PerformancePage() {
   const leftoverDelta = report?.policy_simulation.comparison.leftover_units_reduction ?? 0;
 
   return (
-    <main className="app-shell">
-      <aside className="sidebar">
-        <a className="brand-lockup" href="/" aria-label="SecondServe overview">
-          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
-          <div><div className="brand-name">secondserve<span>.</span></div><div className="brand-caption">BAKERY INTELLIGENCE</div></div>
-        </a>
-        <div className="workspace-switcher"><div className="workspace-avatar">DL</div><div className="workspace-copy"><strong>Daily Loaf Bakery</strong><span>Demo workspace</span></div><ChevronDown size={15} className="muted-icon" /></div>
-        <div className="nav-label">WORKSPACE</div>
-        <nav className="side-nav" aria-label="Main navigation">
-          <a className="nav-item" href="/"><Gauge size={17} />Overview</a>
-          <a className="nav-item" href="/forecast"><TrendingUp size={17} />Demand forecast</a>
-          <a className="nav-item" href="/production"><Package size={17} />Production planner</a>
-          <a className="nav-item" href="/surplus"><Recycle size={17} />Surplus rescue</a>
-          <a className="nav-item active" href="/performance"><BarChart3 size={17} />Performance</a>
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="impact-card"><div className="impact-icon"><Leaf size={17} /></div><strong>Make every batch count.</strong><p>Better forecasts. Smarter production. Less food waste.</p></div>
-          <a className="nav-item" href="/data"><Database size={17} />Data &amp; imports</a>
-          <a className="nav-item" href="https://www.nea.gov.sg/our-services/waste-management/waste-statistics-and-overall-recycling" target="_blank" rel="noreferrer"><CircleHelp size={17} />About food waste</a>
-          <div className="profile-row"><div className="profile-avatar">D</div><div><strong>Demo operator</strong><span>Bakery manager</span></div><ChevronDown size={14} /></div>
-        </div>
-      </aside>
-
-      <section className="main-area">
-        <header className="topbar">
-          <div className="breadcrumb">Workspace <span>/</span> <strong>Performance &amp; impact</strong></div>
-          <div className="topbar-actions">
-            <div className="connection-pill online"><span className="status-dot" />Analytics report</div>
-            <button className="icon-button" aria-label="Notifications"><Bell size={18} /><i /></button>
-            <div className="date-chip"><CalendarDays size={15} /> Historical evaluation</div>
-          </div>
-        </header>
-
+    <AppShell active="performance" crumb="Performance & impact" workspaceLabel="Historical evaluation">
         <div className="content-wrap performance-wrap">
           <div className="page-heading">
             <div>
@@ -175,7 +138,7 @@ export default function PerformancePage() {
             </div>
           </div>
 
-          {error && <div className="alert error-alert"><Activity size={17} /><div><strong>Could not load analytics</strong><span>{error} Check that FastAPI is running on port 8000.</span></div></div>}
+          {error && <div className="alert error-alert"><Activity size={17} /><div><strong>Could not load analytics</strong><span>{error}</span></div></div>}
           {busy && !report && <div className="panel performance-loading"><LoaderCircle size={20} className="spin" /> Loading historical performance...</div>}
 
           {report && <>
@@ -322,8 +285,8 @@ export default function PerformancePage() {
               <div className="performance-source-line">Generated {new Date(report.generated_at).toLocaleString("en-SG")} · {report.policy_simulation.skipped_rows} simulation rows skipped · {report.policy_simulation.opening_stock_imputed_zero_rows} missing opening-stock values assumed zero.</div>
             </article>
           </>}
+          <NextStep href="/surplus" step="LOOP" title="Record an outcome to fill this page" detail="A saved surplus action shows up here as an operator result, separate from the simulated leftovers." />
         </div>
-      </section>
-    </main>
+    </AppShell>
   );
 }

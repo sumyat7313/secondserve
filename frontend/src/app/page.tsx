@@ -6,11 +6,7 @@ import {
   Activity,
   ArrowUpRight,
   BarChart3,
-  Bell,
-  CalendarDays,
   CheckCircle2,
-  ChevronDown,
-  CircleHelp,
   Clock3,
   Database,
   FileUp,
@@ -18,9 +14,8 @@ import {
   Leaf,
   LoaderCircle,
   Package,
-  RefreshCw,
   Recycle,
-  ShoppingBasket,
+  RefreshCw,
   Sparkles,
   TrendingUp,
   Wheat,
@@ -36,6 +31,7 @@ import {
 } from "recharts";
 
 import { getBacktest, getForecast, getHealth, uploadSalesCsv } from "@/lib/api";
+import { AppShell, NextStep } from "@/components/AppShell";
 import type { BacktestResponse, ForecastRecord, ForecastResponse } from "@/types";
 
 function formatDate(value: string) {
@@ -127,55 +123,7 @@ export default function Home() {
   }
 
   return (
-    <main className="app-shell">
-      <aside className="sidebar">
-        <div className="brand-lockup">
-          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
-          <div>
-            <div className="brand-name">secondserve<span>.</span></div>
-            <div className="brand-caption">BAKERY INTELLIGENCE</div>
-          </div>
-        </div>
-
-        <div className="workspace-switcher">
-          <div className="workspace-avatar">DL</div>
-          <div className="workspace-copy"><strong>Daily Loaf Bakery</strong><span>Demo workspace</span></div>
-          <ChevronDown size={15} className="muted-icon" />
-        </div>
-
-        <div className="nav-label">WORKSPACE</div>
-        <nav className="side-nav" aria-label="Main navigation">
-          <a className="nav-item active" href="#overview"><Gauge size={17} />Overview</a>
-          <a className="nav-item" href="/forecast"><TrendingUp size={17} />Demand forecast</a>
-          <a className="nav-item" href="/production"><ShoppingBasket size={17} />Production planner</a>
-          <a className="nav-item" href="/surplus"><Recycle size={17} />Surplus rescue<span className="nav-count">2</span></a>
-          <a className="nav-item" href="/performance"><BarChart3 size={17} />Performance</a>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="impact-card">
-            <div className="impact-icon"><Leaf size={17} /></div>
-            <strong>Make every batch count.</strong>
-            <p>Better forecasts. Smarter production. Less food waste.</p>
-          </div>
-          <a className="nav-item" href="/data"><Database size={17} />Data & imports</a>
-          <a className="nav-item" href="https://www.nea.gov.sg/our-services/waste-management/waste-statistics-and-overall-recycling" target="_blank" rel="noreferrer"><CircleHelp size={17} />About food waste</a>
-          <div className="profile-row"><div className="profile-avatar">D</div><div><strong>Demo operator</strong><span>Bakery manager</span></div><ChevronDown size={14} /></div>
-        </div>
-      </aside>
-
-      <section className="main-area" id="overview">
-        <header className="topbar">
-          <div className="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
-          <div className="topbar-actions">
-            <div className={`connection-pill ${apiOnline ? "online" : apiOnline === false ? "offline" : "pending"}`}>
-              <span className="status-dot" />{apiOnline ? "API connected" : apiOnline === false ? "API offline" : "Connecting"}
-            </div>
-            <button className="icon-button" aria-label="Notifications"><Bell size={18} /><i /></button>
-            <div className="date-chip"><CalendarDays size={15} /> Demo overview</div>
-          </div>
-        </header>
-
+    <AppShell active="overview" crumb="Overview" workspaceLabel="Daily brief">
         <div className="content-wrap">
           <div className="page-heading">
             <div>
@@ -189,8 +137,14 @@ export default function Home() {
             </button>
           </div>
 
-          {error && <div className="alert error-alert"><Activity size={17} /><div><strong>Could not load live data</strong><span>{error} Start the FastAPI server and check the API URL.</span></div></div>}
-          <div className="production-notice"><CheckCircle2 size={16} />Demo workspace. Sales history is synthetic and is not a real bakery's data. Forecasts, production plans and surplus figures are decision support, not measured waste reduction.</div>
+          {error && <div className="alert error-alert"><Activity size={17} /><div><strong>Could not load live data</strong><span>{error}</span></div></div>}
+          <div className="production-notice"><CheckCircle2 size={16} />Synthetic sales history for the Daily Loaf demo. Figures are decision support, not a real bakery's measured waste.</div>
+          <nav className="demo-path" aria-label="Demo path">
+            <a href="/forecast"><b>01</b><strong>Forecast demand</strong><span>See the next week, product by product.</span></a>
+            <a href="/production"><b>02</b><strong>Plan the bake</strong><span>Turn the forecast into a batch quantity.</span></a>
+            <a href="/surplus"><b>03</b><strong>Rescue leftovers</strong><span>Check today's stock and record the outcome.</span></a>
+            <a href="/performance"><b>04</b><strong>Measure it</strong><span>Separate model error from real results.</span></a>
+          </nav>
           {uploadMessage && <div className="alert success-alert"><CheckCircle2 size={17} /><span>{uploadMessage}</span></div>}
 
           <section className="metric-grid" aria-label="Key metrics">
@@ -278,13 +232,13 @@ export default function Home() {
             <article className="panel rescue-panel" id="surplus">
               <div className="panel-header compact"><div><div className="section-kicker">SURPLUS INTELLIGENCE</div><h2>Surplus rescue centre</h2><p>Turn inventory signals into timely action</p></div><a className="text-button" href="/surplus">Open workspace <ArrowUpRight size={13} /></a><div className="round-icon rescue"><Recycle size={18} /></div></div>
               <div className="rescue-preview"><div className="rescue-preview-icon"><Leaf size={20} /></div><div><strong>From forecast to food rescue</strong><span>Analyse current stock, estimate closing surplus, review markdown options and record what happened.</span></div></div>
-              <div className="rescue-checklist"><div><CheckCircle2 size={14} /> Demand prediction foundation</div><div><CheckCircle2 size={14} /> Inventory-aware production planning</div><div><Clock3 size={14} /> Surplus and outcome tracking</div></div>
+              <div className="rescue-checklist"><div><CheckCircle2 size={14} /> Demand prediction foundation</div><div><CheckCircle2 size={14} /> Inventory-aware production planning</div><div><CheckCircle2 size={14} /> Surplus and outcome tracking</div></div>
             </article>
           </section>
 
+          <NextStep href="/forecast" step="NEXT" title="Start with tomorrow's demand" detail="Open the forecast, then follow the loop through production, surplus and performance." />
           <footer className="page-footer"><span>SECONDServe <b>·</b> Build smarter batches, one day at a time.</span><span>Prototype data may be synthetic. Validate before operational use.</span></footer>
         </div>
-      </section>
-    </main>
+    </AppShell>
   );
 }

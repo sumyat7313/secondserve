@@ -2,15 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  AlertTriangle, ArrowDown, BarChart3, Bell, CalendarDays, CheckCircle2,
-  ChevronDown, CircleHelp, Clock3, Database, Gauge, Leaf, LoaderCircle,
-  Package, RefreshCw, Recycle, ShoppingBasket, TrendingUp, Wheat,
+  AlertTriangle, ArrowDown, CalendarDays, CheckCircle2,
+  Clock3, Gauge, LoaderCircle,
+  Package, RefreshCw, ShoppingBasket, Wheat,
 } from "lucide-react";
 import {
   Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 
 import { getProductionPlan } from "@/lib/api";
+import { AppShell, NextStep } from "@/components/AppShell";
 import type { ProductionInventoryInput, ProductionPlanProduct, ProductionPlanResponse } from "@/types";
 
 function money(value: number | null | undefined) {
@@ -115,42 +116,14 @@ export default function ProductionPlannerPage() {
   }
 
   return (
-    <main className="app-shell">
-      <aside className="sidebar">
-        <a className="brand-lockup" href="/" aria-label="SecondServe overview">
-          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
-          <div><div className="brand-name">secondserve<span>.</span></div><div className="brand-caption">BAKERY INTELLIGENCE</div></div>
-        </a>
-        <div className="workspace-switcher"><div className="workspace-avatar">DL</div><div className="workspace-copy"><strong>Daily Loaf Bakery</strong><span>Demo workspace</span></div><ChevronDown size={15} className="muted-icon" /></div>
-        <div className="nav-label">WORKSPACE</div>
-        <nav className="side-nav" aria-label="Main navigation">
-          <a className="nav-item" href="/"><Gauge size={17} />Overview</a>
-          <a className="nav-item" href="/forecast"><TrendingUp size={17} />Demand forecast</a>
-          <a className="nav-item active" href="/production"><ShoppingBasket size={17} />Production planner</a>
-          <a className="nav-item" href="/surplus"><Recycle size={17} />Surplus rescue</a>
-          <a className="nav-item" href="/performance"><BarChart3 size={17} />Performance</a>
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="impact-card"><div className="impact-icon"><Leaf size={17} /></div><strong>Make every batch count.</strong><p>Better forecasts. Smarter production. Less food waste.</p></div>
-          <a className="nav-item" href="/data"><Database size={17} />Data &amp; imports</a>
-          <a className="nav-item" href="https://www.nea.gov.sg/our-services/waste-management/waste-statistics-and-overall-recycling" target="_blank" rel="noreferrer"><CircleHelp size={17} />About food waste</a>
-          <div className="profile-row"><div className="profile-avatar">D</div><div><strong>Demo operator</strong><span>Bakery manager</span></div><ChevronDown size={14} /></div>
-        </div>
-      </aside>
-
-      <section className="main-area">
-        <header className="topbar">
-          <div className="breadcrumb"><a href="/">Workspace</a><span>/</span><strong>Production planner</strong></div>
-          <div className="topbar-actions"><div className="connection-pill online"><span className="status-dot" />API data</div><button className="icon-button" aria-label="Notifications"><Bell size={18} /><i /></button><div className="date-chip"><CalendarDays size={15} /> Production workspace</div></div>
-        </header>
-
+    <AppShell active="production" crumb="Production planner" workspaceLabel="Production workspace">
         <div className="content-wrap">
           <div className="page-heading">
             <div><div className="eyebrow"><ShoppingBasket size={13} /> PRODUCTION INTELLIGENCE</div><h1>Production planner<span>.</span></h1><p>Turn your demand forecast into an inventory-aware preparation plan.</p></div>
             <button className="secondary-button" onClick={() => void loadPlan()} disabled={busy}>{busy ? <LoaderCircle size={16} className="spin" /> : <RefreshCw size={15} />} Refresh plan</button>
           </div>
 
-          {error && <div className="alert error-alert"><AlertTriangle size={17} /><div><strong>Could not generate production plan</strong><span>{error} Check that the FastAPI server is running on port 8000.</span></div></div>}
+          {error && <div className="alert error-alert"><AlertTriangle size={17} /><div><strong>Could not generate production plan</strong><span>{error}</span></div></div>}
           {notice && <div className="production-notice"><CheckCircle2 size={16} />{notice}</div>}
 
           {plan && <>
@@ -245,9 +218,9 @@ export default function ProductionPlannerPage() {
           </>}
 
           {!plan && !error && <div className="panel production-loading"><LoaderCircle size={20} className="spin"/>Preparing your production plan from the latest sales data…</div>}
+          <NextStep href="/surplus" step="03" title="Check what would be left over" detail="Enter today's physical count and record whether leftovers were marked down, shared, or discarded." />
           <footer className="page-footer"><span>SECONDServe <b>·</b> Build smarter batches, one day at a time.</span><span>Recommendations are decision support, not automatic production orders.</span></footer>
         </div>
-      </section>
-    </main>
+    </AppShell>
   );
 }

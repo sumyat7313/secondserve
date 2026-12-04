@@ -4,20 +4,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity,
   BarChart3,
-  Bell,
-  CalendarDays,
   CheckCircle2,
-  ChevronDown,
-  CircleHelp,
   Clock3,
-  Database,
   Gauge,
-  Leaf,
   LoaderCircle,
   Package,
   RefreshCw,
-  Recycle,
-  ShoppingBasket,
   TrendingUp,
   Wheat,
 } from "lucide-react";
@@ -33,6 +25,7 @@ import {
 } from "recharts";
 
 import { getBacktest, getForecast } from "@/lib/api";
+import { AppShell, NextStep } from "@/components/AppShell";
 import type { BacktestResponse, ForecastRecord, ForecastResponse } from "@/types";
 
 function formatDate(value: string) {
@@ -138,53 +131,7 @@ export default function DemandForecastPage() {
   const selectionReason = forecast?.model_selection?.selection_reason ?? backtest?.model_comparison?.selection_reason;
 
   return (
-    <main className="app-shell">
-      <aside className="sidebar">
-        <a className="brand-lockup" href="/" aria-label="SecondServe overview">
-          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
-          <div>
-            <div className="brand-name">secondserve<span>.</span></div>
-            <div className="brand-caption">BAKERY INTELLIGENCE</div>
-          </div>
-        </a>
-
-        <div className="workspace-switcher">
-          <div className="workspace-avatar">DL</div>
-          <div className="workspace-copy"><strong>Daily Loaf Bakery</strong><span>Demo workspace</span></div>
-          <ChevronDown size={15} className="muted-icon" />
-        </div>
-
-        <div className="nav-label">WORKSPACE</div>
-        <nav className="side-nav" aria-label="Main navigation">
-          <a className="nav-item" href="/"><Gauge size={17} />Overview</a>
-          <a className="nav-item active" href="/forecast"><TrendingUp size={17} />Demand forecast</a>
-          <a className="nav-item" href="/production"><ShoppingBasket size={17} />Production planner</a>
-          <a className="nav-item" href="/surplus"><Recycle size={17} />Surplus rescue</a>
-          <a className="nav-item" href="/performance"><BarChart3 size={17} />Performance</a>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="impact-card">
-            <div className="impact-icon"><Leaf size={17} /></div>
-            <strong>Make every batch count.</strong>
-            <p>Better forecasts. Smarter production. Less food waste.</p>
-          </div>
-          <a className="nav-item" href="/data"><Database size={17} />Data &amp; imports</a>
-          <a className="nav-item" href="https://www.nea.gov.sg/our-services/waste-management/waste-statistics-and-overall-recycling" target="_blank" rel="noreferrer"><CircleHelp size={17} />About food waste</a>
-          <div className="profile-row"><div className="profile-avatar">D</div><div><strong>Demo operator</strong><span>Bakery manager</span></div><ChevronDown size={14} /></div>
-        </div>
-      </aside>
-
-      <section className="main-area">
-        <header className="topbar">
-          <div className="breadcrumb"><a href="/">Workspace</a><span>/</span><strong>Demand forecast</strong></div>
-          <div className="topbar-actions">
-            <div className="connection-pill online"><span className="status-dot" />API data</div>
-            <button className="icon-button" aria-label="Notifications"><Bell size={18} /><i /></button>
-            <div className="date-chip"><CalendarDays size={15} /> Forecast workspace</div>
-          </div>
-        </header>
-
+    <AppShell active="forecast" crumb="Demand forecast" workspaceLabel="Forecast workspace">
         <div className="content-wrap">
           <div className="page-heading">
             <div>
@@ -198,7 +145,7 @@ export default function DemandForecastPage() {
             </button>
           </div>
 
-          {error && <div className="alert error-alert"><Activity size={17} /><div><strong>Could not load forecast</strong><span>{error} Check that the FastAPI server is running on port 8000.</span></div></div>}
+          {error && <div className="alert error-alert"><Activity size={17} /><div><strong>Could not load forecast</strong><span>{error}</span></div></div>}
 
           <section className="forecast-controls panel">
             <div className="control-copy">
@@ -357,9 +304,9 @@ export default function DemandForecastPage() {
             </article>
           </section>
 
+          <NextStep href="/production" step="02" title="Turn this forecast into a bake plan" detail="The planner subtracts usable stock and recommends how many units to prepare." />
           <footer className="page-footer"><span>SECONDServe <b>·</b> Build smarter batches, one day at a time.</span><span>Forecast estimates are decision support, not guaranteed sales.</span></footer>
         </div>
-      </section>
-    </main>
+    </AppShell>
   );
 }

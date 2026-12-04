@@ -2,15 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  AlertTriangle, ArrowDownRight, BarChart3, Bell, CalendarDays, CheckCircle2,
-  ChevronDown, CircleHelp, Clock3, Database, Gauge, HandHeart, Leaf,
-  LoaderCircle, Package, RefreshCw, Recycle, TrendingUp, Wheat,
+  AlertTriangle, ArrowDownRight, BarChart3, CalendarDays, CheckCircle2,
+  Clock3, Database, Gauge, HandHeart,
+  LoaderCircle, Package, RefreshCw, Recycle, Wheat,
 } from "lucide-react";
 import {
   Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 
 import { analyzeSurplus, getForecast, getSurplusEvents, recordSurplusOutcome } from "@/lib/api";
+import { AppShell, NextStep } from "@/components/AppShell";
 import type {
   ForecastResponse, SurplusAction, SurplusAnalysisProduct, SurplusAnalysisResponse,
   SurplusInventoryInput, SurplusOutcomeEvent,
@@ -234,35 +235,7 @@ export default function SurplusRescuePage() {
   }
 
   return (
-    <main className="app-shell">
-      <aside className="sidebar">
-        <a className="brand-lockup" href="/" aria-label="SecondServe overview">
-          <div className="brand-mark"><img src="/logo.jpg" alt="" /></div>
-          <div><div className="brand-name">secondserve<span>.</span></div><div className="brand-caption">BAKERY INTELLIGENCE</div></div>
-        </a>
-        <div className="workspace-switcher"><div className="workspace-avatar">DL</div><div className="workspace-copy"><strong>Daily Loaf Bakery</strong><span>Demo workspace</span></div><ChevronDown size={15} className="muted-icon" /></div>
-        <div className="nav-label">WORKSPACE</div>
-        <nav className="side-nav" aria-label="Main navigation">
-          <a className="nav-item" href="/"><Gauge size={17} />Overview</a>
-          <a className="nav-item" href="/forecast"><TrendingUp size={17} />Demand forecast</a>
-          <a className="nav-item" href="/production"><Package size={17} />Production planner</a>
-          <a className="nav-item active" href="/surplus"><Recycle size={17} />Surplus rescue</a>
-          <a className="nav-item" href="/performance"><BarChart3 size={17} />Performance</a>
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="impact-card"><div className="impact-icon"><Leaf size={17} /></div><strong>Make every batch count.</strong><p>Better forecasts. Smarter production. Less food waste.</p></div>
-          <a className="nav-item" href="/data"><Database size={17} />Data &amp; imports</a>
-          <a className="nav-item" href="https://www.nea.gov.sg/our-services/waste-management/waste-statistics-and-overall-recycling" target="_blank" rel="noreferrer"><CircleHelp size={17} />About food waste</a>
-          <div className="profile-row"><div className="profile-avatar">D</div><div><strong>Demo operator</strong><span>Bakery manager</span></div><ChevronDown size={14} /></div>
-        </div>
-      </aside>
-
-      <section className="main-area">
-        <header className="topbar">
-          <div className="breadcrumb"><a href="/">Workspace</a><span>/</span><strong>Surplus rescue</strong></div>
-          <div className="topbar-actions"><div className="connection-pill online"><span className="status-dot" />API data</div><button className="icon-button" aria-label="Notifications"><Bell size={18} /><i /></button><div className="date-chip"><CalendarDays size={15} /> Surplus workspace</div></div>
-        </header>
-
+    <AppShell active="surplus" crumb="Surplus rescue" workspaceLabel="Surplus workspace">
         <div className="content-wrap">
           <div className="page-heading">
             <div><div className="eyebrow"><Recycle size={13} /> SURPLUS INTELLIGENCE</div><h1>Surplus rescue<span>.</span></h1><p>Spot potential leftovers early and record what happened to them.</p></div>
@@ -375,9 +348,9 @@ export default function SurplusRescuePage() {
           </section>
 
           {busy && !forecast && !error && <div className="panel production-loading"><LoaderCircle size={20} className="spin"/>Loading demand forecasts and recorded outcomes…</div>}
+          <NextStep href="/performance" step="04" title="See what the numbers actually mean" detail="Performance separates forecast error, a simulated bake policy, and the outcomes you just recorded." />
           <footer className="page-footer"><span>SECONDServe <b>·</b> Turn surplus signals into responsible action.</span><span>All markdown and redistribution decisions require operator approval.</span></footer>
         </div>
-      </section>
-    </main>
+    </AppShell>
   );
 }
