@@ -1,6 +1,6 @@
 import type { BacktestResponse, ForecastResponse, ProductionInventoryInput, ProductionPlanResponse, SurplusAnalysisRequest, SurplusAnalysisResponse, SurplusOutcomeEvent, SurplusOutcomeRequest, PerformanceAnalyticsResponse, ProductsResponse, StorageStatusResponse} from "@/types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 function errorMessage(payload: unknown): string {
   if (!payload || typeof payload !== "object") return "The API request failed.";

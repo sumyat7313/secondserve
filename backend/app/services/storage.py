@@ -31,7 +31,12 @@ SUPABASE_WRITE_BATCH_SIZE = 500
 
 def data_file_path() -> Path:
     configured = os.getenv("DATA_FILE")
-    return Path(configured).expanduser().resolve() if configured else DEFAULT_DATA_FILE
+    if configured:
+        return Path(configured).expanduser().resolve()
+    bundled = Path(__file__).resolve().parents[2] / "data" / "sales.csv"
+    if DEFAULT_DATA_FILE.exists():
+        return DEFAULT_DATA_FILE
+    return bundled if bundled.exists() else DEFAULT_DATA_FILE
 
 
 def _supabase_server_key() -> str | None:
@@ -440,7 +445,9 @@ SURPLUS_EVENT_COLUMNS = [
 
 
 def surplus_events_file_path() -> Path:
-    return data_file_path().parent / "surplus_events.csv"
+    primary = data_file_path().parent / "surplus_events.csv"
+    fallback = Path("/tmp/secondserve/surplus_events.csv")
+    return fallback if fallback.exists() else primary
 
 
 def _load_surplus_events_local(limit: int = 100) -> list[dict[str, Any]]:
@@ -506,7 +513,11 @@ def load_surplus_events(limit: int = 100) -> list[dict[str, Any]]:
 def save_surplus_event(event: dict[str, Any]) -> dict[str, Any]:
     """Write an event locally and attempt a remote insert; local remains fallback."""
     path = surplus_events_file_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        path = Path("/tmp/secondserve/surplus_events.csv")
+        path.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "event_id": str(uuid.uuid4()),
         "recorded_at": datetime.now(timezone.utc).isoformat(),

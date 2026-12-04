@@ -1,6 +1,23 @@
 """SecondServe FastAPI application."""
 from __future__ import annotations
 
+import sys
+import types
+from pathlib import Path
+
+# Vercel runs this file with the backend folder as the service root, so the
+# `backend` package name is not a parent directory. Keep both layouts working.
+_HERE = Path(__file__).resolve().parent
+if _HERE.name != "backend":
+    _package = types.ModuleType("backend")
+    _package.__path__ = [str(_HERE)]
+    _package.__package__ = "backend"
+    sys.modules.setdefault("backend", _package)
+else:
+    _root = str(_HERE.parent)
+    if _root not in sys.path:
+        sys.path.insert(0, _root)
+
 import logging
 import os
 from datetime import date
