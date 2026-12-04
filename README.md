@@ -4,6 +4,8 @@ SecondServe helps an independent bakery decide what to bake, and what to do with
 
 Try it without installing anything: [secondserve-eta.vercel.app](https://secondserve-eta.vercel.app).
 
+Built equally by **Su Myat Nhwe** and **Haaris Sulaiman**.
+
 The included sales history is synthetic. It demonstrates the software. It is not a real bakery's waste, and it must not be presented as measured impact.
 
 ## What you can do
@@ -23,6 +25,30 @@ A forecast is not a bake quantity. The production page prices the cost of runnin
 Surplus analysis spreads that day's forecast evenly across the opening hours. The result is an estimate. A recorded action can be larger than the estimate. The app does not decide whether the food is safe to give away.
 
 Refreshing the surplus page, or changing the date, clears the stock and sales drafts so yesterday's count is not reused.
+
+## AI models, APIs, and tools
+
+SecondServe does not call a chatbot or an external language model. The intelligence is in the forecasting, the model choice, and the production decision.
+
+**Models**
+
+- **Seasonal weekday median.** For each product and date, the forecast is the median of that product's sales on the same weekday over the prior eight weeks. If that history is thin, it falls back to a recent product median, then to the product's overall median. This is the model the product ships on the included data.
+- **Histogram-based gradient boosting.** A scikit-learn `HistGradientBoostingRegressor` is trained on calendar features and recent same-weekday sales. It is scored on the same chronological holdout as the weekday median.
+- **Selection rule.** Gradient boosting is used only if it cuts mean absolute error by at least 2%, with enough holdout rows. Otherwise the weekday median is kept, and the page says why. On the included data, the simpler model wins.
+- **Chronological backtest.** Every test day is scored using only sales dated before that day. Stockout rows are excluded, because recorded sales may understate demand.
+- **Newsvendor production plan.** This is an operations-research decision, not a neural net. It sets the bake quantity from the cost of running out versus the cost of leftovers, then subtracts stock on hand.
+- **Surplus estimate.** The day's forecast is spread evenly across opening hours. It is a projection, not a recorded outcome.
+
+**APIs**
+
+- **SecondServe API.** A FastAPI service. The website calls `/api/health`, `/api/forecast`, `/api/forecast/backtest`, `/api/products`, and the production and surplus endpoints. On the public demo, `/api/*` is rewritten to that service.
+- **Supabase.** Optional Postgres storage for sales, forecasts, production plans, inventory snapshots, and surplus events. The API uses a server-side secret key. If it is missing, the app reads and writes local CSV.
+
+**Tools**
+
+- **Backend:** Python, FastAPI, Uvicorn, pandas, NumPy, scikit-learn, the Supabase Python client, pytest.
+- **Frontend:** Next.js, React, TypeScript, Recharts.
+- **Data and hosting:** PostgreSQL through Supabase, Vercel for the public demo. A Dockerfile and `render.yaml` can host the API on its own.
 
 ## Project structure
 
@@ -151,3 +177,7 @@ pytest backend/tests -q
 The public demo is one Vercel project. `vercel.json` runs the FastAPI service and the Next.js app together, and sends `/api/*` to the API. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the Vercel project environment, not in the repository. Leave them empty to run on the bundled CSV.
 
 `render.yaml` and the `Dockerfile` can host the API on its own. Point the frontend at that API with `NEXT_PUBLIC_API_URL`, including `https://` and no trailing slash. `FRONTEND_ORIGIN_REGEX` allows Vercel site addresses. Add any other site to `FRONTEND_ORIGINS`.
+
+## Team
+
+SecondServe was built equally by Su Myat Nhwe and Haaris Sulaiman.
